@@ -300,6 +300,56 @@
         "https://www.pakwheels.com/blog/inside-motorway-police-toyota-corolla-altis-1-6/",
         "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89"
       ]
+    },
+    {
+      "id": "toyota_fortuner_grs_sigma4_2nd_gen_facelift",
+      "display_name": "Toyota Fortuner GR-S / Sigma4 2.8 Diesel — Pakistan facelift family",
+      "status": "dimensioned_visual_blockout_created_runtime_unverified",
+      "evidence": "Punjab Police 2023-24 annual statutory report records procurement of Fortuner GR-S 2.8L diesel and Fortuner Sigma4 2.8L diesel. Gujranwala district 2024-25 vehicle inventory records one Toyota Fortuner but does not state trim/year. Toyota dealer-hosted Pakistan spec sheet gives shared exterior dimensions and wheelbase for GR-S/Sigma4 family.",
+      "source_dimensions_mm": {
+        "length": 4795,
+        "width": 1855,
+        "height": 1835,
+        "wheelbase": 2745,
+        "front_tread": 1545,
+        "rear_tread": 1555,
+        "ground_clearance": 279
+      },
+      "mechanical_reference": {
+        "grs_engine": "1GD-FTV 2.8L diesel",
+        "sigma4_engine": "1GD-FTV 2.8L diesel",
+        "tyre_reference": "265/60R18 per Pakistan GR-S/Sigma4 spec sheet; verify exact model year/trim"
+      },
+      "implementation_status": {
+        "script": "godot/scripts/fortuner_grs_sigma4_police_blockout.gd",
+        "scene": "godot/scenes/fortuner_grs_sigma4_police_blockout.tscn",
+        "state": "dimensioned_primitive_visual_blockout_created_not_runtime_tested",
+        "variants": [
+          "GR-S 2.8 Diesel",
+          "Sigma4 2.8 Diesel"
+        ],
+        "features": [
+          "shared Pakistan-market dimension envelope",
+          "selectable schematic GR-S/Sigma4 front fascia",
+          "five-door SUV body",
+          "three seat-row placeholders",
+          "optional roof emergency equipment preview"
+        ],
+        "limitations": [
+          "primitive block geometry, not production Fortuner body sculpt",
+          "trim fascia differences are schematic pending year-specific multi-angle validation",
+          "Gujranwala inventory confirms one Fortuner only; local trim/year/livery not stated",
+          "optional police lightbar is a generic preview, not proof of fitted equipment",
+          "no drivetrain, suspension, steering, collision rig, LOD or playable handling",
+          "not integrated into main gameplay",
+          "Godot runtime/import and Android tests pending"
+        ]
+      },
+      "source_refs": [
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89",
+        "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+        "https://toyotagt.com.pk/wp-content/uploads/2024/02/Fortuner-GR-Specs-sheet.pdf#page=1"
+      ]
     }
   ],
   "validation_gates": [
