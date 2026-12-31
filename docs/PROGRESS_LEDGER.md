@@ -457,3 +457,15 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Re-fetched both files from GitHub and structurally verified source hash, output hash, timestamp, streaming hash helper and validator mismatch rejection.
 - Not yet executed against a newly downloaded PBF or generated GeoJSON in this session. This is reproducibility/integrity tooling, not proof of a successful GIS build or complete city coverage. The prototype bbox and unresolved official municipal polygon remain unchanged.
 - Next: obtain/reconcile a permitted vector extent, run the pipeline in a functioning CI environment, inspect actual feature counts/coverage, then build chunk-ready city data.
+
+
+## Continuation — Gujranwala boundary acquisition and polygon audit gate (31 December 2026)
+
+- Re-fetched the branch head, canonical ledger, existing OSM builder, GeoJSON validator and city catalogue before continuing. Branch head at start: `eaed17385d2c739ad8fd1840dd5ac281a95fa369`.
+- Reviewed current public boundary leads: PMU-LGCDD Gujranwala portal (district KMZ plus separate municipal planning resources), the 2023–2043 MC Gujranwala / MC Ladhewala Warraich SDZ structure plan, Punjab LG&CD's Metropolitan Corporation map, OCHA/HDX COD-AB and the 2015 JICA/GWMC city map. These sources depict different administrative and planning concepts; district, proposed metropolitan, current/historical MC, established built-up and peri-urban extents must remain distinct.
+- Added `tools/validate_gujranwala_boundary_poly.py`. It audits Osmosis .poly WGS84 ranges, finite coordinates, ring closure/minimum vertices, outer-ring presence, hole first-point containment, non-zero extent and approximate area; optional JSON report output is supported.
+- Added `docs/GUJ...BOUNDARY_ACQUISITION_AND_AUDIT_2026-12-31.md` documenting source leads, boundary-selection rules, provenance requirements and the next gate. No official MC vector polygon has yet been acquired.
+- GitHub commits: audit tool `b1920f1de1d7751e4c0f18b726c89951f09d5548`; source/audit documentation `dd0b955ed411fed8d5389c5c368c80944f470d3a`.
+- Re-fetched both new files from GitHub. Structural presence checks passed for parser, ring closure, hole containment, bounds reporting and CLI; documentation includes the official-source leads.
+- Important limitation: the new tool is a structural sanity check, not legal/current boundary certification or a full topology validator. It does not detect all self-intersections/overlaps. No candidate polygon has been run through it, and no full-city OSM extract has been built. Existing prototype bbox remains unchanged.
+- Next: obtain an actual vector MC boundary or officially supplied KML/KMZ layer; verify exact layer name, version/date, reuse terms and SHA-256; reconcile it against the planning references; only then create and audit the .poly and run the existing OSM builder.
