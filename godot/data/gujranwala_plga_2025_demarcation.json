@@ -1,0 +1,351 @@
+{
+  "project": "RAVEN CITY",
+  "dataset_id": "gujranwala_plga_2025_demarcation_reference",
+  "schema_version": 1,
+  "status": "gazette_transcribed_boundary_geometry_not_acquired",
+  "jurisdiction": "District Gujranwala, Punjab, Pakistan",
+  "legal_basis": {
+    "act": "Punjab Local Government Act 2025 (LXXX of 2025)",
+    "sections": [
+      6,
+      8
+    ],
+    "order_number": "SOR(LG)5-1/2026(Gujranwala)",
+    "order_date": "2026-03-02",
+    "gazette_notification_number": "35 of 2026",
+    "gazette_publication_date": "2026-03-04",
+    "corrigendum_date": "2026-03-25",
+    "corrigendum_gazette_publication_date": "2026-03-30",
+    "corrigendum_note": "The 25 March 2026 corrigendum, published 30 March 2026, corrects selected revenue-estate population figures and totals. This dataset uses corrected figures."
+  },
+  "source_provenance": {
+    "gazette_mirror_url": "https://therealtimeofficial.com/wp-content/uploads/2026/07/Demarcation-Notification-under-PLGA-2025-GUJRAWALA_Revised.pdf",
+    "official_lgcd_index_url": "https://lgcd.punjab.gov.pk/node/889",
+    "official_lgcd_index_lists_district": "Gujranwala",
+    "official_hosted_pdf_url_verified": false,
+    "source_confidence": "gazette_text_transcribed_from_a_mirror_copy; confirm against certified_official_copy_before_legal_reliance",
+    "geometry_status": "No boundary polygon, coordinates, CRS, or map geometry is supplied by this Gazette text."
+  },
+  "interpretation": {
+    "game_city_scope": "The three Town Corporations below are separate PLGA 2025 local areas. Their combined urban footprint is a candidate administrative framework for Gujranwala city production, not yet an approved game boundary or proven single contiguous polygon.",
+    "required_separation": [
+      "current_PLGA_2025_local_area",
+      "historical_PLGA_2019_Metropolitan_Corporation",
+      "built_up_extent",
+      "cantonment_special_jurisdiction",
+      "peri_urban_reference",
+      "game_streaming_buffer"
+    ],
+    "population_year": "Not assigned here because the Gazette transcription does not explicitly state the population reference year in the cited table.",
+    "no_polygon_inference": true
+  },
+  "gujranwala_city_town_corporations": [
+    {
+      "gazette_name": "TOWN CORPORATION KHALI TOWN",
+      "slug": "khiali_town",
+      "total_population": 1039575,
+      "union_councils": 42,
+      "revenue_estates": [
+        {
+          "gazette_name": "KHIALI SHAHPUR",
+          "population": 259340
+        },
+        {
+          "gazette_name": "GHARJAKH ZARI",
+          "population": 303747
+        },
+        {
+          "gazette_name": "KOTLI RUSTAM",
+          "population": 132112
+        },
+        {
+          "gazette_name": "GUJRANWALA SIKNI",
+          "population": 72215
+        },
+        {
+          "gazette_name": "KOHluWALA",
+          "population": 63615
+        },
+        {
+          "gazette_name": "ADU RAI",
+          "population": 37788
+        },
+        {
+          "gazette_name": "NOWSHERA SANSI",
+          "population": 48272
+        },
+        {
+          "gazette_name": "QILA SUNDAR SINGH",
+          "population": 33526
+        },
+        {
+          "gazette_name": "KOT MIRAN JEE",
+          "population": 20351
+        },
+        {
+          "gazette_name": "ISHFAQABAD",
+          "population": 14988
+        },
+        {
+          "gazette_name": "KOT KHALIQ",
+          "population": 11253
+        },
+        {
+          "gazette_name": "GHARJAKH SIKNI",
+          "population": 8863
+        },
+        {
+          "gazette_name": "KORTANA",
+          "population": 7313
+        },
+        {
+          "gazette_name": "MIAN SANSI",
+          "population": 12618
+        },
+        {
+          "gazette_name": "RATTOKI",
+          "population": 2940
+        },
+        {
+          "gazette_name": "GUJRANWALA CHOUNI ZARI",
+          "population": 2749
+        },
+        {
+          "gazette_name": "KOTLI",
+          "population": 2355
+        },
+        {
+          "gazette_name": "GUJRANWALA CHOUNI SIKNI",
+          "population": 4216
+        },
+        {
+          "gazette_name": "KOT BAQIR",
+          "population": 1314
+        }
+      ]
+    },
+    {
+      "gazette_name": "TOWN CORPORATION AROOP TOWN",
+      "slug": "aroop_town",
+      "total_population": 945186,
+      "union_councils": 38,
+      "revenue_estates": [
+        {
+          "gazette_name": "DHULLEY ZARI",
+          "population": 188725
+        },
+        {
+          "gazette_name": "FATTOMAND",
+          "population": 110887
+        },
+        {
+          "gazette_name": "BHICKO PUR",
+          "population": 95356
+        },
+        {
+          "gazette_name": "LADHARYWALA WARRAICH",
+          "population": 100331
+        },
+        {
+          "gazette_name": "AROOP",
+          "population": 68447
+        },
+        {
+          "gazette_name": "LOHIANWALA",
+          "population": 58525
+        },
+        {
+          "gazette_name": "JANDIALA BAGHWALA",
+          "population": 42096
+        },
+        {
+          "gazette_name": "TALWANDI RAHWALI",
+          "population": 41150
+        },
+        {
+          "gazette_name": "CHAK JAGNA",
+          "population": 40302
+        },
+        {
+          "gazette_name": "GONDALANWALA",
+          "population": 33447
+        },
+        {
+          "gazette_name": "WANIANWALA",
+          "population": 30704
+        },
+        {
+          "gazette_name": "MANDIALA WARRAICH",
+          "population": 29343
+        },
+        {
+          "gazette_name": "MADHO KHALIL",
+          "population": 18579
+        },
+        {
+          "gazette_name": "KOTLI PEER AHMED SHAH",
+          "population": 16037
+        },
+        {
+          "gazette_name": "GAAGAY WALI",
+          "population": 15761
+        },
+        {
+          "gazette_name": "BUTTERANWALI",
+          "population": 13276
+        },
+        {
+          "gazette_name": "KOT SHAKHAN",
+          "population": 11677
+        },
+        {
+          "gazette_name": "ABDAAL",
+          "population": 7052
+        },
+        {
+          "gazette_name": "QAIM PUR",
+          "population": 5435
+        },
+        {
+          "gazette_name": "SHEIKH RAJJADA",
+          "population": 5407
+        },
+        {
+          "gazette_name": "RADHIALA WARRAICH",
+          "population": 4674
+        },
+        {
+          "gazette_name": "SANGO WALI",
+          "population": 3959
+        },
+        {
+          "gazette_name": "DHULLEY SIKNI",
+          "population": 1528
+        },
+        {
+          "gazette_name": "CHAK KHIZER",
+          "population": 1382
+        },
+        {
+          "gazette_name": "KOTLI ADHO",
+          "population": 1106
+        }
+      ]
+    },
+    {
+      "gazette_name": "TOWN CORPORATION PEOPLES TOWN",
+      "slug": "peoples_town",
+      "total_population": 918911,
+      "union_councils": 35,
+      "revenue_estates": [
+        {
+          "gazette_name": "GUJRANWALA ZARI",
+          "population": 416280
+        },
+        {
+          "gazette_name": "CHICHARWALI URBAN",
+          "population": 123623
+        },
+        {
+          "gazette_name": "RAKH KIKRANWALI",
+          "population": 49654
+        },
+        {
+          "gazette_name": "DHILLANWALI",
+          "population": 33918
+        },
+        {
+          "gazette_name": "KHOKHARKI ZARI",
+          "population": 34779
+        },
+        {
+          "gazette_name": "SENSARA GORAYA",
+          "population": 31166
+        },
+        {
+          "gazette_name": "EMINABAD",
+          "population": 30399
+        },
+        {
+          "gazette_name": "THARHI SANSI",
+          "population": 26152
+        },
+        {
+          "gazette_name": "ATAWA",
+          "population": 18238
+        },
+        {
+          "gazette_name": "QILA CHANDA",
+          "population": 16928
+        },
+        {
+          "gazette_name": "MEHLOWALA",
+          "population": 13446
+        },
+        {
+          "gazette_name": "KANGHANI WALA",
+          "population": 55974
+        },
+        {
+          "gazette_name": "RATTA BAJWA",
+          "population": 11255
+        },
+        {
+          "gazette_name": "KOTLI MUGHLAN",
+          "population": 27847
+        },
+        {
+          "gazette_name": "PIPLIWALA",
+          "population": 8183
+        },
+        {
+          "gazette_name": "KHAN PIYARA",
+          "population": 6414
+        },
+        {
+          "gazette_name": "CHAK MUSLIM",
+          "population": 4950
+        },
+        {
+          "gazette_name": "CHICHARWALI GHAIR URBAN",
+          "population": 4059
+        },
+        {
+          "gazette_name": "KHOKHARKI SIKNI",
+          "population": 2470
+        },
+        {
+          "gazette_name": "THATTA CHALWA",
+          "population": 1261
+        },
+        {
+          "gazette_name": "MUSA PUR",
+          "population": 1107
+        },
+        {
+          "gazette_name": "THATTA PUNJHATHA",
+          "population": 808
+        }
+      ]
+    }
+  ],
+  "district_other_local_governments_named_in_order": [
+    "MUNICIPAL CORPORATION KAMOKE",
+    "MUNICIPAL COMMITTEE QILA DEDAR SINGH",
+    "MUNICIPAL COMMITTEE NOWSHARA VIRKAN",
+    "MUNICIPAL COMMITTEE TATLAY AALI",
+    "MUNICIPAL COMMITTEE SADHOKI",
+    "MUNICIPAL COMMITTEE NOKHAR",
+    "MUNICIPAL COMMITTEE WAHNDO",
+    "TEHSIL COUNCIL NOWSHARA VIRKAN",
+    "TEHSIL COUNCIL GUJRANWALA SADAR",
+    "TEHSIL COUNCIL KAMOKE"
+  ],
+  "attribution_and_reuse": "Legal Gazette text is recorded as a research reference. This transcription does not grant rights to redistribute any underlying official map or geometry.",
+  "source_notes": [
+    "The LG&CD PLGA 2025 demarcation index lists Gujranwala but the direct official-hosted Gujranwala Gazette PDF was not located in this research pass.",
+    "The Gazette and corrigendum text was read from a mirrored PDF containing the Punjab Gazette masthead, notification number and order text.",
+    "Revenue-estate names and corrected populations are transcription records only; confirm spelling and all values against an authenticated official copy.",
+    "No coordinates, boundary vertices, CRS, or geometry have been inferred from revenue-estate lists."
+  ]
+}
