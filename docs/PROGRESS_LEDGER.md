@@ -398,3 +398,12 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - GitHub structural verification: manifest JSON parsed successfully with 11 layer definitions and 5 source records; companion document re-fetched (7772 characters). These are source/configuration checks only, not GIS geometry or Godot runtime tests.
 - Latest Actions history still shows the OSM build failing at job initialization with no useful step logs; no successful artifact is confirmed. Avoid repeated blind reruns. Root cause remains unresolved.
 - Remaining major blockers: acquire and legally verify actual Pakistan administrative/terrain/hydrography geometry; obtain and reconcile official MC Gujranwala boundary geometry; build full-city OSM extract; validate and import streamed map; then integrate the live player into that same world. Do not claim full Pakistan/Gujranwala map completion until these gates pass.
+
+
+## Continuation — Pakistan world manifest quality gate (31 December 2026)
+
+- Inspected the existing Gujranwala GeoJSON validator and Actions workflow before extending the pipeline. Added a separate `tools/validate_pakistan_world_manifest.py` rather than mixing national manifest checks into the city GeoJSON validator.
+- The new validator checks schema version, connected-world identity, Pakistan/Gujranwala priority, required fields, unique layer/source IDs, HTTPS source URLs, source metadata presence and streaming LOD/quality-gate definitions. It explicitly reports that it validates manifest structure only, not licence rights, geographic accuracy or actual source geometry.
+- Updated the existing Gujranwala GIS Actions workflow to run this manifest check before attempting KMZ acquisition and city extraction, and added the manifest/validator to workflow path triggers. Existing extraction and GeoJSON validation steps remain intact.
+- GitHub re-fetch verification: manifest JSON parsed successfully (11 layers, 5 candidate sources); validator and workflow changes were re-fetched. Structural inspection: {"validatorHasUniqueIds":true,"validatorHasHTTPS":true,"workflowRunsValidator":true,"workflowTriggersOnManifest":true,"manifestJSON":true}. No Actions runtime success is claimed; the known runner initialization issue still prevents treating the workflow as executed.
+- Next: resolve CI runner availability, acquire source datasets with verified terms, then validate actual geometry and build Gujranwala from a reconciled municipal polygon. Player-on-map integration remains downstream of valid geographic data.
