@@ -368,5 +368,81 @@
     ],
     "status": "Historic proposed public transport network; not current operating routes and not the current Yellow Line alignment",
     "use": "Separate contextual reference layer only; validate roads and present-day status independently"
+  },
+  "construction_progress_observations": {
+    "source": "Publicly indexed NESPAK IEID Package 03 update; LinkedIn",
+    "source_url": "https://pk.linkedin.com/in/abubakar-shahzad-9564b9375",
+    "status": "Observational progress lead; not a signed progress certificate and not geospatial evidence",
+    "stations": [
+      {
+        "name": "Sialkot Bypass",
+        "reported_works": [
+          "barrel wall",
+          "second-pour reinforcement/formwork"
+        ]
+      },
+      {
+        "name": "Theri Sensi",
+        "aliases": [
+          "Theri Sani"
+        ],
+        "reported_works": [
+          "barrel-wall formwork",
+          "foundation-bed steel fixing"
+        ],
+        "name_status": "spelling requires official register confirmation"
+      },
+      {
+        "name": "Chan Da Qila",
+        "reported_works": [
+          "station leg",
+          "barrel portion",
+          "lift portion reinforcement"
+        ]
+      },
+      {
+        "name": "Jalil Town",
+        "reported_works": [
+          "lift concrete works"
+        ]
+      },
+      {
+        "name": "Attawa",
+        "aliases": [
+          "Ataawa"
+        ],
+        "reported_works": [
+          "lift slab",
+          "passageway walls"
+        ],
+        "name_status": "spelling requires official register confirmation"
+      },
+      {
+        "name": "City Housing",
+        "reported_works": [
+          "lift concrete",
+          "reinforcement works"
+        ]
+      },
+      {
+        "name": "More Eminabad",
+        "reported_works": [
+          "lift shaft footing reinforcement",
+          "first concrete pour"
+        ]
+      }
+    ],
+    "separate_visual_reference_locations": [
+      "Chan Da Qila",
+      "Chakkar Depot",
+      "Eminabad Depot",
+      "Pindi Bypass Tunnel Exit",
+      "Lahore-side Tunnel Entry"
+    ],
+    "restrictions": [
+      "Do not infer GPS coordinates or completion percentages",
+      "Do not replace PMA Annex III-A station register",
+      "Do not copy video frames into game assets without permission"
+    ]
   }
 }
