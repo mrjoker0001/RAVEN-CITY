@@ -7,6 +7,8 @@ on:
       - 'tools/build_gujranwala_osm.py'
       - 'tools/validate_gujranwala_geojson.py'
       - 'tools/inspect_gujranwala_planning_kmz.py'
+      - 'tools/extract_gujranwala_boundary_candidates.py'
+      - 'tests/test_gujranwala_boundary_candidates.py'
       - 'tools/validate_pakistan_world_manifest.py'
       - 'godot/data/pakistan_world_geography_manifest.json'
   workflow_dispatch:
@@ -33,6 +35,8 @@ jobs:
           osmium --version
       - name: Validate Pakistan world geography manifest
         run: python3 tools/validate_pakistan_world_manifest.py
+      - name: Test boundary candidate extraction
+        run: python3 -m unittest discover -s tests -p 'test_gujranwala_boundary_candidates.py' -v
       - name: Acquire and inspect official planning KMZ
         run: python3 tools/inspect_gujranwala_planning_kmz.py
       - name: Build clipped GeoJSON
