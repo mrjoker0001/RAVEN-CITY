@@ -1,0 +1,26 @@
+name: Build Gujranwala OSM tile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 1 * *"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop-gujranwala-city
+      - name: Install OSM tooling
+        run: sudo apt-get update && sudo apt-get install -y osmium-tool
+      - name: Build clipped GeoJSON
+        run: python3 tools/build_gujranwala_osm.py
+      - name: Upload city data artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: raven-city-gujranwala-osm
+          path: godot/data/generated/
+          if-no-files-found: error
+          retention-days: 30
