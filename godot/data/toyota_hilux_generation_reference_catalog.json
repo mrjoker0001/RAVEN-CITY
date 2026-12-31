@@ -31,7 +31,17 @@
       "source_refs": [
         "https://www.pakwheels.com/new-cars/toyota/hilux/1997-2005/"
       ],
-      "confidence": "medium; dimensions and traits from PakWheels generation page; variant/body-specific dimensions need OEM cross-check"
+      "confidence": "medium; dimensions and traits from PakWheels generation page; variant/body-specific dimensions need OEM cross-check",
+      "blockout_implementation": {
+        "state": "independent_visual_blockout_created_variant_dimensions_and_runtime_unverified",
+        "script": "godot/scripts/hilux_n140_blockout.gd",
+        "scene": "godot/scenes/hilux_n140_blockout.tscn",
+        "body_variants": [
+          "N140 Single Cab",
+          "N140 Double Cab"
+        ],
+        "note": "Independent N140 shell. Generation-level length/width/height retained as reference; wheelbase and detailed body splits are provisional visual values and must not be treated as verified OEM data."
+      }
     },
     {
       "id": "hilux_an10_vigo_pkdm",
