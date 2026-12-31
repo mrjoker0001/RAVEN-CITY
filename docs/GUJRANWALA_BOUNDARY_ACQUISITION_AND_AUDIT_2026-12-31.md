@@ -48,3 +48,38 @@ The tool checks WGS84 coordinate ranges, finite coordinates, ring closure, minim
 ## Status
 
 No verified MC boundary vector has yet been acquired in this development workflow. The current 0.02° prototype bbox remains the only configured extraction extent. No full-city GeoJSON is claimed.
+
+
+## PLGA 2025 Gazette discovery — revised boundary acquisition gate (31 December 2026)
+
+### Gazette order and corrigendum
+- LG&CD's official PLGA 2025 demarcation index lists Gujranwala: https://lgcd.punjab.gov.pk/node/889 .
+- Gujranwala order: No. SOR(LG)5-1/2026(Gujranwala), dated 2 March 2026, made under sections 6(1) and 8 of PLGA 2025; published as Punjab Gazette Notification 35 of 2026 on 4 March 2026.
+- A mirrored Gazette PDF containing the order and its later corrigendum was retrieved at https://therealtimeofficial.com/wp-content/uploads/2026/07/Demarcation-Notification-under-PLGA-2025-GUJRAWALA_Revised.pdf . The official LG&CD page lists Gujranwala, but the direct official-hosted PDF URL was not resolved in this pass. Treat the mirror as a transcription source only pending an authenticated official copy.
+- Corrigendum dated 25 March 2026, published in the Gazette on 30 March 2026, revises selected revenue-estate population figures and totals. Use the corrected figures recorded in the JSON dataset.
+- Three Gujranwala urban local areas are listed:
+  - Town Corporation Khiali Town — 19 revenue estates; 42 UCs; corrected total 1,039,575.
+  - Town Corporation Aroop Town — 25 revenue estates; 38 UCs; corrected total 945,186.
+  - Town Corporation Peoples Town — 22 revenue estates; 35 UCs; corrected total 918,911.
+  - Combined reference total: 66 estate entries, 115 UCs and 2,903,672 population. The Gazette table's population reference year is not explicitly assigned in this dataset.
+- Other local governments in the same district order (Kamoke, Qila Dedar Singh, Nowshera Virkan, Tatlay Aali, Sadhoki, Nokhar, Wahndo and Tehsil Councils) remain distinct district units, not automatically part of the Gujranwala continuous urban city area.
+
+### Data now committed
+- `godot/data/gujranwala_plga_2025_demarcation.json` contains a structured transcription of the three Town Corporations and corrected revenue-estate population figures. It explicitly records that no polygon geometry, coordinates or CRS are included and that the official-hosted PDF was not verified.
+- `tests/test_gujranwala_plga_2025.py` verifies order/corrigendum identifiers, the 19/25/22 estate counts, corrected totals, arithmetic reconciliation and the no-geometry status.
+- The existing OSM workflow now runs this test in its normal unittest suite and includes the JSON reference in the uploaded QA artifact.
+
+### Revised spatial decision
+- Keep Khiali, Aroop and Peoples Town as three separate PLGA 2025 administrative layers. A combined playable urban footprint is only a derived candidate after obtaining the actual revenue-estate/Town Corporation geometry and testing adjacency, gaps, enclaves and special jurisdictions.
+- Do not assume the three polygons are contiguous, do not create a combined boundary from population lists, and do not treat their total population as an area estimate.
+- Keep the 2019 MC boundary, Cantonment, 2015 JICA city/peri-urban outlines, built-up extent and game streaming buffer separate.
+- Official LG&CD division-wise demarcation map index: https://lgcd.punjab.gov.pk/node/605 . A 2025 Gujranwala geometry/map has not yet been downloaded or authenticated from this index.
+
+### Next acquisition gate
+1. Obtain an authenticated official copy of Gazette Notification 35 of 2026 and the 25/30 March corrigendum.
+2. Request native current GIS geometry for each Town Corporation and its component revenue estates, with cadastral/revenue-estate IDs, CRS, accuracy, map date and update history.
+3. Request the 2019 MC polygon and any continuity/transition notification separately.
+4. Verify special jurisdictions, particularly Cantonment, and compare the Town Corporation polygons with OSM, the 2015 JICA map, 2025 MC structure plan and built-up layers.
+5. Only then define the combined city play area and streaming buffer, generate a reviewed Osmosis .poly, run structural/topology/area QA, and expand OSM extraction.
+
+No full-city polygon or full-city OSM extract is claimed.
