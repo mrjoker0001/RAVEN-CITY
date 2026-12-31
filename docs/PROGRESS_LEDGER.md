@@ -726,3 +726,13 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - The output still uses the unchanged prototype bbox `[74.17,32.15,74.19,32.17]`; its chunks remain explicitly prototype-only. No full-city legal geometry, complete Gujranwala map, rendered Godot scene, Android install, or device performance test is complete.
 - Run URLs: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53018997684 and https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53019433399 .
 - Latest known branch head at this verification: `679d891ffcc079f253e92c8743185d250056cd7d`. Do not merge to `main`.
+
+
+### PMU-LG&CD Planning Support System GIS acquisition lead (31 December 2026)
+- Added the official PMU-LG&CD Planning Support System portal to the Gujranwala source register: https://pmu-lgcdd.gop.pk/portal/ .
+- Its visible layer catalogue includes EBA boundaries, MC 2019 boundaries, mauza, khasra, state-land and UC boundaries, plus railway, road hierarchy, motorway, bridges/flyovers and land-use/context layers.
+- Confirmed the portal is an official visual/data-access lead, but the inspected public page did not expose a documented public GIS service endpoint, direct download, layer metadata or reuse licence. No undocumented endpoint was probed and no data exported.
+- The MC layer is explicitly historical PLGA 2019, not the current three PLGA 2025 Town Corporation boundaries. EBA, mauza and UC layers remain separate classes.
+- Updated `docs/GUJranwala_MAP_SOURCES.md` (canonical path uses uppercase GUJRANWALA) with the portal and its limits, and expanded `docs/GUJRANWALA_OFFICIAL_GIS_DATA_REQUEST_DRAFT.md` to request Gujranwala exports, metadata and commercial reuse terms from PMU-LGCDD. The request remains unsent; no contact was made.
+- Source register commit: `b65720ca7681b9e6b8dd2aeb46751969d1bb1f21`; GIS request update commit: `f6dee2a2769ddf2820056aba3b65e0e68dfaa46f`.
+- Latest branch head after these documentation updates: `f6dee2a2769ddf2820056aba3b65e0e68dfaa46f`. No merge to `main`.
