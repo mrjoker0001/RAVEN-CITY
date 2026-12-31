@@ -607,13 +607,40 @@
         "vehicle": "Motorcycle CD 70",
         "available": 4,
         "required": null
+      },
+      {
+        "vehicle": "Motorcycle CG 125",
+        "available": 345,
+        "required": null,
+        "source_note": "Listed as MotorCylce CG 125 in rows 17–18 continuation of the official district vehicle table."
+      },
+      {
+        "vehicle": "Motorcycle CB-X 500",
+        "available": 60,
+        "required": null,
+        "source_note": "Listed as MotorCylce CB-X 500 in rows 17–18 continuation. Align with Honda CB500X research as likely family match; exact procurement batch/year remains unverified."
+      },
+      {
+        "vehicle": "Hyundai Shahzore",
+        "available": 1,
+        "required": 1,
+        "source_note": "Explicit make/model family in district plan; exact model year/body conversion unknown."
+      },
+      {
+        "vehicle": "Foton Tunland Double Cabin",
+        "available": 1,
+        "required": null,
+        "source_note": "Explicit make/model family in district plan; exact generation/trim/engine unknown."
       }
     ],
     "notes": [
       "Counts are district annual-plan categories and do not establish exact make/model for generic cars, pickups, buses, ambulances, trucks, laboratory vehicles or water bowser.",
       "Water Bowser is not evidence of a water-cannon vehicle.",
       "Tow Truck and APC are listed as required with none available in this dated plan.",
-      "The plan lists Toyota Hilux D/C and Vigo D/C separately; retain as separate fleet records."
+      "The plan lists Toyota Hilux D/C and Vigo D/C separately; retain as separate fleet records.",
+      "Continuation rows 17–20 on the same official table add CG125 motorcycles (345), CB-X 500 motorcycles (60), one Hyundai Shahzore and one Foton Tunland Double Cabin.",
+      "CB-X 500 is recorded exactly as written in the plan; likely Honda CB500X family based on existing police motorcycle research, but do not claim exact year/batch.",
+      "Hyundai Shahzore and Foton Tunland are now district-specific evidence; exact generation, trim and body fit-out still need visual verification."
     ]
   }
 }
