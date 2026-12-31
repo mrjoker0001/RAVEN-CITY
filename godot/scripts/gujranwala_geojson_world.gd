@@ -14,12 +14,16 @@ var road_material: StandardMaterial3D
 var building_material: StandardMaterial3D
 var park_material: StandardMaterial3D
 var water_material: StandardMaterial3D
+var railway_material: StandardMaterial3D
+var canal_material: StandardMaterial3D
 
 func _ready() -> void:
 	road_material = _make_material(Color(0.105, 0.115, 0.12), 0.92)
 	building_material = _make_material(Color(0.66, 0.61, 0.53), 0.88)
 	park_material = _make_material(Color(0.19, 0.34, 0.17), 0.95)
 	water_material = _make_material(Color(0.12, 0.31, 0.39), 0.32)
+	railway_material = _make_material(Color(0.24, 0.22, 0.20), 0.82)
+	canal_material = _make_material(Color(0.08, 0.29, 0.39), 0.28)
 	if not FileAccess.file_exists(geojson_path):
 		push_warning("Gujranwala GeoJSON missing. Build/download the GitHub Actions artifact first.")
 		return
@@ -42,6 +46,15 @@ func _ready() -> void:
 		var tags: Dictionary = properties.get("tags", properties)
 		if tags.has("highway"):
 			_build_roads(kind, geometry.get("coordinates", []), str(tags.get("highway", "residential")))
+		elif tags.has("railway") and str(tags.get("railway", "")) in ["rail", "light_rail", "tram", "disused", "abandoned"]:
+			_build_linear_features(kind, geometry.get("coordinates", []), 2.2, railway_material)
+		elif tags.has("waterway") and str(tags.get("waterway", "")) in ["river", "canal", "stream", "drain", "ditch"]:
+			var channel_width := 3.0
+			if str(tags.get("waterway", "")) == "river":
+				channel_width = 8.0
+			elif str(tags.get("waterway", "")) in ["stream", "drain", "ditch"]:
+				channel_width = 1.2
+			_build_linear_features(kind, geometry.get("coordinates", []), channel_width, canal_material)
 		elif tags.has("building"):
 			_build_buildings(kind, geometry.get("coordinates", []), tags)
 		elif tags.get("natural", "") == "water" or tags.get("landuse", "") == "reservoir":
@@ -73,6 +86,43 @@ func _road_width(road_type: String) -> float:
 		"residential", "unclassified": return 5.2
 		"service": return 3.5
 		_: return 2.6
+
+func _build_linear_features(kind: String, coords: Variant, width: float, material: Material) -> void:
+	var lines: Array = []
+	if kind == "LineString":
+		lines.append(coords)
+	elif kind == "MultiLineString":
+		lines = coords
+	else:
+		return
+	for line in lines:
+		if line.size() < 2:
+			continue
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(line.size() - 1):
+			var a := _to_world(line[i])
+			var b := _to_world(line[i + 1])
+			var direction := Vector2(b.x - a.x, b.z - a.z)
+			if direction.length_squared() < 0.01:
+				continue
+			var side := Vector3(-direction.normalized().y, 0.0, direction.normalized().x) * width * 0.5
+			var a1 := a + side
+			var a2 := a - side
+			var b1 := b + side
+			var b2 := b - side
+			a1.y = road_y + 0.015
+			a2.y = road_y + 0.015
+			b1.y = road_y + 0.015
+			b2.y = road_y + 0.015
+			_add_quad(st, a1, b1, b2, a2)
+		st.generate_normals()
+		var mesh := st.commit()
+		if mesh != null:
+			var instance := MeshInstance3D.new()
+			instance.mesh = mesh
+			instance.material_override = material
+			add_child(instance)
 
 func _build_roads(kind: String, coords: Variant, road_type: String) -> void:
 	var lines: Array = []
