@@ -325,5 +325,39 @@
       "not connected to main gameplay scene",
       "Godot import/runtime and Android testing pending"
     ]
+  },
+  "toyota_hilux_n140_blockout": {
+    "id": "toyota_hilux_n140_1997_2005",
+    "display_name": "Toyota Hilux N140 1997–2005",
+    "status": "independent_visual_blockout_created_variant_dimensions_and_runtime_unverified",
+    "files": {
+      "script": "godot/scripts/hilux_n140_blockout.gd",
+      "scene": "godot/scenes/hilux_n140_blockout.tscn"
+    },
+    "body_variants": [
+      "single_cab",
+      "double_cab"
+    ],
+    "generation_reference_dimensions_mm": {
+      "length": 4730,
+      "width": 1690,
+      "height": 1795
+    },
+    "visual_features": [
+      "boxy late-1990s cab and body silhouette",
+      "swept trapezoid headlamp placeholders",
+      "simple trapezoid grille with chrome accent",
+      "vertical rectangular rear-lamp placeholders",
+      "separate single/double-cab proportions"
+    ],
+    "dimension_policy": "Catalogue envelope is a generation-level reference only. Wheelbase, wheel radius, track, and all cab/bed split dimensions in this blockout are provisional visual values, not confirmed Pakistan trim OEM specifications.",
+    "limitations": [
+      "primitive geometry only; not production body sculpt",
+      "exact Pakistan import trim, year and variant-specific dimensions need cross-check",
+      "facelift and market-specific fascia differences remain unresolved",
+      "no steering, suspension, drivetrain, collision rig, LOD or playable vehicle",
+      "not connected to main gameplay scene",
+      "Godot import/runtime and Android tests pending"
+    ]
   }
 }
