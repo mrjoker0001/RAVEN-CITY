@@ -153,6 +153,12 @@
       "target_lod": "city_to_building",
       "geometry": "MultiLayer",
       "status": "prototype_only_full_extent_pending",
+      "candidate_sources": [
+        "Geofabrik Pakistan OSM extract clipped only to a reviewed Gujranwala playable-area polygon",
+        "PMU-LGCDD Gujranwala MC 2013/2019 and EBA planning references",
+        "Urban Unit HMIS satellite-derived built-up and urban-expansion layers",
+        "Copernicus Sentinel-2 imagery for broad land-cover and urban-edge cross-check"
+      ],
       "confidence": "prototype_bbox_only",
       "notes": "Existing 0.02-degree central tile is a prototype only. Full city extent must reconcile MC boundary versions, EBA, planning boundary and peri-urban context before clipping."
     }
