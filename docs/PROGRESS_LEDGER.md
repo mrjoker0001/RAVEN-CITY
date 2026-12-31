@@ -755,3 +755,13 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - The request explicitly preserves the report's 2013 MC boundary and EBA as dated planning/historical layers, not current PLGA 2025 legal polygons.
 - Commit: `5f8da8b89592c092f39599be60acce01c45d271e`. The request remains unsent; no agency was contacted.
 - Latest branch head after this update: `5f8da8b89592c092f39599be60acce01c45d271e`. No merge to `main`.
+
+
+### PBS map-price route and PMU district KMZ lead (31 December 2026)
+- Verified PBS official GIS/data-dissemination pages describe administrative/mauza GIS sources and list private soft-copy map rates: Mouza/Deh PKR 900; Tehsil/Taluka revenue-estate map PKR 4,500; Urban Area Master Map PKR 3,600. These are map-product prices only; no vector dataset format or commercial reuse rights are implied. Sources: https://www.pbs.gov.pk/gis/ and https://www.pbs.gov.pk/data-dissemination/
+- PMU-LGCDD Gujranwala page links a district KMZ at https://pmu-lgcdd.gop.pk/Land_Use_Plan/LUP_KML/District_Gujranwala.kmz . Attempted retrieval failed in the execution environment; file contents/geometry/date/CRS/legal status are not yet inspected. Treat only as an acquisition lead, not as verified city geometry.
+- The linked District Land Use Plan PDF viewer displayed a password prompt during inspection; no extraction attempted.
+- Updated map source register commit: `570888e7bf383a6224f95a5dde4a299630780ebf`.
+- Expanded official GIS request to ask PBS whether its Gujranwala map products are available as native georeferenced vector data, with CRS, vintage, accuracy, schema and commercial-game reuse conditions. Commit: `bff8fe7f58bab7b46f9176f604711a4cb8c7c395`.
+- No purchase or agency contact made. Prefer free/open vector exports first; no spending without founder approval.
+- Latest branch head: `bff8fe7f58bab7b46f9176f604711a4cb8c7c395`. No merge to `main`.
