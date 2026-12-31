@@ -647,6 +647,66 @@
       "implementation_status": {
         "state": "research_only_no_new_3d_assets_created"
       }
+    },
+    {
+      "id": "gujranwala_hyundai_shahzore_police_pickup",
+      "display_name": "Hyundai Shahzore district police pickup",
+      "status": "district_model_family_confirmed_exact_generation_unverified",
+      "dimensions_mm": null,
+      "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+      "evidence": "Gujranwala Annual Policing Plan 2024–25 lists Hyundai Shahzore 1 available / 1 required.",
+      "modelling_rules": [
+        "Do not select model year/body style until local reference photos or registration/technical records confirm it.",
+        "Keep police fit-out modular; no exact livery or equipment evidenced by the inventory row."
+      ],
+      "implementation_status": {
+        "state": "research_only_no_blockout_created"
+      }
+    },
+    {
+      "id": "gujranwala_foton_tunland_double_cabin",
+      "display_name": "Foton Tunland Double Cabin — Gujranwala Police",
+      "status": "district_model_family_confirmed_generation_trim_unverified",
+      "dimensions_mm": null,
+      "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+      "evidence": "Gujranwala Annual Policing Plan 2024–25 lists one Foton Tunland D/C.",
+      "modelling_rules": [
+        "Do not assume Tunland G7/G9 or any particular year/engine.",
+        "Need local multi-angle photos, registration year or procurement specification before blockout."
+      ],
+      "implementation_status": {
+        "state": "research_only_no_blockout_created"
+      }
+    },
+    {
+      "id": "gujranwala_police_cg125_motorcycle_fleet",
+      "display_name": "CG125 police motorcycle fleet",
+      "status": "district_family_and_count_confirmed_exact_make_variant_year_unverified",
+      "dimensions_mm": null,
+      "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+      "evidence": "District plan lists 345 CG125 motorcycles; manufacturer is not specified in that row.",
+      "modelling_rules": [
+        "Use a Pakistan CG125 silhouette reference but do not assign Honda/Atlas make or exact year until verified.",
+        "Keep police equipment modular; do not assume all 345 are assigned to one unit."
+      ],
+      "implementation_status": {
+        "state": "research_only"
+      }
+    },
+    {
+      "id": "gujranwala_police_cb_x_500_motorcycle_fleet",
+      "display_name": "CB-X 500 police motorcycle fleet",
+      "status": "district_family_and_count_confirmed_exact_batch_unverified",
+      "dimensions_mm": null,
+      "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+      "evidence": "District plan lists 60 motorcycles as CB-X 500; existing Dolphin research supports Honda CB500X as the likely family match.",
+      "modelling_rules": [
+        "Keep existing Honda CB500X blockout as provisional family representation, not confirmed exact police batch.",
+        "Do not claim year/trim/livery or current deployment status from the annual plan alone."
+      ],
+      "implementation_status": {
+        "state": "existing_cb500x_blockout_not_recreated_runtime_unverified"
+      }
     }
   ],
   "validation_gates": [
