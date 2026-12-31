@@ -197,7 +197,35 @@
       "https://www.thenews.com.pk/tns/detail/565726-force-reckon",
       "https://www.youtube.com/watch?v=VWrVDiCyNvk"
     ],
-    "dolphin_model": "Honda CB500X (500cc) — high confidence for Dolphin Force fleet identification; confirm year/ABS/colour/trim from local photographic references before modelling."
+    "dolphin_model": "Honda CB500X (500cc) — high confidence for Dolphin Force fleet identification; confirm year/ABS/colour/trim from local photographic references before modelling.",
+    "dolphin_model_year_notes": {
+      "confirmed_model": "Honda CB500X",
+      "pakistan_police_context": "2016 reporting identifies CB500X supplied to the Dolphin programme; 2018 Pakistan Auto Show video identifies the Dolphin Force heavy bike as CB500X and says it was used in several Punjab cities including Gujranwala.",
+      "generation_reference_only": [
+        {
+          "model_year": "2013-2015",
+          "change": "Original CB500X generation; Honda says model launched in 2013.",
+          "source": "https://global.honda/en/newsroom/news/2018/2181106eng.html"
+        },
+        {
+          "model_year": "2016-2018",
+          "change": "Revised bodywork, LED lighting, taller adjustable windscreen, larger fuel tank and preload-adjustable fork.",
+          "source": "https://hondanews.com/en-US/releases/release-eba6d7f219a846f5a64c1e396d17f50a-2016-cb500x-spec-sheet"
+        },
+        {
+          "model_year": "2019-2021",
+          "change": "Major styling/chassis update, 19-inch front wheel, longer suspension travel, revised fairing and tapered handlebar.",
+          "source": "https://hondanews.eu/eu/en/motorcycles/media/pressreleases/155720/2019-honda-cb500x"
+        },
+        {
+          "model_year": "2022 onward",
+          "change": "Showa 41 mm SFF-BP USD fork, dual front discs, revised wheel/swingarm and lighting updates.",
+          "source": "https://hondanews.eu/eu/en/motorcycles/media/pressreleases/341954/22ym-honda-cb500x"
+        }
+      ],
+      "exact_police_batch_year": "not verified; use 2016-era CB500X as the initial modelling hypothesis only, and keep police year/trim unassigned until local fleet photos or procurement invoice confirms it.",
+      "modelling_rule": "Do not combine 2016 and 2019/2022 front suspension, wheel, fairing and lighting into one inaccurate hybrid motorcycle."
+    }
   },
   "uniform_evidence": [
     {
@@ -242,7 +270,8 @@
     "Do not assign a make/model to Dolphin 500cc or Anti-Riot 125cc bikes until evidence identifies it.",
     "Separate district police, traffic warden, PHP, Elite, Dolphin and NHMP uniform sets with rollout metadata.",
     "Use licensed/original references; no copied photos, logos, badges or meshes.",
-    "Dolphin heavy patrol motorcycle baseline: Honda CB500X 500cc, with year-specific body/colour/accessory variants; do not substitute a generic sport bike. Keep current Gujranwala operational quantity unknown."
+    "Dolphin heavy patrol motorcycle baseline: Honda CB500X 500cc, with year-specific body/colour/accessory variants; do not substitute a generic sport bike. Keep current Gujranwala operational quantity unknown.",
+    "For Dolphin CB500X, maintain separate 2016-era, 2019 redesign and 2022 USD-fork generation packages as references; exact police batch/year remains unverified."
   ],
   "not_yet_created": [
     "playable police cars",
