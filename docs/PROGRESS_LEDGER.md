@@ -12,7 +12,7 @@ This is the single source of truth for work already completed, current state, kn
 ## Current verified state
 
 - Latest development work is on `develop-gujranwala-city`.
-- Latest known commit before this session: `5bd595311b8cb8d4ca9eb04dec1d6a04c7d25931`; this session adds PakWheels gallery reference indexing and updates this ledger.
+- Branch head before this session was `563aba9a5b2e2eaa6d00dc7dd5c688b0602d90c5`. This session added Pakistan police fleet/uniform research catalogue and documentation; latest commits are recorded in the session log.
 - The previous life catalogue loader commit is `1fa93190884f5e9fc0d6b8dde44b4b6cfd670c25`.
 - Files created/updated in this session were fetched again from GitHub after writing where noted in the prior turn; the new loader and startup integration commits were returned successfully by GitHub.
 - No Godot runtime/compiler is available in this workflow. GDScript syntax, project import, runtime loading, visual quality and phone performance remain unverified until opened/tested in Godot Android Editor on target hardware.
@@ -110,6 +110,18 @@ This is the single source of truth for work already completed, current state, kn
 - Next: gather independently permitted multi-angle and trim-specific references, resolve remaining generation/year/dimension conflicts, then create original detailed meshes with cabin, wheels, suspension, glass, lights and materials. Prioritize common Gujranwala traffic.
 - JSON structural checks and GitHub fetch verification pending final pass; Godot parser/runtime and Android rendering remain untested.
 
+
+### Pakistan police, emergency fleet, uniforms and Toyota Hilux research
+- Added structured evidence catalogue: `godot/data/pakistan_police_vehicle_uniform_catalog.json`, commit `658f6d70f3bd3c0671047db1794121056eb1946f`.
+- Added research document: `docs/PAKISTAN_POLICE_VEHICLE_UNIFORM_RESEARCH_2026-12-31.md`, commit `c3e8e05861a72db1b26307824f6bf312d70ad4c5`.
+- Catalogue records eight department/unit groups: Punjab District Police, Traffic Warden Service, Dolphin Squad, Elite Force, Punjab Highway Patrol, Crime Control Department, NHMP and Anti-Riot/Support Fleet.
+- Evidence includes Punjab Police Corolla/Corolla Altis, Hilux single-cabin and double-cabin Revo-V/Revo-G, Fortuner, Cultus, Mehran, Wagon-R, prison vans, Hiace support/ambulance, buses and trucks. Procurement/fleet records do not prove current Gujranwala allocation or exact liveries.
+- Official Toyota Indus Hilux spec sheet distinguishes Hilux E, Revo G M/T, Revo G A/T, Revo V A/T, Rocco and GR-S; the catalogue records Revo dimensions and variant-specific width caveats. Police procurement explicitly records Revo-V and Revo-G double-cabins.
+- Motorcycle evidence records 500cc Dolphin motorcycles and 125cc Anti-Riot motorcycles, but not manufacturer/model. They remain unknown; no guessed bike models added.
+- Uniform research distinguishes District Police olive-green procurement, Traffic Warden bluish-grey legacy uniform, reported 2026 white/navy transition, PHP, Elite, Dolphin and NHMP. Gujranwala-specific traffic uniform rollout date remains unverified.
+- Catalogue JSON was fetched back from GitHub and parsed successfully: 8 department groups, 6 official Hilux variant labels and 4 uniform evidence records. Research document fetch verified. No Godot runtime test performed.
+- This is research/data only. No playable police cars, 3D Hilux, police bikes, character uniforms, siren or emergency-light gameplay have been created. Continue with permitted multi-angle references, exact model-year/facelift verification and original/licensed meshes.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
@@ -165,3 +177,4 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: expanded Pakistan car generation research from 16 to 24 records, prioritizing Mehran, Wagon R local/JDM distinction, Swift, Honda City GD/GM2 and Civic FD. Added source-backed dimensions and documented unresolved chassis/year/facelift mapping. No 3D assets created; runtime remains untested.
 
 - 2026-12-31: indexed PakWheels photo-gallery references for 8 priority generations and recorded their reported view coverage, colour choices, missing angles and rights restrictions. The local Wagon R gallery has only one image, so it is explicitly flagged as insufficient. No photos or meshes downloaded; runtime untested.
+- 2026-12-31: added source-backed Pakistan police/emergency fleet, Hilux Revo variant and unit-uniform research catalogue. Verified JSON structure and GitHub file persistence. No 3D or playable police assets created; runtime untested.
