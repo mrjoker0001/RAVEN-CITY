@@ -12,6 +12,7 @@ import zipfile
 from pathlib import Path
 
 from shapely.geometry import shape
+from pyproj import Geod
 
 
 def norm(value):
@@ -30,6 +31,7 @@ def first_value(properties, names):
 def audit_archive(archive_path, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+    geod = Geod(ellps="WGS84")
     report = {
         "source": "World Food Programme SDI / OCHA COD-AB v01, distributed via EduSpatia",
         "source_url": "https://data.humdata.org/dataset/cod-ab-pak",
@@ -103,7 +105,7 @@ def audit_archive(archive_path, output_dir):
                     "admin2_name", "adm2_en"
                 ])
                 if norm(district) == "gujranwala":
-                    selected.append(feature)
+                    selected.append((feature, geom_obj))
             if all_bounds:
                 layer["bounds"] = [
                     min(b[0] for b in all_bounds), min(b[1] for b in all_bounds),
@@ -116,17 +118,22 @@ def audit_archive(archive_path, output_dir):
                 out.write_text(json.dumps({
                     "type": "FeatureCollection",
                     "name": "Gujranwala tehsil candidates — historical COD-AB v01",
-                    "features": selected
+                    "features": [feature for feature, _geom in selected]
                 }, ensure_ascii=False), encoding="utf-8")
                 report["gujranwala_matches"].append({
                     "source_member": member,
                     "output_file": out.name,
                     "feature_count": len(selected),
                     "features": [{
-                        "district": first_value(f.get("properties") or {}, ["adm2_name", "district_name", "district", "parent_district", "admin2_name"]),
-                        "tehsil": first_value(f.get("properties") or {}, ["adm3_name", "tehsil_name", "tehsil", "shapeName"]),
-                        "pcode": first_value(f.get("properties") or {}, ["adm3_pcode", "tehsil_code", "pcode", "p_code"])
-                    } for f in selected]
+                        "district": first_value(feature.get("properties") or {}, ["adm2_name", "district_name", "district", "parent_district", "admin2_name"]),
+                        "tehsil": first_value(feature.get("properties") or {}, ["adm3_name", "tehsil_name", "tehsil", "shapeName"]),
+                        "pcode": first_value(feature.get("properties") or {}, ["adm3_pcode", "tehsil_code", "pcode", "p_code"]),
+                        "source_area_sqkm": first_value(feature.get("properties") or {}, ["area_sqkm", "area_km2"]),
+                        "geodesic_area_sqkm": round(abs(geod.geometry_area_perimeter(geom)[0]) / 1_000_000, 6),
+                        "bounds_wgs84": list(geom.bounds),
+                        "geometry_valid": geom.is_valid,
+                        "geometry_type": geom.geom_type
+                    } for feature, geom in selected]
                 })
     if not report["geojson_layers"]:
         raise ValueError("No GeoJSON FeatureCollection found inside source archive.")
