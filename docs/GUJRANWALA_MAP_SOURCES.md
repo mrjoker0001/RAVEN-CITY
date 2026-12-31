@@ -523,3 +523,8 @@ The Gazette identifies three distinct urban local areas:
 - This is a potentially useful independent candidate for a Gujranwala locality/place polygon, but it is not a PLGA 2025 Town Corporation legal boundary and cannot be assumed to match the municipal/game footprint. If a feature is returned, inspect name, subtype, hierarchy, source metadata, geometry validity and extent before any use.
 - Expanded `tools/acquire_gujranwala_overture_prototype.py` to request `division` and `division_area` alongside buildings/transportation, and to retain candidate name/subtype/admin-level/parent/source metadata in the report. The same tiny central-city bbox is retained; this is a boundary-candidate discovery probe, not a city-wide search.
 - Follow-up workflow run 53026520159 was in progress when this note was written; a further run with the enhanced division metadata audit (53026532037) was queued. Inspect the latest run and artifact before recording any Overture boundary candidate as found or absent.
+
+
+### Overture division-area probe debugging note (1 January 2027)
+- The first expanded run (53026520159) and the metadata-enhanced run (53026532037) failed in the report stage because `named_division_candidates` was not initialized in the audit function. The initial three-layer Overture acquisition run (53026210264) remains successful and its inspected results above are unaffected.
+- Fixed the missing list initialization in `tools/acquire_gujranwala_overture_prototype.py` in commit `3e129a02c4ab7e25a6a4b98d6de25d8e75e9d9b3`. Await a fresh run of the corrected script before using the division-area output. The failed expanded runs do not establish whether a Gujranwala locality polygon exists in Overture.
