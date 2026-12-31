@@ -122,6 +122,17 @@ This is the single source of truth for work already completed, current state, kn
 - Catalogue JSON was fetched back from GitHub and parsed successfully: 8 department groups, 6 official Hilux variant labels and 4 uniform evidence records. Research document fetch verified. No Godot runtime test performed.
 - This is research/data only. No playable police cars, 3D Hilux, police bikes, character uniforms, siren or emergency-light gameplay have been created. Continue with permitted multi-angle references, exact model-year/facelift verification and original/licensed meshes.
 
+
+### Toyota Hilux generation research — Pakistan-market body separation
+- Added `godot/data/toyota_hilux_generation_reference_catalog.json`, commit `1d81b114432becd8cbb1fb41f9457e922cc7ba75`.
+- Added `docs/TOYOTA_HILUX_PAKISTAN_GENERATION_RESEARCH_2026-12-31.md`, commit `caccd283a002d8911e2e35d573d29a03901aaf67`.
+- Separated N140 (1997–2005), Vigo/AN10 family (2005–2016; Pakistan introduction recorded 2013), and Revo/AN120-AN130 family (Pakistan launch November 2016 onward). Single-cabin and double-cabin remain separate body variants.
+- Official Toyota Indus spec distinctions recorded: Revo double-cabin 5325 mm length / 3090 mm wheelbase / 1815 mm height; Hilux E standard width 1800 mm vs G/V/Rocco/GR-S wide body 1855 mm. Official single-cabin 4x2 UPSPEC spec is 5335 x 1800 x 1690 mm, wheelbase 3085 mm. Model codes and variant-specific interior/exterior equipment are included.
+- Added a CC BY-SA Wikimedia Commons reference for a Toyota Hilux used by Pakistan Motorway Police at Murree (photo by Xtreme o7, 2022). It confirms the vehicle class in that context, not exact generation/trim or Gujranwala deployment.
+- Updated police catalogue with the motorway Hilux evidence and clarified conflicting dated reports about Punjab traffic uniform changes. Official Punjab Police traffic page still identifies Gujranwala wardens with greyish-blue uniforms; 2026 rollout reports are inconsistent, so current local uniform remains unresolved.
+- Police catalogue update commit: `f6c6f9d609f49c68a6e1d4cdf56891bab06b3bc2`.
+- No 3D meshes, textures, drivable scenes or Android runtime tests were created/performed. This remains research only.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
@@ -177,4 +188,5 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: expanded Pakistan car generation research from 16 to 24 records, prioritizing Mehran, Wagon R local/JDM distinction, Swift, Honda City GD/GM2 and Civic FD. Added source-backed dimensions and documented unresolved chassis/year/facelift mapping. No 3D assets created; runtime remains untested.
 
 - 2026-12-31: indexed PakWheels photo-gallery references for 8 priority generations and recorded their reported view coverage, colour choices, missing angles and rights restrictions. The local Wagon R gallery has only one image, so it is explicitly flagged as insufficient. No photos or meshes downloaded; runtime untested.
-- 2026-12-31: added source-backed Pakistan police/emergency fleet, Hilux Revo variant and unit-uniform research catalogue. Catalogue commit: `658f6d70f3bd3c0671047db1794121056eb1946f`; research document commit: `c3e8e05861a72db1b26307824f6bf312d70ad4c5`; ledger commit: `be9fb1e2e3476144fee5108820cad70e1ad79e03`. JSON structure and GitHub file persistence verified. No 3D or playable police assets created; runtime untested.
+- 2026-12-31: added source-backed Pakistan police/emergency fleet, Hilux Revo variant and unit-uniform research catalogue. Catalogue commit: `658f6d70f3bd3c0671047db1794121056eb1946f`; research document commit: `c3e8e05861a72db1b26307824f6bf312d70ad4c5`; later updates are in the Hilux generation section above. JSON structure and GitHub file persistence verified. No 3D or playable police assets created; runtime untested.
+- 2026-12-31: expanded Hilux research to N140, Vigo and Revo generation families; separated single/double cabin and Revo standard/wide-body dimensions; added CC BY-SA Motorway Police Hilux photo evidence and recorded conflicting traffic-uniform rollout evidence. No 3D assets or runtime tests yet.
