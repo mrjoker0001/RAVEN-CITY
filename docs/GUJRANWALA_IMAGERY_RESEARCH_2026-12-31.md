@@ -120,3 +120,13 @@ This note expands the existing Gujranwala GIS pipeline with independent imagery 
 - To avoid silently missing older scenes due the 100-item query cap, updated `tools/search_gujranwala_sentinel2.py` to split the requested date range into six-month windows, deduplicate results and report any period that reaches the page limit. The new multi-period query is pending its next CI verification. Commit: `bffa2c8171c38940bf50ec742643bcbd00423126`; added a date-window regression test in commit `5958826ad9563aaaa7cc725165c3e52a63b63e54`.
 - The official district KMZ was downloaded and checksum-verified, but its KML contains zero placemarks/geometries; it cannot provide the MC 2019 boundary. No official MC vector has been acquired.
 - The 961-feature OSM file and 100-item Sentinel-2 inventory are generated QA artifacts, not committed as the full playable city. No satellite raster assets, full-city polygon, KartaView sequences, Godot runtime test or Android test are present yet.
+
+
+## Verified multi-period Sentinel-2 catalogue inventory — 31 December 2026
+
+- Successful workflow run #31 (ID `53012966201`) queried four consecutive six-month windows over the regional research envelope `[74.0,31.95,74.4,32.35]`, using Sentinel-2 L2A and cloud cover below 20%.
+- Results: 92 scenes (2025-01-01 to 2025-06-30), 93 (2025-07-01 to 2025-12-31), 86 (2026-01-01 to 2026-06-30), and 85 (2026-07-01 to 2026-12-31), for 356 catalogue records. There were no API search errors and no period hit the 100-item limit.
+- Inventory sensing dates range from 4 January 2025 to 17 December 2026. Cloud cover ranges from 0.0% to 19.98%, with median 0.06%. Platform distribution: Sentinel-2C 149, Sentinel-2B 148, Sentinel-2A 59. Tile distribution: T43SCR 184 and T43SDR 172.
+- Workflow regression suite passed 18/18 tests, including date windows covering the full requested interval without gaps.
+- Artifact: workflow run #31 uploaded `raven-city-gujranwala-osm.zip`, 13,477,358 bytes, GitHub SHA-256 digest `3b307a1456210973b0f6a3a6c43b653ca92d4e18411db787264683f55f1b3eba`.
+- This is a catalogue inventory plus footprints, not raster imagery. The research bbox is not a municipal/playable boundary. Do not infer detailed building or road geometry from 10 m Sentinel-2 pixels.
