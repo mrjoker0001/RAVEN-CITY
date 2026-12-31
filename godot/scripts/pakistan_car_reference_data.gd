@@ -37,3 +37,31 @@ static func find_model(data: Dictionary, make_name: String, model_name: String) 
         if str(item.get("make", "")).to_lower() == make_name.to_lower() and str(item.get("model", "")).to_lower() == model_name.to_lower():
             return item
     return {}
+
+const GENERATION_RESEARCH_PATH := "res://data/pakistan_car_generation_research.json"
+
+static func load_generation_research() -> Dictionary:
+    if not FileAccess.file_exists(GENERATION_RESEARCH_PATH):
+        push_warning("RAVEN CITY: car generation research file is missing.")
+        return {}
+    var parser := JSON.new()
+    var error := parser.parse(FileAccess.get_file_as_string(GENERATION_RESEARCH_PATH))
+    if error != OK:
+        push_error("RAVEN CITY: generation research JSON error at line %d: %s" % [parser.get_error_line(), parser.get_error_message()])
+        return {}
+    if not parser.data is Dictionary:
+        push_error("RAVEN CITY: generation research root must be a Dictionary.")
+        return {}
+    var data: Dictionary = parser.data
+    if int(data.get("schema_version", 0)) != 1 or not data.get("model_generation_records", []) is Array:
+        push_error("RAVEN CITY: invalid generation research schema.")
+        return {}
+    for record in data.get("model_generation_records", []):
+        if not record is Dictionary or str(record.get("make", "")).is_empty() or str(record.get("model", "")).is_empty() or str(record.get("generation", "")).is_empty():
+            push_error("RAVEN CITY: invalid model generation record.")
+            return {}
+    return data
+
+static func get_generation_summary(data: Dictionary) -> String:
+    var records: Array = data.get("model_generation_records", [])
+    return "Pakistan car generation research loaded: %d generation records; visual/spec verification and 3D modelling still pending." % records.size()
