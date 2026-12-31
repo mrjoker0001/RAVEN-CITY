@@ -446,3 +446,14 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Structural GitHub re-fetch verification: {"railwayMaterial":true,"canalMaterial":true,"railwayDispatch":true,"waterwayDispatch":true,"linearBuilder":true}. Commit: `cbd2676fa8f64a3056d9bbecd2eacd244f2009e6`.
 - Not runtime verified: no Godot parser/runtime or Android device test was available in this workflow. This change does not provide full-city geometry, a validated municipal boundary, terrain, detailed track/bridge engineering, navigable water or collision-ready canal banks.
 - Next: improve importer QA and chunking against the first verified full-city dataset; acquire/reconcile the lawful municipal/game-coverage polygon before expanding beyond the prototype tile.
+
+
+## Continuation — reproducible OSM snapshot provenance and artifact integrity (31 December 2026)
+
+- Improved the existing Gujranwala OSM builder to record the UTC retrieval timestamp, source PBF filename/byte size/SHA-256, generated GeoJSON SHA-256, and the already-recorded exact extraction filters in `source_metadata.json`.
+- Improved the existing GeoJSON validator to require the generated-artifact checksum, calculate it in streaming 1 MiB chunks, and fail if the GeoJSON no longer matches its metadata. The validation report now carries the GeoJSON digest, source snapshot digest and retrieval timestamp.
+- Checksum calculation uses bounded-memory streaming rather than loading the large Pakistan PBF/GeoJSON wholly into RAM.
+- Changes committed on `develop-gujranwala-city`: builder `b0e7d2f05afebc25f4b0048f07ff0a7558dde197`; validator `708981749c99ace68d2ee0d6e1bc5f5513487eef`.
+- Re-fetched both files from GitHub and structurally verified source hash, output hash, timestamp, streaming hash helper and validator mismatch rejection.
+- Not yet executed against a newly downloaded PBF or generated GeoJSON in this session. This is reproducibility/integrity tooling, not proof of a successful GIS build or complete city coverage. The prototype bbox and unresolved official municipal polygon remain unchanged.
+- Next: obtain/reconcile a permitted vector extent, run the pipeline in a functioning CI environment, inspect actual feature counts/coverage, then build chunk-ready city data.
