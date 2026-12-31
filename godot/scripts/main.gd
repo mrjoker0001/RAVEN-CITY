@@ -132,5 +132,5 @@ func _build_player() -> void:
     var overlay := Control.new()
     overlay.name = "TouchOverlay"
     overlay.set_script(load("res://scripts/mobile_controls.gd"))
-    controls.add_child(overlay)
     overlay.set("player_path", NodePath("../../Player"))
+    controls.add_child(overlay)
