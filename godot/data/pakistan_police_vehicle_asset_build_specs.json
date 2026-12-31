@@ -1,0 +1,191 @@
+{
+  "project": "RAVEN CITY",
+  "schema_version": 1,
+  "status": "3d_asset_build_specification_only_no_meshes_or_scenes",
+  "units": "metres_in_engine; source_dimensions_mm",
+  "coordinate_convention": "Godot +Y up; vehicle forward is -Z; origin at ground-plane centre between axles unless model-specific rig requires a documented offset.",
+  "scale_rule": "1 Godot unit = 1 metre. Match source wheelbase and overall dimensions before adding visual detail. Never stretch a finished vehicle to fit.",
+  "asset_pipeline": {
+    "stages": [
+      "reference_board_rights_check",
+      "dimension_blockout",
+      "primary_silhouette",
+      "mechanical_hard_surface",
+      "trim_and_lighting",
+      "materials_and_decals",
+      "collision_and_rig",
+      "lod_and_mobile_budget",
+      "Godot_scene_integration",
+      "Android_device_validation"
+    ],
+    "source_rights": "Use official specification sheets for dimensions and reference only; create original meshes/materials. Do not package PakWheels, manufacturer press photos, logos or police insignia without permission/licence.",
+    "deliverables_per_vehicle": [
+      "original_blend_or_source_scene",
+      "glb_export",
+      "Godot_vehicle_scene",
+      "collision_shapes",
+      "wheel_and_suspension_rig",
+      "LOD0_LOD1_LOD2",
+      "texture_manifest",
+      "source_and_rights_manifest",
+      "validation_report"
+    ]
+  },
+  "assets": [
+    {
+      "id": "police_dolphin_honda_cb500x_2016_reference",
+      "display_name": "Honda CB500X — Dolphin Force reference baseline",
+      "status": "dimensioned_reference_not_confirmed_police_batch_year",
+      "evidence": "Honda official 2016 CB500X technical release; CB500X identification supported by police fleet references, but exact police delivery year/trim remains unverified.",
+      "source_dimensions_mm": {
+        "length": 2095,
+        "width": 830,
+        "height_low_screen": 1360,
+        "height_high_screen": 1390,
+        "wheelbase": 1420,
+        "seat_height": 810,
+        "ground_clearance": 170
+      },
+      "mechanical_specs": {
+        "engine": "471cc liquid-cooled parallel twin",
+        "front_tire": "120/70ZR17",
+        "rear_tire": "160/60ZR17",
+        "front_brake": "single 320mm disc",
+        "rear_brake": "single 240mm disc",
+        "front_suspension": "41mm telescopic fork",
+        "rear_suspension": "Pro-Link mono shock",
+        "fuel_capacity_l": 17.5
+      },
+      "visual_parts": [
+        "steel diamond-tube frame",
+        "fuel tank and side shrouds",
+        "front beak/fairing",
+        "windscreen with low/high setting as chosen",
+        "single headlamp assembly",
+        "front fender",
+        "radiator and side covers",
+        "seat and rear grab rails",
+        "exhaust and heat shield",
+        "cast multi-spoke wheels",
+        "front/rear brake discs and calipers",
+        "chain, rear sprocket and swingarm",
+        "mirrors",
+        "instrument cluster",
+        "front/rear indicators",
+        "tail lamp and plate bracket"
+      ],
+      "police_conversion_modules": [
+        "unit-approved paint/livery only after local photo verification",
+        "rear/side storage only if evidenced",
+        "radio/antenna only if evidenced",
+        "auxiliary lights only if evidenced",
+        "helmet and rider protective kit as separate character equipment"
+      ],
+      "rig": {
+        "root": "VehicleRoot",
+        "steering": "SteeringPivot around front steering axis; front wheel and fork rotate together",
+        "suspension": "Front fork compression and rear swingarm mono-shock travel; avoid wheel mesh sliding without fork/swingarm motion",
+        "wheels": [
+          "FrontWheel",
+          "RearWheel"
+        ],
+        "wheel_spin": "local axle rotation; direction derived from speed",
+        "lean": "body and rider lean based on steering/speed; clamp to plausible angles",
+        "collision": "simple chassis capsule/box plus wheel collision proxies; visual spokes/discs excluded from physics"
+      },
+      "lod": {
+        "lod0": "close hero view: full fairing seams, controls, brake hardware, chain, spoke pattern, readable instrument silhouette",
+        "lod1": "mid distance: simplified spokes/brakes/controls; preserve fairing, tank, windscreen and wheel silhouette",
+        "lod2": "far traffic: low-poly silhouette, combined materials, no small hardware",
+        "mobile_budget": "instancing/material sharing; avoid transparent layered windshield effects where possible; limit real-time lights and shadows per traffic vehicle"
+      },
+      "unresolved": [
+        "exact Dolphin police bike model year and local batch trim",
+        "police paint/graphics and accessories",
+        "whether all Gujranwala patrol bikes used identical specification"
+      ]
+    },
+    {
+      "id": "toyota_hilux_n140_single_double_cab",
+      "display_name": "Toyota Hilux N140 1997–2005",
+      "status": "generation_reference_only_dimensions_require_variant_crosscheck",
+      "body_variants": [
+        "single_cabin",
+        "double_cabin"
+      ],
+      "geometry_rules": [
+        "independent N140 body shell; do not reuse Vigo/Revo mesh",
+        "separate single/double cab roof, doors, glazing, rear cab wall and bed lengths",
+        "verify market-specific grille, lamps, bumpers and wheel arch trim by year/market"
+      ],
+      "unresolved": [
+        "variant-specific exact dimensions and Pakistan import trim"
+      ]
+    },
+    {
+      "id": "toyota_hilux_vigo_an10_pre_champ",
+      "display_name": "Toyota Hilux Vigo pre-Champ",
+      "status": "generation_reference_only",
+      "body_variants": [
+        "single_cabin",
+        "double_cabin"
+      ],
+      "geometry_rules": [
+        "independent Vigo body shell; not a Revo derivative",
+        "keep pre-Champ headlamps, grille, bonnet, front guards and bumpers distinct from Champ",
+        "separate cab and bed geometry for single and double cabin"
+      ]
+    },
+    {
+      "id": "toyota_hilux_vigo_champ_2012",
+      "display_name": "Toyota Hilux Vigo Champ facelift",
+      "status": "facelift_reference_only_exact_local_year_cutover_unverified",
+      "body_variants": [
+        "single_cabin",
+        "double_cabin"
+      ],
+      "geometry_rules": [
+        "facelift front fascia is a replaceable generation-specific package",
+        "revised bonnet, guards, headlamps, grille and bumpers must not be approximated by texture-only changes",
+        "rear lamp/bumper and dashboard changes require trim/year photo validation"
+      ]
+    },
+    {
+      "id": "toyota_hilux_revo_2016_pre_refresh",
+      "display_name": "Toyota Hilux Revo pre-2021 refresh",
+      "status": "generation_reference_only",
+      "body_variants": [
+        "single_cabin",
+        "double_cabin"
+      ],
+      "geometry_rules": [
+        "independent Revo shell",
+        "double-cabin Hilux E standard body width 1800mm; G/V wide body width 1855mm where supported by spec sheet",
+        "model front/rear fascia, grille, lamps, wheel design and cabin trim by trim"
+      ]
+    },
+    {
+      "id": "toyota_hilux_revo_2021_refresh",
+      "display_name": "Toyota Hilux Revo 2021 refresh",
+      "status": "refresh_reference_only",
+      "body_variants": [
+        "single_cabin",
+        "double_cabin"
+      ],
+      "geometry_rules": [
+        "separate headlamp, grille, bumper and tail-lamp packages from pre-refresh",
+        "do not assume every trim has same LED equipment or 18-inch wheel fitment",
+        "police conversion is a separate modular scene inherited from a verified base trim"
+      ]
+    }
+  ],
+  "validation_gates": [
+    "All source dimensions reconciled and provenance stored per variant/year.",
+    "Wheelbase matches source dimension before detailing.",
+    "Front/rear/side/three-quarter references agree on the same generation and trim.",
+    "No hybrid assembly of different facelift years.",
+    "Vehicle has working wheel steering, suspension travel, collision and stable centre of mass.",
+    "LOD transitions preserve silhouette at Android target distances.",
+    "Godot import and Android runtime test recorded before marking playable."
+  ]
+}
