@@ -662,3 +662,12 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - The draft explicitly distinguishes MC 2013, MC PLGA 2019, proposed metropolitan, established built-up, urban-growth, tehsil and district boundaries. It also asks for roads, rail, waterways, water/sewer utilities, zoning, parks and public facilities where available.
 - It is **not sent**. No email or call has been made. Do not state otherwise or contact the agency without the project owner's explicit approval.
 - Commit: `5328d018e81b953ec74725e51b3a90dc7ce3c73f`.
+
+
+### Current boundary law review — PLGA 2025 (31 December 2026)
+- New legal-status check found the Punjab Local Government Act 2025 in the Punjab Gazette dated 20 October 2025. Section 6 requires Government to demarcate local-area limits by Gazette order; section 7 defines local-government classification. LG&CD's current **Demarcation Notifications Under PLGA 2025** index explicitly includes Gujranwala, and its Rules page lists the Punjab Demarcation, Classification and Naming of Local Areas Rules 2025 dated 26 December 2025.
+- The older Gujranwala PLGA 2019 order (5 November 2019, Gujranwala_8.pdf) identifies Metropolitan Corporation Gujranwala local area 09100, population 2,477,375 (2017 census), and enumerates revenue estates/census blocks. This is now treated as historical evidence only until the 2025/2026 notification and any transition/corrigenda are checked.
+- Exact Gujranwala PLGA 2025 notification file, authenticated map/vector, effective date and amendments were not retrieved. The 2025 MC SDZ PDF's MC Boundary 2019 remains a cartographic reference, not proof of current post-2025 legal limits.
+- Updated source register docs/GUJRANWALA_MAP_SOURCES.md and imagery research docs/GUJRANWALA_IMAGERY_RESEARCH_2026-12-31.md with this legal-status revision and revised acquisition gate. No boundary geometry was fabricated or digitized; OSM extract remains prototype-only.
+- References: https://lgcd.punjab.gov.pk/system/files/PLGA_2025.pdf ; https://lgcd.punjab.gov.pk/node/889 ; https://lgcd.punjab.gov.pk/Rules ; https://lgcd.punjab.gov.pk/system/files/Gujranwala_8.pdf .
+- Workflow run #33 (ID 53017121852) completed successfully; all 13 build steps passed including GIS tests, OSM validation, metric chunk generation and artifact upload. Run #34 (ID 53017432588) remains in progress at the non-blocking KartaView metadata probe; upload is pending. No KartaView result/artifact claim until completion.
