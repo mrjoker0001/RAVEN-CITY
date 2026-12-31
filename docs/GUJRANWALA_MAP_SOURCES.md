@@ -455,3 +455,9 @@ The Gazette identifies three distinct urban local areas:
 - This layer is historical COD-AB v01 (valid from 2022-09-09; reviewed 2024-09-27), not current PLGA 2025 Khiali/Aroop/Peoples Town Corporation geometry, not a legal city boundary and not the full playable city footprint. Keep it as low-detail historical administrative context only.
 - Workflow utility/script and workflow now include geodesic area/bounds reporting and automatic commit of the labelled extract to the working branch. The workflow's source ZIP and report remain in a 30-day artifact.
 - Next: compare the historical Gujranwala tehsil polygon and P-codes with the 2026 Gazette's 115 UC / 66 revenue-estate records only as a cross-check. Continue seeking authenticated current Town Corporation/revenue-estate vectors. Do not use this layer to expand full-city OSM extraction.
+
+
+### COD-AB reference regression gate added (1 January 2027)
+- Added `tests/test_gujranwala_codab_reference.py` to assert the four expected Gujranwala-district P-codes/names, parent hierarchy, source vintage/licence labels, non-empty valid Polygon geometries, and agreement between source areas and WGS84 geodesic areas.
+- Added the test and reference data paths to `.github/workflows/build-gujranwala-osm.yml` so the normal GIS test suite runs whenever the historical context data or test changes.
+- Workflow run 53024383586 reached the `Test GIS utilities` step and it completed successfully; the rest of the existing OSM prototype workflow was still running at the time of this update. This is not a full-city map validation or Android/Godot runtime test.
