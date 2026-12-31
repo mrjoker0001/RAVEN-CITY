@@ -146,6 +146,11 @@ This is the single source of truth for work already completed, current state, kn
 - Added official CB500X dimension baseline to `godot/data/pakistan_police_vehicle_uniform_catalog.json` (2095 x 830 x 1360/1390 mm; 1420 mm wheelbase; 810 mm seat; 170 mm clearance; 471 cc).
 - Reconciled Revo double-cab wheelbase in the Hilux catalogue: 3085 mm for Hilux E / Revo G/V in the 2022 Toyota Indus brochure; retained 3090 mm as an unresolved Rocco/year/trim discrepancy rather than universal value.
 - Updated `docs/TOYOTA_HILUX_PAKISTAN_GENERATION_RESEARCH_2026-12-31.md` with the source discrepancy. No mesh, GLB, Godot vehicle scene, playable vehicle or Android runtime test created.
+### First Honda CB500X 3D blockout implementation
+- Added `godot/scripts/cb500x_dimensioned_blockout.gd`: procedural scale/silhouette blockout with 1.420 m axle spacing, primitive wheels/rims/spokes, frame, fork/swingarm, engine, tank/fairings, windscreen, controls and modular police-preview toggle. This is not a production mesh; geometry and proportions still need visual reference review.
+- Added standalone `godot/scenes/cb500x_dimensioned_blockout.tscn`; it is intentionally not wired into `main.tscn` or the main gameplay scene.
+- Updated `godot/data/pakistan_police_vehicle_asset_build_specs.json` with implementation status and limitations; updated `godot/README.md` with preview instructions.
+- Static source review only: checked scene/script paths, helper defaults and material assignments. No Godot binary/editor runtime test, Android import, physics rig, ride controls or final realistic motorcycle asset verified.
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
