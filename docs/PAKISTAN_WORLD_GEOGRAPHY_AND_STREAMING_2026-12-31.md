@@ -5,7 +5,7 @@ Working branch: `develop-gujranwala-city`
 
 ## Purpose
 
-RAVEN CITY uses one connected Pakistan geographic world. Gujranwala is the first city to receive street/building-level detail, but it must remain in its real national position and connected to the wider road, terrain, water and settlement context.
+RAVEN CITY uses one connected Pakistan geographic world, but production is deliberately **Gujranwala-first**. Complete and validate Gujranwala as the first detailed playable city, then let the founder test it on the Android target device. Only after that test gate is passed should detailed development move to Lahore or any other Pakistani city. During this first phase, national data is limited to the minimum verified context needed to keep Gujranwala in its real position and preserve future connectivity; do not start detailed street/building production for other cities.
 
 This document is a source and implementation plan, not a claim that Pakistan geometry has already been downloaded or imported. The companion manifest is `godot/data/pakistan_world_geography_manifest.json`.
 
@@ -69,3 +69,35 @@ Before a geographic layer is marked complete, record source URL, retrieval times
 The PMU-LGCDD 2023–2043 Site Development Zone Structure Plan PDF has now been directly reviewed. It provides a crucial legend distinction between MC Gujranwala Boundary (2013), MC Gujranwala Boundary (2019), Established Builtup Area, PUSP Boundary and Urban Growth Boundary. It separately maps MC Ladhewala Warraich and records MC Gujranwala plan notification dated 29 April 2024. Existing settlement/road classes and proposed structure-plan roads/zones are separately symbolized. The document is a planning-map reference only; no vector polygon has been extracted or georeferenced, so it cannot yet drive the OSM clip.
 
 PBS's current data-dissemination policy page was also reviewed. It describes open-government reuse for Tier 1/2 products with attribution, while specifically classifying block maps/shapefiles/geo-coordinates and requiring attention to asset tier, approval/MOU and possible map-product charges. PBS GIS remains an authoritative reference, but individual boundary files must not be assumed freely downloadable or redistributable without checking their exact terms.
+
+
+## Production sequencing decision — Gujranwala first
+
+The founder's current direction is to finish Gujranwala city development first and test that build before detailed development of other Pakistani cities or provinces. This is a hard sequencing gate, not a change to the long-term connected Pakistan world architecture.
+
+### Phase 1 — Gujranwala complete and testable
+
+1. Reconcile and document the MC 2013/2019 boundary evidence, established built-up area, planning boundary and urban-growth boundary as separate extents. Select the correct game coverage extent without mislabelling it as a legal boundary.
+2. Acquire a suitable full-city vector extract and local layers; preserve source dates, checksums, CRS and licence metadata.
+3. Build the real-scale road hierarchy, rail corridor, canals/waterways, terrain, buildings and land-use context. Keep proposed infrastructure separate from existing infrastructure.
+4. Develop neighbourhood chunks and recognizable landmarks, then add original assets for traffic, NPCs, businesses, buildings and interiors.
+5. Integrate police stations, checkpoints/nakas, Safe City cameras and other services only where their real locations are supported by evidence. Preserve previous police work.
+6. Integrate the live player, camera, mobile controls, vehicles and region streaming with the Gujranwala map.
+7. Validate geographic geometry and data, import/run in Godot, then perform founder-led Android testing. Record device performance, loading, controls, collisions, map scale and visual/gameplay issues.
+
+### Phase 2 — expand after Gujranwala test
+
+Do not begin detailed production of another city until Gujranwala has reached the first playable acceptance standard, the founder has tested it on the Android device, and blocking issues have been resolved or explicitly accepted. Then expand city by city using the same shared architecture. Other regions remain low-detail geographic context during Phase 1; they are not silently treated as finished cities.
+
+### Phase 1 acceptance checklist
+
+- [ ] Full selected Gujranwala game extent is documented and its relationship to MC/EBA/planning boundaries is clear.
+- [ ] Full-city road, building, land-use, water and railway layers are acquired and validated with provenance.
+- [ ] City chunks stream without broken cross-tile roads/water features.
+- [ ] Real-world distances and plausible vehicle speeds are preserved.
+- [ ] Player/camera/mobile controls work in the actual city map.
+- [ ] Core traffic/NPC/vehicle/business/interior systems are playable at the agreed first-slice scope.
+- [ ] Evidence-based police/service locations are integrated without invented deployments.
+- [ ] Godot import and runtime checks pass.
+- [ ] Founder Android test is completed and blocking defects are fixed or accepted.
+
