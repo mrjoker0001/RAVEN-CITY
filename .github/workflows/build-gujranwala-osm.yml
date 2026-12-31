@@ -9,8 +9,10 @@ on:
       - 'tools/inspect_gujranwala_planning_kmz.py'
       - 'tools/extract_gujranwala_boundary_candidates.py'
       - 'tools/probe_gujranwala_kartaview.py'
+      - 'tools/search_gujranwala_sentinel2.py'
       - 'tests/test_gujranwala_boundary_candidates.py'
       - 'tests/test_gujranwala_kartaview_probe.py'
+      - 'tests/test_gujranwala_sentinel2_search.py'
       - 'tools/validate_pakistan_world_manifest.py'
       - 'godot/data/pakistan_world_geography_manifest.json'
   workflow_dispatch:
@@ -39,6 +41,17 @@ jobs:
         run: python3 tools/validate_pakistan_world_manifest.py
       - name: Test GIS utilities
         run: python3 -m unittest discover -s tests -v
+      - name: Search Sentinel-2 scene catalogue (regional research envelope only)
+        continue-on-error: true
+        run: >-
+          python3 tools/search_gujranwala_sentinel2.py
+          --bbox 74.0,31.95,74.4,32.35
+          --start-date 2025-01-01
+          --end-date 2026-12-31
+          --max-cloud 20
+          --limit 100
+          --out godot/data/research/gujranwala_sentinel2_footprints.geojson
+          --report godot/data/research/gujranwala_sentinel2_inventory.json
       - name: Acquire and inspect official planning KMZ
         run: python3 tools/inspect_gujranwala_planning_kmz.py
       - name: Extract every unreviewed polygon candidate
@@ -60,5 +73,6 @@ jobs:
             godot/data/generated/source_metadata.json
             godot/data/generated/validation_report.json
             godot/data/planning_reference/
+            godot/data/research/
           if-no-files-found: error
           retention-days: 30
