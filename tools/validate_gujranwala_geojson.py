@@ -61,6 +61,7 @@ tag_counts = Counter()
 invalid = []
 outside = 0
 coordinate_count = 0
+geometry_bounds = [math.inf, math.inf, -math.inf, -math.inf]
 
 def walk_coords(value):
     global coordinate_count, outside
@@ -69,6 +70,10 @@ def walk_coords(value):
     if len(value) >= 2 and all(isinstance(v, (int, float)) for v in value[:2]):
         lon, lat = float(value[0]), float(value[1])
         coordinate_count += 1
+        geometry_bounds[0] = min(geometry_bounds[0], lon)
+        geometry_bounds[1] = min(geometry_bounds[1], lat)
+        geometry_bounds[2] = max(geometry_bounds[2], lon)
+        geometry_bounds[3] = max(geometry_bounds[3], lat)
         if not (math.isfinite(lon) and math.isfinite(lat)):
             raise ValueError("non-finite coordinate")
         if not (-180 <= lon <= 180 and -90 <= lat <= 90):
@@ -112,8 +117,15 @@ if invalid:
     fail("; ".join(invalid[:10]))
 if coordinate_count == 0:
     fail("No coordinate pairs found.")
-if outside:
-    fail(f"{outside} coordinate pairs fall outside the tile tolerance; inspect clipping/export.")
+extract_strategy = metadata.get("extract_strategy", "unknown")
+if outside and extract_strategy not in {"complete_ways", "smart"}:
+    fail(f"{outside} coordinate pairs fall outside the tile tolerance under strategy {extract_strategy!r}; inspect clipping/export.")
+extent_note = (
+    "Expected for reference-complete OSM ways: Osmium retains all nodes of ways intersecting the selected region. "
+    "Downstream chunk assignment/rendering must clip or split geometry at tile boundaries."
+    if outside else
+    "All exported coordinates are within the configured extent tolerance."
+)
 
 report = {
     "status": "passed",
@@ -122,6 +134,10 @@ report = {
     "geometry_type_counts": dict(sorted(counts.items())),
     "tag_feature_counts": dict(sorted(tag_counts.items())),
     "bbox_wsen": bbox,
+    "geometry_extent_wsen": geometry_bounds,
+    "outside_extent_coordinate_count": outside,
+    "extract_strategy": extract_strategy,
+    "extent_validation_note": extent_note,
     "source": metadata.get("source"),
     "license": metadata.get("license"),
     "source_url": metadata.get("source_url"),
