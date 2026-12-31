@@ -426,6 +426,58 @@
         "https://www.pakwheels.com/new-cars/suzuki/wagon-r/specifications/",
         "https://fcache1.pakwheels.com/original/4X/4/a/1/4a1e76ad6b696d8434dcf5535be29e1208da2b90.pdf#page=159"
       ]
+    },
+    {
+      "id": "suzuki_mehran_sb308_1988_2019_police_fleet",
+      "display_name": "Suzuki Mehran SB308 Pakistan-market VX / VXR Euro II",
+      "status": "dimensioned_primitive_blockout_created_runtime_unverified",
+      "evidence": "Punjab Police transport inventory as of 30 June 2024 lists four Suzuki Mehran cars, all in the 5–10 year age band. This establishes recorded fleet presence only, not current roadworthiness, current district allocation or Gujranwala livery.",
+      "source_dimensions_mm": {
+        "length": 3300,
+        "width": 1405,
+        "height": 1410,
+        "wheelbase": 2175,
+        "front_tread": 1215,
+        "rear_tread": 1200,
+        "ground_clearance": 160
+      },
+      "mechanical_reference": {
+        "engine": "796cc F8B three-cylinder; later Pakistan Euro II EFI variants",
+        "transmission": "4-speed manual",
+        "drive": "FWD",
+        "tyres": "145/70 R12",
+        "front_brakes": "disc",
+        "rear_brakes": "drum"
+      },
+      "implementation_status": {
+        "script": "godot/scripts/suzuki_mehran_police_blockout.gd",
+        "scene": "godot/scenes/suzuki_mehran_police_blockout.tscn",
+        "state": "dimensioned_primitive_visual_blockout_created_not_runtime_tested",
+        "variants": [
+          "VXR Euro II",
+          "VX Euro II"
+        ],
+        "features": [
+          "dimensioned 5-door hatchback envelope",
+          "selectable VX/VXR trim cues",
+          "wheel and tyre proxies",
+          "glazing and cabin placeholders",
+          "optional generic emergency equipment preview"
+        ],
+        "limitations": [
+          "primitive boxes and cylinders only; not final sculpted Mehran body",
+          "facelift/year-specific grille, bumpers and lamp variants need photo validation",
+          "police equipment and local livery not evidenced for Gujranwala; optional preview is generic",
+          "wheel radius is a visual proxy, not verified loaded rolling radius",
+          "no steering, drivetrain, suspension, collision rig, LOD or gameplay integration",
+          "Godot runtime/import and Android validation pending"
+        ]
+      },
+      "source_refs": [
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169",
+        "https://www.pakwheels.com/new-cars/suzuki/mehran/specifications/",
+        "https://1cars.org/35244-suzuki-mehran-specs-price-history-pakistan.html"
+      ]
     }
   ],
   "validation_gates": [
