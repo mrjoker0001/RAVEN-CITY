@@ -92,6 +92,16 @@
           "Vigo Champ Single Cab"
         ],
         "note": "Separate AN10/AN20/AN30-era blockout, not a Revo reskin. All dimensional envelope values are provisional visual placeholders pending exact Pakistan-market variant verification."
+      },
+      "pre_champ_blockout_implementation": {
+        "state": "independent_visual_blockout_created_dimensions_provisional_runtime_unverified",
+        "script": "godot/scripts/hilux_vigo_pre_champ_blockout.gd",
+        "scene": "godot/scenes/hilux_vigo_pre_champ_blockout.tscn",
+        "body_variants": [
+          "Vigo pre-Champ Double Cab",
+          "Vigo pre-Champ Single Cab"
+        ],
+        "note": "Separate pre-Champ fascia and body shell; not a Champ or Revo reskin. Proportions are provisional visual placeholders. 2005–2007 Pakistan parts catalogue evidence supports separate early Vigo grille/headlamp parts; exact variant/year visual mapping remains pending."
       }
     },
     {
