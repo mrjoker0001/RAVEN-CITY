@@ -671,3 +671,11 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Updated source register docs/GUJRANWALA_MAP_SOURCES.md and imagery research docs/GUJRANWALA_IMAGERY_RESEARCH_2026-12-31.md with this legal-status revision and revised acquisition gate. No boundary geometry was fabricated or digitized; OSM extract remains prototype-only.
 - References: https://lgcd.punjab.gov.pk/system/files/PLGA_2025.pdf ; https://lgcd.punjab.gov.pk/node/889 ; https://lgcd.punjab.gov.pk/Rules ; https://lgcd.punjab.gov.pk/system/files/Gujranwala_8.pdf .
 - Workflow run #33 (ID 53017121852) completed successfully; all 13 build steps passed including GIS tests, OSM validation, metric chunk generation and artifact upload. Run #34 (ID 53017432588) remains in progress at the non-blocking KartaView metadata probe; upload is pending. No KartaView result/artifact claim until completion.
+
+
+### KartaView probe result — workflow run #34 (31 December 2026)
+- Run #34 (ID 53017432588) completed successfully. All workflow steps passed, including the non-blocking KartaView metadata probe and artifact upload.
+- Four sample points were queried in the tiny prototype bbox [74.17,32.15,74.19,32.17]. The report returned **0 photo features / 0 unique sequences**, with no request errors. This is only a sparse sample and does not prove city-wide absence of KartaView coverage.
+- Downloaded and inspected artifact ID 18350803710, name raven-city-gujranwala-osm, size 13,568,886 bytes, SHA-256 64ba4d7e5434a64ef02e8a8e54ef3713c578d507802a846f89373350d54c30be; expires 30 January 2027. The KartaView output is metadata-only; no photos or URLs were downloaded.
+- Updated the source/research records with this bounded interpretation and revised the official GIS request draft to ask first for the current PLGA 2025 demarcation and separately for the 2019 historical comparison geometry.
+- Run URL: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53017432588 .
