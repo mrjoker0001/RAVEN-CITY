@@ -1,13 +1,14 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "dataset_id": "gujranwala_feeder_bus_routes",
   "city": "Gujranwala",
   "country": "Pakistan",
   "last_researched": "2026-12-31",
   "data_policy": {
     "purpose": "Represent announced public electric-bus feeder services separately from the Yellow Line mass-transit corridor.",
-    "coordinates": "No stop coordinates are supplied because the published stop list does not provide verified GPS positions.",
-    "status_caution": "The reported launch date is 2026-12-28. Actual day-to-day operation and exact stop pole positions have not been independently field-verified."
+    "coordinates": "No stop coordinates are supplied because published stop names do not provide verified GPS positions.",
+    "status_caution": "The reported launch date is 2026-12-28. Day-to-day operation and exact stop pole positions have not been independently field-verified.",
+    "conflict_policy": "Keep source-specific stop-list variants separate. Do not silently select one count or assign map coordinates until the original authority notification/map is inspected."
   },
   "routes": [
     {
@@ -21,50 +22,99 @@
       "reported_status": "announced_for_launch",
       "operational_status_verified": false,
       "direction": "Chan Da Qila to Sialkot Bypass",
-      "stops": [
-        {"sequence": 1, "name": "Chan Da Qila"},
-        {"sequence": 2, "name": "Tablighi Markaz"},
-        {"sequence": 3, "name": "Canal View"},
-        {"sequence": 4, "name": "Wapda Town"},
-        {"sequence": 5, "name": "Industrial Estate No. 2"},
-        {"sequence": 6, "name": "Coca-Cola Factory"},
-        {"sequence": 7, "name": "Khiali Bypass"},
-        {"sequence": 8, "name": "Sim Nala"},
-        {"sequence": 9, "name": "Malhi Chowk"},
-        {"sequence": 10, "name": "Awan Chowk"},
-        {"sequence": 11, "name": "Gali Wala Peha"},
-        {"sequence": 12, "name": "Alam Chowk"},
-        {"sequence": 13, "name": "Rehmanabad"},
-        {"sequence": 14, "name": "Nawab Chowk"},
-        {"sequence": 15, "name": "PAF Housing Scheme"},
-        {"sequence": 16, "name": "Ali Pur Chowk"},
-        {"sequence": 17, "name": "Punjab University"},
-        {"sequence": 18, "name": "Shalimar Town"},
-        {"sequence": 19, "name": "Kotli Pir Ahmed Shah"},
-        {"sequence": 20, "name": "Samanabad Chungi"},
-        {"sequence": 21, "name": "Pindi Bypass"},
-        {"sequence": 22, "name": "Markaz Mustafa"},
-        {"sequence": 23, "name": "Gift University"},
-        {"sequence": 24, "name": "Punjab College"},
-        {"sequence": 25, "name": "Mafia Wala"},
-        {"sequence": 26, "name": "Sialkot Bypass Chowk"}
+      "stop_list_conflict": {
+        "status": "unresolved",
+        "reported_counts": [25, 26],
+        "difference": "UrduPoint's PMA-attributed route-map reproduction includes Gali Wala Peha; ProPakistani's notification-based stop list omits that name.",
+        "production_rule": "Do not show a definitive numbered stop count in the game UI until the original PMA notification/map is verified."
+      },
+      "stop_list_variants": [
+        {
+          "variant_id": "media_notification_25",
+          "reported_count": 25,
+          "source": "ProPakistani",
+          "published": "2026-12-19",
+          "confidence": "medium",
+          "stops": [
+            {"sequence": 1, "name": "Chan Da Qila"},
+            {"sequence": 2, "name": "Tablighi Markaz"},
+            {"sequence": 3, "name": "Canal View"},
+            {"sequence": 4, "name": "Wapda Town"},
+            {"sequence": 5, "name": "Industrial Estate No. 2"},
+            {"sequence": 6, "name": "Coca-Cola Factory"},
+            {"sequence": 7, "name": "Khiali Bypass"},
+            {"sequence": 8, "name": "Sim Nala"},
+            {"sequence": 9, "name": "Malhi Chowk"},
+            {"sequence": 10, "name": "Awan Chowk"},
+            {"sequence": 11, "name": "Alam Chowk"},
+            {"sequence": 12, "name": "Rehmanabad"},
+            {"sequence": 13, "name": "Nawab Chowk"},
+            {"sequence": 14, "name": "PAF Housing Scheme"},
+            {"sequence": 15, "name": "Ali Pur Chowk"},
+            {"sequence": 16, "name": "Punjab University"},
+            {"sequence": 17, "name": "Shalimar Town"},
+            {"sequence": 18, "name": "Kotli Pir Ahmed Shah"},
+            {"sequence": 19, "name": "Samanabad Chungi"},
+            {"sequence": 20, "name": "Pindi Bypass"},
+            {"sequence": 21, "name": "Markaz Mustafa"},
+            {"sequence": 22, "name": "Gift University"},
+            {"sequence": 23, "name": "Punjab College"},
+            {"sequence": 24, "name": "Mafia Wala"},
+            {"sequence": 25, "name": "Sialkot Bypass Chowk"}
+          ]
+        },
+        {
+          "variant_id": "pma_map_reproduction_26",
+          "reported_count": 26,
+          "source": "UrduPoint",
+          "published": "2026-12-19",
+          "confidence": "medium",
+          "stops": [
+            {"sequence": 1, "name": "Chan Da Qila"},
+            {"sequence": 2, "name": "Tablighi Markaz"},
+            {"sequence": 3, "name": "Canal View"},
+            {"sequence": 4, "name": "Wapda Town"},
+            {"sequence": 5, "name": "Industrial Estate No. 2"},
+            {"sequence": 6, "name": "Coca-Cola Factory"},
+            {"sequence": 7, "name": "Khiali Bypass"},
+            {"sequence": 8, "name": "Sim Nala"},
+            {"sequence": 9, "name": "Malhi Chowk"},
+            {"sequence": 10, "name": "Awan Chowk"},
+            {"sequence": 11, "name": "Gali Wala Peha"},
+            {"sequence": 12, "name": "Alam Chowk"},
+            {"sequence": 13, "name": "Rehmanabad"},
+            {"sequence": 14, "name": "Nawab Chowk"},
+            {"sequence": 15, "name": "PAF Housing Scheme"},
+            {"sequence": 16, "name": "Ali Pur Chowk"},
+            {"sequence": 17, "name": "Punjab University"},
+            {"sequence": 18, "name": "Shalimar Town"},
+            {"sequence": 19, "name": "Kotli Pir Ahmed Shah"},
+            {"sequence": 20, "name": "Samanabad Chungi"},
+            {"sequence": 21, "name": "Pindi Bypass"},
+            {"sequence": 22, "name": "Markaz Mustafa"},
+            {"sequence": 23, "name": "Gift University"},
+            {"sequence": 24, "name": "Punjab College"},
+            {"sequence": 25, "name": "Mafia Wala"},
+            {"sequence": 26, "name": "Sialkot Bypass Chowk"}
+          ]
+        }
       ],
       "sources": [
         {
           "publisher": "ProPakistani",
           "published": "2026-12-19",
           "url": "https://propakistani.pk/2026/12/19/punjab-to-launch-15-electric-buses-on-20-5km-route/",
-          "supports": ["route number", "announced start date", "length", "fleet size", "route endpoints", "stop list"]
+          "supports": ["route number", "announced start date", "length", "fleet size", "route endpoints", "25-name notification-based stop list"]
         },
         {
           "publisher": "UrduPoint",
           "published": "2026-12-19",
           "url": "https://www.urdupoint.com/commercial/news/gujranwala-electric-bus-route-3-starts-28-december-with-15-buses-n1661.html",
-          "supports": ["route map attribution to Punjab Mass Transit Authority", "26-stop sequence"]
+          "supports": ["PMA-attributed route map reproduction", "26-stop sequence including Gali Wala Peha"]
         }
       ],
       "confidence": "medium",
-      "confidence_note": "Two media reports reproduce details attributed to a Punjab Mass Transit Authority notification/map. The original notification/map has not yet been downloaded and georeferenced."
+      "confidence_note": "Both reports attribute route details to PMA material, but they disagree on the stop count and one name. The original authority notification/map has not yet been retrieved and georeferenced."
     }
   ]
 }
