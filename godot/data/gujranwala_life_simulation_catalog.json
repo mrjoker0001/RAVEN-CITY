@@ -1,0 +1,61 @@
+{
+  "project": "RAVEN CITY",
+  "region": "Gujranwala, Punjab, Pakistan",
+  "schema_version": 1,
+  "status": "design_catalogue_not_yet_runtime_implemented",
+  "evidence_policy": "Vehicle mix, road dressing and NPC density must be grounded in location-specific observation and mapped/official data; do not invent counts or precise dimensions.",
+  "vehicle_families": [
+    {"id":"motorcycle_commuter","category":"two_wheeler","variants":["70cc_commuter","100cc_commuter","125cc_commuter","150cc_commuter"],"behaviours":["ride","park","passenger","overtake","horn"]},
+    {"id":"scooter","category":"two_wheeler","variants":["scooter"],"behaviours":["ride","park"]},
+    {"id":"bicycle","category":"human_powered","variants":["road_bicycle","utility_bicycle"],"behaviours":["ride","park"]},
+    {"id":"passenger_rickshaw","category":"three_wheeler","variants":["auto_rickshaw"],"behaviours":["ride","board","alight","park","horn"]},
+    {"id":"loader_rickshaw","category":"three_wheeler","variants":["loader_rickshaw"],"behaviours":["cargo_load","cargo_unload","ride","park"]},
+    {"id":"qingqi","category":"three_wheeler","variants":["qingqi_passenger"],"behaviours":["ride","board","alight","park"]},
+    {"id":"small_car","category":"car","variants":["hatchback","compact_sedan","older_local_car"],"behaviours":["drive","park","board","alight"]},
+    {"id":"family_vehicle","category":"car","variants":["sedan","suv","4x4","pickup"],"behaviours":["drive","park","board","alight"]},
+    {"id":"public_transport","category":"public_transport","variants":["local_bus","electric_bus_verified_routes_only","minibus","coaster","intercity_coach","school_van","staff_van"],"behaviours":["route_follow","stop","board","alight","park"]},
+    {"id":"goods_vehicle","category":"commercial","variants":["delivery_van","cargo_pickup","medium_truck","heavy_truck","dump_truck","tractor_trolley"],"behaviours":["deliver","load","unload","drive","park"]},
+    {"id":"emergency_service","category":"service","variants":["police_vehicle","ambulance","fire_rescue"],"behaviours":["respond","siren","park"]},
+    {"id":"municipal_service","category":"service","variants":["sanitation_truck","utility_maintenance_vehicle"],"behaviours":["service_route","work_zone","park"]},
+    {"id":"slow_traffic","category":"human_powered","variants":["handcart","pushcart","animal_cart_if_locally_verified"],"behaviours":["push","haul","park"]}
+  ],
+  "npc_archetypes": [
+    "pedestrian","family_group","student","shopkeeper","customer","street_vendor","delivery_rider","mechanic","rickshaw_driver","bus_driver","guard","traffic_warden","police_officer","sanitation_worker","construction_worker","commuter"
+  ],
+  "building_archetypes": [
+    {"id":"traditional_house","interior_tier":"C","rooms":["baithak","lounge","bedroom","kitchen","washroom","stairwell","courtyard_or_roof_variant"],"access":"owner_permission_or_public_invitation"},
+    {"id":"modern_house","interior_tier":"B","rooms":["entry","lounge","bedroom","kitchen","washroom","stairwell","roof_or_courtyard_variant"],"access":"owner_permission_or_public_invitation"},
+    {"id":"kiryana_shop","interior_tier":"B","rooms":["sales_floor","counter","shelves","stock_room"],"access":"business_hours_or_owner_permission"},
+    {"id":"garment_shop","interior_tier":"B","rooms":["sales_floor","display_racks","counter","stock_room"],"access":"business_hours"},
+    {"id":"mobile_electronics_shop","interior_tier":"B","rooms":["sales_floor","display_counter","repair_bench","stock_room"],"access":"business_hours"},
+    {"id":"pharmacy","interior_tier":"B","rooms":["sales_floor","medicine_shelves","counter","storage"],"access":"business_hours"},
+    {"id":"barber_shop","interior_tier":"B","rooms":["customer_area","chairs","mirror_wall","wash_station"],"access":"business_hours"},
+    {"id":"mechanic_workshop","interior_tier":"B","rooms":["service_bay","tool_wall","counter","parts_storage"],"access":"business_hours_or_permission"},
+    {"id":"bakery_food_shop","interior_tier":"B","rooms":["customer_area","display","counter","prep_area"],"access":"business_hours"},
+    {"id":"restaurant_dhaba","interior_tier":"B","rooms":["dining_area","counter","kitchen","wash_area"],"access":"public_hours"},
+    {"id":"market_stall","interior_tier":"C","rooms":["stall_front","storage_corner"],"access":"business_hours"},
+    {"id":"office","interior_tier":"B","rooms":["reception","work_area","meeting_room","records_or_storage"],"access":"public_reception_or_staff_permission"},
+    {"id":"school_college","interior_tier":"B","rooms":["corridor","classroom","office","yard"],"access":"public_event_or_authorized_access"},
+    {"id":"clinic_hospital","interior_tier":"A","rooms":["reception","waiting_area","consultation","corridor"],"access":"public_hours_and_restricted_clinical_areas"},
+    {"id":"police_station","interior_tier":"A","rooms":["public_reception","office","interview_room","restricted_area"],"access":"public_reception_only_unless_story_authorized"},
+    {"id":"mall","interior_tier":"A","rooms":["atrium","shops","food_court","service_corridor"],"access":"public_hours"},
+    {"id":"warehouse","interior_tier":"C","rooms":["loading_bay","storage","office_corner"],"access":"staff_or_permission"},
+    {"id":"transport_hub","interior_tier":"A","rooms":["ticket_area","waiting_area","platform_or_bay","staff_area"],"access":"public_and_restricted_zones"}
+  ],
+  "door_system": {
+    "interaction": "contextual_mobile_interact_button_and_range_check",
+    "states":["open","closed","locked","occupied","business_hours_only","quest_restricted","public_access","staff_only"],
+    "door_types":["single_leaf","double_leaf","metal_gate","rolling_shutter","shop_shutter","glass_door"],
+    "required_data":["building_id","door_id","exterior_anchor","facing_direction","interior_archetype","access_rule","return_anchor"],
+    "transition_requirements":["save_player_transform","load_or_stream_interior","preserve_building_and_door_ids","exit_to_same_door","restore_exterior_transform","mobile_collision_and_interaction_test"]
+  },
+  "street_classes":["highway","arterial","collector","housing_street","residential","service_lane","old_city_bazaar_lane","pedestrian_alley","dead_end"],
+  "source_refs":{
+    "dal_bazaar_4k":"https://www.youtube.com/watch?v=51gIXFL2Plo",
+    "old_town_4k":"https://www.youtube.com/watch?v=Sys5OYGmia8",
+    "kacha_fatomand":"https://place.tube/video/lULIhZ-mYeI",
+    "fareed_town_chicher_wala":"https://place.tube/video/C_TD2bK0U0k",
+    "upper_chenab_canal":"https://place.tube/video/F4rJdG6lA_o",
+    "sialkoti_gate_railroad":"https://www.youtube.com/watch?v=GgDFMtaMAhg"
+  }
+}
