@@ -795,3 +795,9 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - No COD-AB file was downloaded/inspected. No Gujranwala City Tehsil polygon, 2025 Town Corporation geometry, or full-city boundary is yet acquired. Do not expand the tiny OSM prototype bbox or label any tehsil geometry as current PLGA 2025 municipal limits.
 - Next: verify COD-AB exact resource terms and obtain its actual tehsil GeoPackage/GeoJSON through a legitimate free route; inspect the Gujranwala district's tehsil names, geometry validity, CRS, bounds and area, then compare only as a historical reference against the Gazette. Continue searching for current 2025 estate/Town Corporation geometry separately.
 - No spending, external contacts, main merge, Godot runtime test or Android test occurred.
+
+
+### geoBoundaries ADM3 candidate identified (1 January 2027)
+- Identified geoBoundaries gbOpen Pakistan ADM3 as a second tehsil-polygon candidate, separate from OCHA COD-AB. Public catalogues describe 554 features and circa-2017 data; source vintage and exact PAK ADM3 metadata need verification.
+- geoBoundaries gbOpen uses source-specific licences (including ODbL, CC BY and CC BY-SA); exact PAK ADM3 `licenseDetail` / `licenseSource` must be checked before commercial use. No blanket licence assumption.
+- No geoBoundaries file downloaded or inspected. It is only a candidate historical tehsil layer, not PLGA 2025 Town Corporation geometry. Continue zero-cost source acquisition and legal/geometry validation before full-city extraction.
