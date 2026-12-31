@@ -66,3 +66,6 @@ The character is a temporary capsule placeholder, not a final human model. Build
 - Follow-up extraction of Gujranwala Annual Policing Plan 2024–25 vehicle-table continuation adds 345 CG125, 60 CB-X 500, 1 Hyundai Shahzore and 1 Foton Tunland D/C to the local fleet catalogue. Exact batch/year/trim remains unresolved; see local support fleet research addendum.
 
 - Added dimension-confidence notes for Gujranwala Hyundai Shahzore (Pakistan H-100 third-party reference dimensions only) and Foton Tunland (official G7 dimensions comparison-only; local generation unresolved). No speculative blockouts created.
+
+
+- Police patrol dispatch foundation: `data/pakistan_police_patrol_system.json` and `scripts/police_patrol_director.gd`. Data-driven Dolphin, Haider, Mounted, Foot and Traffic patrol classes; nearest eligible registered-unit dispatch and incident state tracking. No unverified units are auto-spawned. See `docs/GUJRANWALA_POLICE_PATROL_SYSTEM_RESEARCH_2026-12-31.md`. Godot runtime/Android validation pending.
