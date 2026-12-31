@@ -436,3 +436,13 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Inspected the existing builder and validator before editing. Extended the existing OSM tag-filter profile in place so amenity, shop, tourism, historic and public-transport features are extracted from nodes, ways and relations where OSM tagging supports them; the earlier profile only included nodes for amenity/tourism/historic and node/way shop features.
 - Recorded the exact tag-filter expressions in generated source metadata so future validation/review can identify the extraction profile used for an artifact.
 - This is a pipeline coverage improvement only. It does not create or validate a full-city dataset, prove feature completeness, or resolve the official municipal boundary. The current prototype bbox remains unchanged, and OSMium extraction plus Godot/Android runtime are still pending.
+
+
+## Continuation — Gujranwala linear infrastructure importer extension (31 December 2026)
+
+- Re-fetched the latest branch files and canonical ledger before editing. The existing GeoJSON importer was a first-pass blockout and did not render OSM railway or linear waterway features, even though the extraction pipeline already collected those tags.
+- Extended `godot/scripts/gujranwala_geojson_world.gd` in place with separate railway and waterway materials plus a reusable line-geometry builder. It now renders tagged rail/light-rail/tram/disused/abandoned line features and river/canal/stream/drain/ditch line features when those geometries are present in the imported GeoJSON.
+- Widths are provisional visual blockout widths, not surveyed channel or railway dimensions. OSM feature coverage and operational status are not guaranteed; abandoned/disused features are included as visible reference geometry and must be distinguished in later gameplay/data layers.
+- Structural GitHub re-fetch verification: {"railwayMaterial":true,"canalMaterial":true,"railwayDispatch":true,"waterwayDispatch":true,"linearBuilder":true}. Commit: `cbd2676fa8f64a3056d9bbecd2eacd244f2009e6`.
+- Not runtime verified: no Godot parser/runtime or Android device test was available in this workflow. This change does not provide full-city geometry, a validated municipal boundary, terrain, detailed track/bridge engineering, navigable water or collision-ready canal banks.
+- Next: improve importer QA and chunking against the first verified full-city dataset; acquire/reconcile the lawful municipal/game-coverage polygon before expanding beyond the prototype tile.
