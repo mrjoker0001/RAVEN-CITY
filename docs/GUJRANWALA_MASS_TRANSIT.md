@@ -116,3 +116,27 @@ The Vision Transport 2030 booklet gives a 31.2 km system, 26 stations, 36 articu
 - Add the lighting assets as corridor-wide systems, but avoid placing exactly 1,274 poles by hand; use measured spacing and verified layout drawings.
 - Keep the 10 intersection locations unresolved until an authoritative intersection schedule or route drawing provides their names/chainages.
 - Preserve the 31.2/31.5 km and 24/25/26-station differences in source metadata; do not change the station JSON based only on the older booklet.
+
+
+## EIA document verification — false-positive search result rejected
+
+A search result visually described a "ROUTE - COI MAP" and attributed it to PMA/NESPAK and Gujranwala. Direct inspection of the linked PDF disproved that attribution: the PDF cover is explicitly **Faisalabad Mass Transit System**, dated February 2026, and its contents repeatedly refer to Faisalabad. The map result was a search-index mismatch and MUST NOT be used for Gujranwala route geometry, coordinates, or visual modelling.
+
+Incorrect/mismatched PDF URL (do not use as Gujranwala source):
+https://epd.punjab.gov.pk/index.php/system/files/67.%20Fsd%20Mass%20Transit%20EIA%20Report.pdf
+
+Evidence: the PDF cover/title and disclaimer identify Faisalabad Mass Transit Project; its table of contents and survey sections also identify Faisalabad. A search-engine visual summary alone is not adequate source verification.
+
+A June 2026 public-hearing notice confirms that a separate EIA application/report for the **Construction of Yellow Line Mass Transit Project, Gujranwala** existed and was available via EPA Punjab, but the actual Gujranwala EIA PDF was not located in this research pass. The notice lists the public hearing at Quaid-e-Azam Divisional Public School, GT Road, Gujranwala, on 10 June 2026. This is evidence of the EIA process, not a substitute for the report or its route map.
+
+Research references:
+- EPA Punjab EIA section: https://epd.punjab.gov.pk/eia_section
+- EPA Punjab Gujranwala district office: https://epd.punjab.gov.pk/district_office_gujranwala
+- June 2026 hearing notice index: https://www.dailyads.pk/ad/49314/epa-punjab-public-hearing-yellow-line-mass-transit-project-gujranwala-eia-report
+- NESPAK advertisement page lists a June 2025 invitation for geotechnical investigations for "Yellow Line Mass Transit Corridor, Gujranwala"; this may help identify project procurement records, but does not itself provide the alignment: https://nespak.com.pk/news/advertisements.html
+
+Next verification steps:
+1. Retrieve the actual Gujranwala EIA from EPA Punjab's EIA library or district office; request the report's route/COI map and annexed land-use/traffic drawings.
+2. Check PMA-GMBS project page and NESPAK procurement/bidding records for the corridor alignment, station layout, and geotechnical investigation map.
+3. Do not digitize or georeference any similarly named Faisalabad or Lahore Yellow Line drawing as a Gujranwala asset.
+4. Continue using PMA December 2026 tender station chainages as linear reference only; no station GPS or exact route polyline until a Gujranwala-specific map with coordinate/grid control is verified.
