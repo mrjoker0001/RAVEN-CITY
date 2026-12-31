@@ -13,7 +13,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 PBF = Path("/tmp/pakistan-latest.osm.pbf")
 URL = "https://download.geofabrik.de/asia/pakistan-latest.osm.pbf"
 # west,south,east,north: first playable central-city development tile
-BBOX = "74.12,32.11,74.25,32.21"
+BBOX = "74.17,32.15,74.19,32.17"
 FILTER = Path("/tmp/gujranwala-filter.txt")
 FILTER.write_text("\n".join([
     "w/highway", "a/building", "a/leisure", "a/landuse", "a/natural",
@@ -39,8 +39,8 @@ run("osmium", "export", "/tmp/gujranwala-features.osm.pbf",
     "-o", str(geojson), "--overwrite")
 meta = {
     "name": "Gujranwala Central Development Tile",
-    "bbox_wsen": [74.12, 32.11, 74.25, 32.21],
-    "bbox_note": "Approximate development tile; not an official city boundary.",
+    "bbox_wsen": [74.17, 32.15, 74.19, 32.17],
+    "bbox_note": "Small central-city prototype tile; approximate bounds, not an official city boundary.",
     "source": "© OpenStreetMap contributors",
     "license": "Open Database License (ODbL) 1.0",
     "source_url": "https://www.openstreetmap.org/copyright"
