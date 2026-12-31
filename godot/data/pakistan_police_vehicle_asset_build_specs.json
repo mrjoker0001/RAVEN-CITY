@@ -594,6 +594,41 @@
       "implementation_status": {
         "state": "research_only_no_3d_asset_created"
       }
+    },
+    {
+      "id": "punjab_police_isuzu_ftr_support_truck_research",
+      "display_name": "Punjab Police Isuzu FTR support truck",
+      "status": "research_only_variant_and_body_configuration_unconfirmed",
+      "evidence": "Punjab Police Anti-Riot procurement schedule lists an Isuzu FTR truck. Gujranwala district plan records two trucks but does not identify their make/model. Pakistan-market sources show distinct FTR33 4x2 and FTR33K 6x2 variants; exact police variant/body not established.",
+      "source_dimensions_mm": null,
+      "engine_reference": {
+        "model": "6HH1-S",
+        "displacement_cc": 8226,
+        "output_hp": 200,
+        "scope": "FTR33 4x2 market reference only; not confirmed police vehicle spec"
+      },
+      "geometry_rules": [
+        "Keep FTR33 4x2 rigid and FTR33K 6x2 ten-wheeler as separate chassis configurations.",
+        "Do not build police cargo/body conversion until procurement body-builder or multi-angle local photos establish the fit-out.",
+        "Do not use malformed/inconsistent third-party overall-length dimensions as a modelling basis."
+      ],
+      "sources": [
+        "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+        "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+        "https://all.biz/pk-en/isuzu-ftr33-heavy-duty-truck-gvw-18-000-kg-4x2-forward-control-g4909",
+        "https://all.biz/pk-en/isuzu-ftr33k-6x2-10-wheeler-truck-g85399",
+        "https://docs.vis.com.pk/docs/TrucksandBusesSector201910.pdf#page=5"
+      ],
+      "unresolved": [
+        "exact procurement FTR variant",
+        "4x2/6x2 axle layout",
+        "police body conversion",
+        "Gujranwala allocation",
+        "verified OEM dimensions"
+      ],
+      "implementation_status": {
+        "state": "research_only_no_3d_asset_created"
+      }
     }
   ],
   "validation_gates": [
