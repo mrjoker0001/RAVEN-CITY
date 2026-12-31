@@ -13,6 +13,14 @@ GEOJSON = DATA_DIR / "gujranwala_core.geojson"
 METADATA = DATA_DIR / "source_metadata.json"
 REPORT = DATA_DIR / "validation_report.json"
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def fail(message: str) -> None:
     print(f"ERROR: {message}", file=sys.stderr)
     raise SystemExit(1)
@@ -31,7 +39,7 @@ except (OSError, json.JSONDecodeError) as exc:
 expected_digest = (metadata.get("generated_geojson") or {}).get("sha256")
 if not isinstance(expected_digest, str) or len(expected_digest) != 64:
     fail("source_metadata.json must contain generated_geojson.sha256.")
-actual_digest = hashlib.sha256(GEOJSON.read_bytes()).hexdigest()
+actual_digest = sha256_file(GEOJSON)
 if actual_digest != expected_digest:
     fail("GeoJSON SHA-256 does not match source_metadata.json; artifact may be stale or modified.")
 
