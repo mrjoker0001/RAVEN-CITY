@@ -616,3 +616,13 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - This narrows the next acquisition route to the correct municipal boundary class, but it is **not yet the Gujranwala polygon**: no downloadable feature geometry, CRS, accuracy, exact vintage, service endpoint or commercial reuse permission has been verified. The documented KML tool is an upload/input tool, not proof of official layer export.
 - Next: inspect the normal documented HMIS viewer workflow for selecting Gujranwala and any explicit export/download control. If unavailable, request the specific MC PLGA 2019 GIS feature and written reuse terms from the Urban Unit/PMU. Do not scrape undocumented endpoints, use a hand-drawn polygon as official, or expand the OSM extract before boundary review.
 - No code runtime or Android test was run in this research-only continuation; the existing 0.02° prototype bbox remains unchanged.
+
+
+## Continuation — metric GeoJSON chunking foundation added (31 December 2026)
+
+- Added `tools/chunk_gujranwala_geojson.py` and regression tests in `tests/test_gujranwala_metric_chunks.py`. The tool projects WGS84 input into UTM zone 43N (EPSG:32643), clips vector geometries to exact **1,000 m × 1,000 m** tile rectangles, transforms the clipped results back to WGS84 GeoJSON, and writes a deterministic chunk index with source hash, feature counts, clipping counts, metric bounds and source-boundary provenance.
+- The chunker preserves feature IDs and source properties, adds per-chunk source-index/clipping flags, and rejects invalid/empty geometries instead of silently repairing or dropping them. Cross-tile features are deliberately represented in each intersected tile with geometry clipped to that tile; shared edge geometry may therefore appear in adjacent chunks.
+- Added Shapely and pyproj installation to the existing Gujranwala GitHub Actions workflow; the regression suite runs before chunk generation. The generated chunks and index are included in the workflow artifact.
+- **Scope warning:** the chunker consumes the existing tiny central-city prototype GeoJSON. Its output is explicitly labelled `prototype_extent_chunked_not_full_city`; this is a streaming/geometry pipeline test, not a full Gujranwala map or an official city boundary. The source bbox remains unchanged.
+- Initial CI verification is pending. No Godot runtime, visual rendering or Android device test is claimed. If CI reveals geometry/topology issues, fix them before integrating chunk loading into the game.
+- Commits: chunker `4ef221bbc3cc87d0bd7ff7ef4dac4e6f0f77ee43`; tests `8dc973b82af29496197ed1f7851ed9252cbd9981`; workflow `6198806fc49e57197840049a9ffec7c7c1600779`.
