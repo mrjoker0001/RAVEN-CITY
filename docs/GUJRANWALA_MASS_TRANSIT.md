@@ -272,3 +272,39 @@ A publicly indexed NESPAK IEID post/repost includes a construction progress time
 ### Important distinction: route vs package progress
 
 Station progress observations are not route alignment evidence. The current 25-station chainage register remains the controlling station list for data modelling. Package-level social posts are kept in a separate progress-observation layer, not merged into station coordinates or engineering geometry.
+
+
+## NESPAK official project portfolio and newsletter cross-check
+
+### Official ongoing-project listing
+NESPAK's official Ongoing Projects page lists "Gujranwala Mass Transit System" as an active domestic project:
+https://nespak.com.pk/projects/ongoing-projects.html
+
+This independently confirms the project is in NESPAK's active portfolio. The listing is a project identity/provenance source, not a source for route geometry.
+
+### NESPAK January–March 2026 newsletter
+NESPAK's official newsletter reports a Gujranwala Mass Transit System progress review meeting chaired by the Punjab Transport Minister and attended by Transport Department officials, FWO and NESPAK senior management. It says planning, design and execution timelines were reviewed and coordination/quality were emphasized:
+https://nespak.com.pk/pdf/NRJAN26.pdf#page=8
+
+### NESPAK April–June 2025 newsletter
+NESPAK's official newsletter refers to the project as the "Gujranwala Bus Rapid Transit (BRT) Project" and states NESPAK had an advisory/technical role, with feasibility, design, socio-economic, land acquisition and environmental mitigation issues discussed:
+https://nespak.com.pk/pdf/NRAPR25.pdf#page=4
+
+### NESPAK October–December 2025 newsletter
+Previously recorded: NESPAK says it is providing consultancy for a 31-km mass-transit corridor using 100% electric buses:
+https://nespak.com.pk/pdf/NROCT25.pdf#page=4
+
+### Official project observations — package 03
+A publicly indexed NESPAK IEID Package 03 post provides station-level construction activity observations at Sialkot Bypass, Theri Sani, Chan Da Qila, Jalil Town, Ataawa, City Housing and More Eminabad:
+https://pk.linkedin.com/in/abubakar-shahzad-9564b9375
+
+The latest indexed repost also describes the wider work fronts as underpasses, station structures, drainage, road widening, excavation, steel reinforcement and concrete works:
+https://pk.linkedin.com/in/hamna-tariq-259691294
+
+These are public progress observations, not approved as-built drawings or survey records. They do not provide GPS locations or reliable percentage-complete values.
+
+### Current distinction for RAVEN CITY
+- GMBS main corridor: 31.5 km electric-bus BRT/mass-transit corridor, 25 stations in the December 2026 PMA tender.
+- Feeder electric bus routes: separate local services, initially reported as Chan Da Qila–Lohianwala and Khiali–Jinnah/Nandipur in October 2026.
+- Historic Urban Unit bus routes: legacy proposed network only.
+Do not merge the three systems into a single route network.
