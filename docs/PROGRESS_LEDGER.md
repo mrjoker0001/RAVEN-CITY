@@ -916,3 +916,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Official Gujranwala District geography page lists City, Sadar, Kamoke and Nowshera Virkan as four tehsils, with Cantonment separately, corroborating the administrative names/hierarchy but not independently authenticating the geometry.
 - The large subset remains in a temporary Actions artifact, not committed to game data. These are ODbL tehsil/locality reference polygons, not current PLGA 2025 Town Corporation geometry or the playable city extent. No full-city OSM extraction, Android test or Godot import has begun.
 - Source register updated in commit bded911f8876e4e4da4ba441ccafc734a3ce2393.
+
+
+### Wazirabad district split reconciled against historical COD-AB vintage (1 January 2027)
+- COD-AB v01 is valid from 9 September 2022 and predates the Government of Punjab's Wazirabad district conversion effective 14 October 2022. Official FBR notice reproduces the effective date; Lahore High Court later restored/sustained the district-creation notification after the caretaker suspension, and the 2024 Gujrat Division notification retained Wazirabad as a district.
+- This explains why the historical COD-AB Gujranwala parent extract includes Wazirabad, while the Overture 2026 tehsil candidates and District Gujranwala geography page list City, Sadar, Kamoke and Nowshera Virkan.
+- Caveat: LG&CD's current District Gujranwala directory still lists a Tehsil Council Wazirabad under Gujranwala, conflicting with later district creation/legal/division records. Treat this directory as potentially stale; require current authenticated Board of Revenue/DC boundary maps before final administrative extent selection.
+- Source register updated in commit acf72a16555456566d27f8b94fc82d5dc834192d. No geometry was changed or promoted to current legal boundary.
