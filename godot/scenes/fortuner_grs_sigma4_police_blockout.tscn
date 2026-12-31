@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fortuner_grs_sigma4_police_blockout.gd" id="1_fortuner"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(12, 12)
+
+[node name="Toyota_Fortuner_GR_S_Sigma4_Patrol_Blockout" type="Node3D"]
+script = ExtResource("1_fortuner")
+
+[node name="DisplayFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.025, 0)
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -28, 0)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+position = Vector3(4.7, 2.8, 5.5)
+rotation_degrees = Vector3(-15, 40, 0)
+current = true
+fov = 48.0
