@@ -98,6 +98,7 @@ func _build_world() -> void:
     _add_buildings()
     _add_trees()
     _add_demo_doorway()
+    _add_police_station_prototype()
 
 func _add_buildings() -> void:
     var building_colors: Array[Color] = [
@@ -238,3 +239,15 @@ func _build_police_station_manager() -> void:
     manager.set_script(load("res://scripts/police_station_manager.gd"))
     add_child(manager)
     print("RAVEN CITY: Gujranwala Police Station Manager attached.")
+
+
+func _add_police_station_prototype() -> void:
+    var packed_scene := load("res://scenes/police_station_prototype.tscn") as PackedScene
+    if packed_scene == null:
+        push_warning("RAVEN CITY: police station prototype scene could not be loaded.")
+        return
+    var station := packed_scene.instantiate()
+    station.name = "PoliceStationPrototype_Unmapped"
+    station.position = Vector3(-16.0, 0.0, -25.0)
+    add_child(station)
+    print("RAVEN CITY: unmapped police station prototype placed in fallback test world only.")
