@@ -81,3 +81,38 @@ The machine-readable transcription is stored at `godot/data/gujranwala_mass_tran
 - Recreate the Gondalanwala Tunnel and underpasses as separate traversable structures once exact geometry is verified.
 - Add depot yards, electric-bus charging infrastructure, control facilities, pedestrian access, barriers, lighting and road diversions only where supported by references.
 - Until alignment data is georeferenced, retain station chainages and names in the data catalogue without inventing map pins.
+
+
+## Newly verified infrastructure quantities and design reference
+
+The December 2026 PMA tender's Section 3.2.1 also lists:
+- Approximately 1,274 corridor pole lights (estimated, subject to confirmation at handover).
+- Approximately 555 under-bridge flood lights (estimated, subject to confirmation at handover).
+- 27 lighting control panels (estimated, subject to confirmation at handover).
+- 10 controlled intersections; Annex III-B in the available tender text says there are 10 but does not disclose their names or chainages.
+- Corridor fencing and 4 underpasses.
+- Gakkhar Depot: approximately 6 acres, bus parking, charging, workshop and offices.
+- Eminanabad Depot and a PMA-GMBS Command and Control Centre are also referenced.
+
+Official source: https://pma.punjab.gov.pk/system/files?file=Tender+Document_37.pdf
+
+### Official concept-model reference
+
+Punjab Transport Department, *Chief Minister's Vision Transport 2030*, page 15 (printed page; PDF page 19), contains an architectural scale model labelled Gujranwala Mass Transit System. It visibly depicts elevated guideway sections, connecting ramps, green articulated transit vehicles, elevated station/access structures, wide roads, barriers, streetlights, landscaped strips and surrounding low-rise development.
+
+Official source: https://transport.punjab.gov.pk/system/files/chief-minister-vision-transport-2030.pdf
+
+Treat this as a design-intent visual reference only. It is not a georeferenced alignment or a construction drawing. The PMA tender describes a dedicated bus lane and refers to an elevated portion through its under-bridge lighting provisions, but does not prove every corridor segment is elevated.
+
+### Official source discrepancies to preserve
+
+The Vision Transport 2030 booklet gives a 31.2 km system, 26 stations, 36 articulated buses, 4 SRT/ART units and 2 depots. The later December 2026 PMA tender describes about 31.5 km, 25 stations and two named terminal depots in its scope. Earlier May 2026 approval coverage described 24 stations and three planned depots. These are source/date-specific figures; do not silently combine them. Use the latest PMA station schedule for the current station catalogue, and retain the booklet's 26-station figure as a documented earlier/alternate official publication pending a formal reconciliation.
+
+### Production implications
+
+- Build a modular corridor kit: at-grade dedicated busway, verified elevated viaduct/ramp modules, station platforms, pedestrian access, tunnel portals, underpasses, road barriers, lighting poles, floodlights and fencing.
+- Place each elevated segment only after alignment/engineering evidence confirms it.
+- Model the Gakkhar depot with charging bays, bus parking circulation, workshop and office buildings once its parcel boundary is verified.
+- Add the lighting assets as corridor-wide systems, but avoid placing exactly 1,274 poles by hand; use measured spacing and verified layout drawings.
+- Keep the 10 intersection locations unresolved until an authoritative intersection schedule or route drawing provides their names/chainages.
+- Preserve the 31.2/31.5 km and 24/25/26-station differences in source metadata; do not change the station JSON based only on the older booklet.
