@@ -38,6 +38,15 @@ This note expands the existing Gujranwala GIS pipeline with independent imagery 
 - OpenAerialMap is a discovery and sharing platform for openly contributed aerial imagery.
 - Gujranwala-specific coverage, capture dates, spatial resolution and per-image licences have **not** been confirmed. Treat it as a search lead only; never claim coverage until a real image footprint and its metadata/licence have been inspected.
 
+
+### OpenStreetMap extract fallback — BBBike
+- Public Pakistan extract page: https://data.bbbike.org/osm/region/asia/pakistan/
+- The page lists a Pakistan PBF extract, weekly updates, and a last update of 27 December 2026 at the time checked; it also links to the Pakistan GeoJSON region polygon. The PBF direct URL is https://data.bbbike.org/osm/pbf/region/asia/pakistan.osm.pbf.
+- The extract is OSM-derived and remains subject to ODbL attribution/share-alike obligations. Verify the provider's current page date and licence before every snapshot; do not treat the region polygon as the Gujranwala MC/playable boundary.
+- Added `tools/osm_extract_download.py` to try Geofabrik first and BBBike second, clean partial downloads, reject undersized files and record the provider/source URL. Added `tests/test_osm_extract_download.py` for fallback, partial-file cleanup and provider identification.
+- Updated the existing `tools/build_gujranwala_osm.py` in place to use the ordered source list, with optional `GUJRANWALA_OSM_PBF_URLS` override, and record the selected provider in source metadata. The default extent remains the tiny central prototype bbox unless a reviewed polygon is supplied.
+- This is a fallback route, not proof that the GitHub runner can reach BBBike or that the 166 MB PBF has been acquired. The next CI run must verify actual download and extract execution.
+
 ## 2. Street-level imagery candidates
 
 ### KartaView
