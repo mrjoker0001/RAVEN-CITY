@@ -1,7 +1,119 @@
 extends Node3D
 
-## RAVEN CITY mobile prototype entry point.
-## This first milestone intentionally uses a lightweight test scene.
+## RAVEN CITY - Pakistan environment prototype.
+## Procedural placeholder geometry keeps this first visual test lightweight.
 
 func _ready() -> void:
-    print("RAVEN CITY prototype initialized.")
+    _build_environment()
+    _build_world()
+    print("RAVEN CITY Pakistan environment prototype initialized.")
+
+func _material(color: Color, roughness_value: float = 1.0) -> StandardMaterial3D:
+    var material := StandardMaterial3D.new()
+    material.albedo_color = color
+    material.roughness = roughness_value
+    return material
+
+func _add_plane(node_name: String, dimensions: Vector2, position_value: Vector3, color: Color) -> MeshInstance3D:
+    var instance := MeshInstance3D.new()
+    instance.name = node_name
+    var plane := PlaneMesh.new()
+    plane.size = dimensions
+    instance.mesh = plane
+    instance.material_override = _material(color)
+    instance.position = position_value
+    add_child(instance)
+    return instance
+
+func _add_box(node_name: String, dimensions: Vector3, position_value: Vector3, color: Color) -> MeshInstance3D:
+    var instance := MeshInstance3D.new()
+    instance.name = node_name
+    var mesh := BoxMesh.new()
+    mesh.size = dimensions
+    instance.mesh = mesh
+    instance.material_override = _material(color)
+    instance.position = position_value
+    add_child(instance)
+    return instance
+
+func _build_environment() -> void:
+    var world_environment := WorldEnvironment.new()
+    var environment := Environment.new()
+    environment.background_mode = Environment.BG_SKY
+    var sky := Sky.new()
+    var sky_material := ProceduralSkyMaterial.new()
+    sky_material.sky_top_color = Color(0.12, 0.34, 0.62)
+    sky_material.sky_horizon_color = Color(0.66, 0.79, 0.88)
+    sky_material.ground_bottom_color = Color(0.20, 0.25, 0.18)
+    sky_material.ground_horizon_color = Color(0.68, 0.75, 0.70)
+    sky.sky_material = sky_material
+    environment.sky = sky
+    environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    environment.ambient_light_color = Color(0.72, 0.79, 0.88)
+    environment.ambient_light_energy = 0.65
+    world_environment.environment = environment
+    add_child(world_environment)
+
+    var sun := DirectionalLight3D.new()
+    sun.name = "PakistaniSunlight"
+    sun.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
+    sun.light_energy = 1.15
+    sun.shadow_enabled = true
+    add_child(sun)
+
+func _build_world() -> void:
+    _add_plane("Grassland", Vector2(120.0, 120.0), Vector3.ZERO, Color(0.20, 0.34, 0.18))
+    _add_plane("MainRoad", Vector2(9.0, 100.0), Vector3(0.0, 0.035, 0.0), Color(0.105, 0.12, 0.13))
+
+    for z in range(-45, 50, 10):
+        _add_box("RoadCentreMarking", Vector3(0.22, 0.035, 4.2), Vector3(0.0, 0.075, float(z)), Color(0.94, 0.88, 0.62))
+
+    for side in [-1.0, 1.0]:
+        _add_box("RoadEdgeLine", Vector3(0.14, 0.025, 100.0), Vector3(side * 4.15, 0.07, 0.0), Color(0.88, 0.88, 0.82))
+
+    _add_buildings()
+    _add_trees()
+
+func _add_buildings() -> void:
+    var building_colors: Array[Color] = [
+        Color(0.76, 0.66, 0.51),
+        Color(0.82, 0.78, 0.67),
+        Color(0.66, 0.70, 0.69),
+        Color(0.72, 0.57, 0.43)
+    ]
+    var positions: Array[Vector3] = [
+        Vector3(-13.0, 3.0, -17.0),
+        Vector3(14.0, 4.0, -25.0),
+        Vector3(-17.0, 2.5, 8.0),
+        Vector3(16.0, 3.5, 17.0),
+        Vector3(-12.0, 3.0, 32.0),
+        Vector3(13.0, 2.8, 39.0)
+    ]
+    for i in range(positions.size()):
+        var height_value := positions[i].y * 2.0
+        _add_box("PlaceholderPakistaniBuilding", Vector3(8.0, height_value, 9.0), positions[i], building_colors[i % building_colors.size()])
+
+func _add_trees() -> void:
+    for z in range(-40, 46, 14):
+        _add_tree(Vector3(-8.0, 0.0, float(z)))
+        _add_tree(Vector3(8.0, 0.0, float(z) + 6.0))
+
+func _add_tree(tree_position: Vector3) -> void:
+    var trunk := MeshInstance3D.new()
+    var trunk_mesh := CylinderMesh.new()
+    trunk_mesh.top_radius = 0.22
+    trunk_mesh.bottom_radius = 0.34
+    trunk_mesh.height = 2.2
+    trunk.mesh = trunk_mesh
+    trunk.material_override = _material(Color(0.30, 0.19, 0.10))
+    trunk.position = tree_position + Vector3(0.0, 1.1, 0.0)
+    add_child(trunk)
+
+    var crown := MeshInstance3D.new()
+    var crown_mesh := SphereMesh.new()
+    crown_mesh.radius = 1.35
+    crown_mesh.height = 2.7
+    crown.mesh = crown_mesh
+    crown.material_override = _material(Color(0.12, 0.29, 0.13))
+    crown.position = tree_position + Vector3(0.0, 2.9, 0.0)
+    add_child(crown)
