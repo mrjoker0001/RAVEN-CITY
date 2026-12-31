@@ -342,3 +342,11 @@ A feature is only marked COMPLETE when:
 - Published standing orders describe black shirt/trousers/socks/cap and black/camel field boots. Provincial procurement lists 60 fabricated Toyota single-cabin pickups and 56 Elite-pattern fabricated single-cabin vehicles; neither is a Gujranwala local allocation.
 - Extended godot/data/pakistan_police_patrol_system.json with elite_force_deu, elite_specialist_support and sensitive_site_security. Added godot/scripts/elite_force_coordinator.gd to register DEU units manually with shared patrol director and request specialist support; main.gd startup integration added.
 - No personnel/vehicles auto-spawn. Gujranwala DEU headcount, exact base, local vehicle chassis/allocation and current deployment remain unverified. Godot parser/runtime and Android validation pending.
+
+
+### Gujranwala Police Station System — directory and management foundation
+- Added `godot/data/gujranwala_police_stations.json` from current official CPO Gujranwala directory: ten circles and station names. Preserved discrepancy with 2024–25 annual plan (24 stations, different division/circle snapshot); no invented coordinates or boundary polygons.
+- Added `godot/scripts/police_station_manager.gd`: station lookup, staff role/shift roster, on-duty state, vehicle parking/deployed/maintenance register, station-scoped patrol registration and incident dispatch via existing `RavenPolicePatrolDirector`.
+- Integrated `PoliceStationManager` at startup after shared patrol director. Station ID is currently a gameplay jurisdiction key; accurate map dispatch still requires official jurisdiction polygons and georeferenced station positions.
+- Elite Force coordinator remains separate and district-level; no unverified DEU station/base assignment. No automatic personnel or vehicle spawning.
+- Research: `docs/GUJRANWALA_POLICE_STATION_SYSTEM_RESEARCH_2026-12-31.md`. Structural checks and GitHub persistence verified after writes; Godot runtime/Android validation pending.
