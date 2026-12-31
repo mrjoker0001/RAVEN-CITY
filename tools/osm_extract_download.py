@@ -5,7 +5,7 @@ import urllib.request
 from pathlib import Path
 
 
-def download_osm_pbf(urls, destination, min_bytes=1_000_000, timeout=300):
+def download_osm_pbf(urls, destination, min_bytes=1_000_000, timeout=45):
     """Download the first valid source; remove partial files before trying the next."""
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
