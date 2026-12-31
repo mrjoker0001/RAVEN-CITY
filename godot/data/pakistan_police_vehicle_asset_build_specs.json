@@ -103,7 +103,20 @@
         "exact Dolphin police bike model year and local batch trim",
         "police paint/graphics and accessories",
         "whether all Gujranwala patrol bikes used identical specification"
-      ]
+      ],
+      "implementation_status": {
+        "blockout_script": "godot/scripts/cb500x_dimensioned_blockout.gd",
+        "preview_scene": "godot/scenes/cb500x_dimensioned_blockout.tscn",
+        "state": "procedural_primitive_blockout_created_not_import_or_runtime_tested",
+        "limitations": [
+          "primitive geometry only",
+          "no accurate fairing surfaces or detailed engine",
+          "wheel assemblies are static and not connected to vehicle physics",
+          "no rider",
+          "police livery remains generic modular preview only",
+          "not a final realistic mesh or playable motorcycle"
+        ]
+      }
     },
     {
       "id": "toyota_hilux_n140_single_double_cab",
