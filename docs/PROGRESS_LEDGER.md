@@ -298,7 +298,6 @@ This is the single source of truth for work already completed, current state, kn
 - Add more Gujranwala districts only after the central vertical slice is geographically and visually validated.
 
 ## Definition of done
-
 A feature is only marked COMPLETE when:
 1. Code/data exists on the working branch.
 2. Relevant files are fetched/reviewed and structural validation passes.
@@ -537,3 +536,16 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Added these contacts and their intended use to `docs/GUJRANWALA_MAP_SOURCES.md`. No email or phone call has been sent; the user must authorize/contact the offices if an external request is to be made.
 - Preferred next step is to request MC 2019 boundary GIS/KML/Shapefile, coordinate reference system, source date, metadata, and permitted reuse/redistribution terms directly from Metropolitan Corporation Gujranwala, copying PMU-LGCDD if needed. Request separate MC 2013, MC 2019 and EBA layers if available.
 - Repository source notes and canonical ledger remain the sole tracking records. No data file or boundary geometry has yet been acquired; no full-city extraction or Android test is claimed.
+
+## Continuation — Gujranwala satellite, aerial and street-imagery research (31 December 2026)
+
+- Re-read the canonical ledger and existing Gujranwala map source register before adding new research. Added `docs/GUJRANWALA_IMAGERY_RESEARCH_2026-12-31.md` (commit `3578abb8b5babebed36ec280c6a2f7499a16ad54`) as a dedicated register; no existing GIS files or trackers were recreated.
+- Identified Copernicus Sentinel-2 as an openly licensed satellite source. Its 10 m bands are appropriate for broad land-cover, water/green-space and urban-edge/change QA, not individual building footprints, narrow streets or facade-level detail. Record scene IDs, sensing dates, CRS, cloud cover, pixel size and processing metadata.
+- Identified The Urban Unit HMIS metadata/viewer as a strong Gujranwala urban-expansion evidence source: its metadata describes multi-date high-resolution satellite-image-derived urban extents, including Gujranwala and a 2023 city layer. Direct downloadable Gujranwala data/API and commercial redistribution terms remain unverified; its visible KML function is documented as KML upload for user-defined geometry, not proof of layer export.
+- Identified OpenAerialMap as an open aerial-imagery discovery platform, but Gujranwala coverage has not been confirmed.
+- Identified Mapillary and KartaView as potential street-level imagery sources. Their platform documentation describes crowdsourced imagery and CC-BY-SA licensing, but actual Gujranwala sequence coverage, timestamps and density have not been verified. A KartaView nearby-photo API lookup was inaccessible in this environment; do not claim coverage.
+- Added two named Explore PK Gujranwala drone-tour references (11 May 2025 and 10 April 2025) with publisher-described landmark lists. These are observation leads, not survey geometry; YouTube rights do not permit downloading/reusing footage without permission/licence.
+- Added three Gujranwala Pexels aerial assets (one aerial highway video and two aerial photographs). Pexels licence allows commercial use subject to its restrictions; standalone redistribution is prohibited and depicted brands/people/third-party works may carry separate rights. Retain contributor, URL, retrieval date and licence evidence if any shipped asset is used.
+- Added a separate Pakistan map-publication compliance gate referencing the Surveying and Mapping Act 2014, 2020 amendment and Survey of Pakistan public registration guidance. This is not a legal opinion: before distributing a Gujranwala/Pakistan map in the game, obtain qualified legal guidance and written Survey of Pakistan clarification on registration, map vetting/clearance and applicable data-use requirements. Open-source data licences do not automatically resolve local regulatory requirements.
+- No satellite scenes, street-imagery sequences, drone videos or Pexels assets were downloaded or added to the game. No actual city-scale polygon, full-city OSM extract, Godot runtime test or Android test was produced by this research update. The 0.02° prototype bbox remains unchanged.
+- Next: verify real Gujranwala street-imagery coverage by coordinates; inspect Urban Unit's documented data-download/API route and reuse terms; acquire cloud-filtered Sentinel-2 scenes with provenance; then cross-check them against existing OSM and official boundary evidence. Preserve the founder-approved Gujranwala-first sequence.
