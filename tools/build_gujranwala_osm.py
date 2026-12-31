@@ -27,6 +27,9 @@ POLYGON_FILE = os.environ.get("GUJRANWALA_OSM_POLYGON", "").strip()
 EXTENT_NAME = os.environ.get("GUJRANWALA_EXTENT_NAME", "central_city_prototype_tile")
 BOUNDARY_SOURCE = os.environ.get("GUJRANWALA_BOUNDARY_SOURCE", "prototype_bbox_only")
 BOUNDARY_CONFIDENCE = os.environ.get("GUJRANWALA_BOUNDARY_CONFIDENCE", "provisional")
+EXTRACT_STRATEGY = os.environ.get("GUJRANWALA_OSM_EXTRACT_STRATEGY", "complete_ways")
+if EXTRACT_STRATEGY not in {"complete_ways", "smart", "simple"}:
+    raise RuntimeError("GUJRANWALA_OSM_EXTRACT_STRATEGY must be complete_ways, smart, or simple")
 FILTER_EXPRESSIONS = [
     "nwr/highway", "nwr/building", "nwr/leisure", "nwr/landuse",
     "nwr/natural", "nwr/waterway", "nwr/railway", "nwr/amenity",
@@ -71,7 +74,7 @@ download_info = download_osm_pbf(SOURCE_URLS, PBF)
 pbf_sha256 = sha256_file(PBF)
 pbf_bytes = PBF.stat().st_size
 retrieved_at = datetime.now(timezone.utc).isoformat()
-print("Clipping the selected Gujranwala extent...")
+print(f"Extracting OSM objects for the selected Gujranwala extent (strategy={EXTRACT_STRATEGY})...")
 extract_args = ["osmium", "extract"]
 if POLYGON_FILE:
     polygon_path = Path(POLYGON_FILE)
@@ -93,7 +96,7 @@ else:
     extract_args.extend(["--bbox", BBOX])
     extent_method = "prototype_bbox" if EXTENT_NAME == "central_city_prototype_tile" else "configured_bbox"
 extract_args.extend([
-    "--strategy", "complete_ways",
+    "--strategy", EXTRACT_STRATEGY,
     "-o", "/tmp/gujranwala-tile.osm.pbf", str(PBF), "--overwrite"
 ])
 run(*extract_args)
@@ -111,11 +114,13 @@ meta = {
     "boundary_source": BOUNDARY_SOURCE,
     "boundary_confidence": BOUNDARY_CONFIDENCE,
     "bbox_note": (
-        "Bounds are the reviewed polygon envelope; the extract itself is clipped "
-        "to the polygon."
+        "The region selector is a reviewed polygon; Osmium does not clip OSM objects. "
+        "The selected strategy may retain complete ways with nodes outside the polygon."
         if POLYGON_FILE else
-        "Prototype/configured rectangle only; not proof of full city coverage."
+        "Prototype/configured rectangle only; not proof of full city coverage. "
+        "Osmium does not clip OSM objects and complete ways may extend beyond the bbox."
     ),
+    "extract_strategy": EXTRACT_STRATEGY,
     "source": "© OpenStreetMap contributors",
     "license": "Open Database License (ODbL) 1.0",
     "source_url": "https://www.openstreetmap.org/copyright",
