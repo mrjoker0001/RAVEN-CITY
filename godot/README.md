@@ -39,3 +39,5 @@ The character is a temporary capsule placeholder, not a final human model. Build
 - A separate Toyota Hilux Vigo Champ (AN10/AN20/AN30 family) blockout preview is available at `scenes/hilux_vigo_champ_blockout.tscn`. It has selectable single/double-cab silhouettes and a Champ-specific front-fascia placeholder. It is deliberately independent of the Revo model; all dimensions are provisional visual placeholders, not OEM specifications. Runtime/device validation is pending.
 
 - A separate Toyota Hilux N140 (1997–2005) visual blockout is available at `scenes/hilux_n140_blockout.tscn`, with single/double-cab selection and late-1990s boxy styling cues. Catalogue dimensions are generation-level only; wheelbase and detailed geometry remain provisional. No Godot runtime or Android validation has been performed.
+
+- Toyota Hilux Vigo pre-Champ (AN10/AN20/AN30) has its own preview scene at `scenes/hilux_vigo_pre_champ_blockout.tscn`, separate from the Vigo Champ and Revo shells. Single/double-cab options are schematic; all dimensions are provisional and runtime/Android testing is pending.
