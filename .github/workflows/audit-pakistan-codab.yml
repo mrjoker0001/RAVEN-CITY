@@ -9,7 +9,7 @@ on:
   schedule:
     - cron: "20 3 1 * *"
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: pakistan-codab-audit
   cancel-in-progress: false
@@ -32,13 +32,25 @@ jobs:
           sha256sum /tmp/codab/PAK_ADM3_tehsils_geojson.zip
           unzip -t /tmp/codab/PAK_ADM3_tehsils_geojson.zip
       - name: Install geometry validation dependency
-        run: python -m pip install --disable-pip-version-check shapely
+        run: python -m pip install --disable-pip-version-check shapely pyproj
       - name: Audit tehsil layer and extract Gujranwala parent-district candidates
         run: |
           python tools/audit_pakistan_codab.py \
             /tmp/codab/PAK_ADM3_tehsils_geojson.zip \
             --out-dir /tmp/codab/audit
-      - name: Upload source archive and audit report (not committed to repository)
+      - name: Commit the labelled historical Gujranwala tehsil reference
+        run: |
+          mkdir -p godot/data/reference/historical
+          cp /tmp/codab/audit/PAK_ADM3_tehsils_gujranwala_only.geojson godot/data/reference/historical/gujranwala_codab_tehsil_context.geojson
+          cp /tmp/codab/audit/codab_audit_report.json godot/data/reference/historical/gujranwala_codab_tehsil_context_metadata.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add godot/data/reference/historical/gujranwala_codab_tehsil_context.geojson godot/data/reference/historical/gujranwala_codab_tehsil_context_metadata.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add historical Gujranwala tehsil context reference"
+            git push origin HEAD:develop-gujranwala-city
+          fi
+      - name: Upload source archive and audit report
         if: always()
         uses: actions/upload-artifact@v4
         with:
