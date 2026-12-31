@@ -145,3 +145,19 @@ This note expands the existing Gujranwala GIS pipeline with independent imagery 
 - HMIS public landing material mentions APIs in general, but the pages/manual reviewed in this pass do not identify a public spatial feature-service endpoint, WFS/FeatureServer URL, downloadable MC-boundary GeoJSON/Shapefile, or API contract for this layer.
 - Therefore no viewer screenshot, map printout, undocumented request endpoint or visual trace is accepted as a replacement for the actual source polygon. The acquisition request should ask specifically for the Gujranwala MC PLGA 2019 feature, native format (SHP/GeoPackage/GeoJSON/KML), CRS, coordinate accuracy, source/vintage, and written commercial game redistribution terms.
 - References: HMIS v3 GIS manual sections 11.2–11.4 (https://ict.urbanunit.gov.pk/web_hmis_v3/Assets/manuals/user_manual_hmis.pdf); GIS viewer (https://ict.urbanunit.gov.pk/web_hmis_v3/gis.php); HMIS portal (https://ict.urbanunit.gov.pk/web_hmis/public/).
+
+
+### HMIS spatial-layer inventory cross-check — 31 December 2026
+The public HMIS v2/v3 metadata exposes a useful research inventory beyond the MC boundary class:
+- **Administrative context:** province, division, district and tehsil boundaries (metadata vintage May 2023), MC boundary (PLGA 2019), Cantonment and DHA.
+- **Transport context:** national highways/highways (2018), motorways (2022), secondary roads (2018), railway track (2014–16) and railway stations (2015–16). These are dated reference layers and must be reconciled with current OSM/official transport sources before use.
+- **Urban form:** built-up 2017 and 2023–24, and urban expansion 1995/2005/2015/2022/2023, with Gujranwala explicitly listed among covered cities.
+- **Utilities:** Gujranwala is explicitly included in the sewerage-lines 2016–24 inventory; water-supply lines 2016–24 are also listed for Gujranwala in the v3 metadata.
+- **Other contextual data:** public schools (2018), electricity network (2010), protected areas (2018), flood extent (2010–14), fault lines/earthquake zones (2022), and 2023–24 night-light mosaic at 10 m resolution (source CBAS; its copyright remains with CBAS).
+- Metadata proves layer descriptions, dates and listed city coverage; it does not prove a downloadable vector or a licence for game redistribution. Keep all dated layers as QA/reference evidence, not unverified current operational truth.
+- Sources: HMIS v2 metadata https://ict.urbanunit.gov.pk/web_hmis_v2/public/metadata ; HMIS v3 metadata https://ict.urbanunit.gov.pk/web_hmis_v3/MetaData.php ; HMIS GIS viewer https://ict.urbanunit.gov.pk/web_hmis_v3/gis.php .
+
+### KartaView coverage probe queued for CI — 31 December 2026
+- Integrated the existing conservative metadata-only probe into the Gujranwala workflow, using only the already configured 0.02° central-city prototype bbox, a 500 m sampling grid, maximum 4 API points, 36.5 seconds between requests, and zoom level 17.
+- The step is `continue-on-error` so temporary public API/rate-limit failure cannot block the GIS build. It emits metadata-only GeoJSON and a coverage report; it never downloads photo files or stores photo URLs.
+- A zero-result sample will not prove the full city lacks imagery. This is a tiny prototype-tile API smoke/coverage sample, not a full-city street-imagery audit. The run must finish before any coverage statement is made.
