@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/suzuki_mehran_police_blockout.gd" id="1_mehran"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(8, 8)
+
+[node name="Suzuki_Mehran_SB308_Patrol_Blockout" type="Node3D"]
+script = ExtResource("1_mehran")
+trim_variant = 0
+police_equipment_preview = false
+
+[node name="DisplayFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.025, 0)
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -28, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+position = Vector3(3.4, 2.0, 4.0)
+rotation_degrees = Vector3(-14, 40, 0)
+current = true
+fov = 48.0
