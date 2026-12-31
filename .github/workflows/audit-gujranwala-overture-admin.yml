@@ -1,0 +1,41 @@
+name: Audit Overture Gujranwala administrative candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop-gujranwala-city]
+    paths:
+      - '.github/workflows/audit-gujranwala-overture-admin.yml'
+      - 'tools/acquire_gujranwala_overture_admin_candidates.py'
+permissions:
+  contents: read
+concurrency:
+  group: gujranwala-overture-admin-candidates
+  cancel-in-progress: false
+jobs:
+  acquire-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Gujranwala work branch
+        uses: actions/checkout@v4
+        with:
+          ref: develop-gujranwala-city
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Overture CLI and geodesic QA
+        run: python -m pip install --disable-pip-version-check overturemaps shapely pyproj
+      - name: Acquire and audit regional Pakistan administrative candidates
+        run: >-
+          python tools/acquire_gujranwala_overture_admin_candidates.py
+          --bbox 73.60,31.70,74.65,32.65
+          --out-dir artifacts/overture-gujranwala-admin
+      - name: Upload regional boundary candidate subset and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raven-city-gujranwala-overture-admin-candidates
+          path: artifacts/overture-gujranwala-admin/
+          if-no-files-found: warn
+          retention-days: 30
