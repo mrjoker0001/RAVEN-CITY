@@ -72,6 +72,16 @@
           "https://www.pakwheels.com/new-cars/toyota/hilux/2005-2016/"
         ],
         "confidence": "medium; source describes the 2012 Champ refresh, but Pakistan showroom model-year boundaries and all local trims need image-by-image verification"
+      },
+      "blockout_implementation": {
+        "state": "independent_visual_blockout_created_dimensions_provisional_runtime_unverified",
+        "script": "godot/scripts/hilux_vigo_champ_blockout.gd",
+        "scene": "godot/scenes/hilux_vigo_champ_blockout.tscn",
+        "variants": [
+          "Vigo Champ Double Cab",
+          "Vigo Champ Single Cab"
+        ],
+        "note": "Separate AN10/AN20/AN30-era blockout, not a Revo reskin. All dimensional envelope values are provisional visual placeholders pending exact Pakistan-market variant verification."
       }
     },
     {
