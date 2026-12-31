@@ -227,3 +227,19 @@ This is a historic planning/mobility study, not proof these bus routes are opera
 - Request the full Gujranwala Yellow Line EIA package, drawing register, route/COI map, ROW map, station layout, and coordinate reference system.
 - Request the June 2025 Gujranwala Yellow Line geotechnical investigation bidding document and any annexed site/alignment plans from NESPAK's advertisements archive.
 - Keep the historic Urban Unit map in a separate "legacy_transport_reference" layer; never merge it into the current GMBS route.
+
+
+## NESPAK primary procurement and consultant confirmation
+
+NESPAK's official advertisements archive lists the following Gujranwala-specific procurement item:
+- "Invitation for Bids Yellow Line Mass Transit Corridor, Gujranwala Geotechnical Investigations"
+- Publication date: 19 June 2025.
+- The archive lists three associated resources: Bidding Document, Technical Evaluation Report, and Financial Evaluation Report.
+- Official archive: https://nespak.com.pk/news/advertisements.html
+
+NESPAK's October–December 2025 quarterly newsletter separately confirms that NESPAK is providing consultancy services for the Gujranwala Mass Transit System, describing a 31-km corridor operated with 100% electric buses:
+https://nespak.com.pk/pdf/NROCT25.pdf#page=4
+
+These are high-confidence project/procurement provenance records. The archive page's linked bidding/evaluation documents have not yet been individually retrieved and inspected in this pass. The existence of geotechnical procurement records does not itself establish the route alignment or geotechnical borehole locations.
+
+Next retrieval priority: obtain the three linked 19 June 2025 documents from the NESPAK archive, especially the Bidding Document and its scope/site plan annexures. Search for a location schedule, chainage, borehole coordinates, route plan, and drawing register. Do not infer alignment from borehole names without source drawings.
