@@ -923,3 +923,9 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - This explains why the historical COD-AB Gujranwala parent extract includes Wazirabad, while the Overture 2026 tehsil candidates and District Gujranwala geography page list City, Sadar, Kamoke and Nowshera Virkan.
 - Caveat: LG&CD's current District Gujranwala directory still lists a Tehsil Council Wazirabad under Gujranwala, conflicting with later district creation/legal/division records. Treat this directory as potentially stale; require current authenticated Board of Revenue/DC boundary maps before final administrative extent selection.
 - Source register updated in commit acf72a16555456566d27f8b94fc82d5dc834192d. No geometry was changed or promoted to current legal boundary.
+
+
+### Overture tehsil topology and vintage area comparison completed (1 January 2027)
+- Local geometry QA of the regional Overture subset found City Gujranwala and Sadar Gujranwala tehsil polygons are valid and touch with zero overlap area; City does not intersect the Kamoke or Nowshera Virkan candidates.
+- Overture City+Sadar combined area is 898.108 km² versus historical COD-AB Gujranwala 862.887 km² (+4.08%). Overture Kamoke is 691.615 km² vs COD-AB 675.726 (+2.35%); Overture Nowshera Virkan 877.822 vs 876.244 (+0.18%). These are only area comparisons across different vintages/sources, not proof of geometry correspondence or legal status.
+- Source register updated in commit 19029f27e51a82e574df7bf72ee43bf4e9ca9673. Keep both sources separate; no city boundary has been promoted and no full-city extraction started.
