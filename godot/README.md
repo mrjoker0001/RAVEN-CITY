@@ -56,3 +56,6 @@ The character is a temporary capsule placeholder, not a final human model. Build
 
 
 - Punjab Police Hino support-fleet research: `docs/PUNJAB_POLICE_HINO_BUS_COASTER_RESEARCH_2026-12-31.md`. The provincial purchase schedule lists one 17-seat Hino bus and forty 27-seat Hino mini-buses for Anti-Riot Unit; the 2023–24 inventory lists five Hino buses and four Hino Coasters. Chassis/body-builder identities and Gujranwala allocation are not established, so no speculative Hino model has been created.
+
+
+- Punjab Police Isuzu FTR support-truck research: `docs/PUNJAB_POLICE_ISUZU_FTR_SUPPORT_TRUCK_RESEARCH_2026-12-31.md`. Provincial Anti-Riot procurement lists Isuzu FTR; Gujranwala 2024–25 plan records two trucks without model identity. FTR33 4x2 and FTR33K 6x2 are kept separate; no speculative police truck blockout has been made.
