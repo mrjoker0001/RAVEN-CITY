@@ -12,7 +12,7 @@ This is the single source of truth for work already completed, current state, kn
 ## Current verified state
 
 - Latest development work is on `develop-gujranwala-city`.
-- Latest known commit from the current session: `a34aca76bf27a75140018bab67410c57e0f2db06` (PakWheels/Pakistan car reference research documentation; preceding commits add the catalogue, loader and startup integration).
+- Latest known commit from the current session: `b3229262a8ee1541ed24ffa751a8463a01fe3bb1` (expanded Pakistan car generation research; subsequent documentation and ledger commits follow).
 - The previous life catalogue loader commit is `1fa93190884f5e9fc0d6b8dde44b4b6cfd670c25`.
 - Files created/updated in this session were fetched again from GitHub after writing where noted in the prior turn; the new loader and startup integration commits were returned successfully by GitHub.
 - No Godot runtime/compiler is available in this workflow. GDScript syntax, project import, runtime loading, visual quality and phone performance remain unverified until opened/tested in Godot Android Editor on target hardware.
@@ -99,6 +99,7 @@ This is the single source of truth for work already completed, current state, kn
 
 ### Generation-specific car research — Pakistan-market silhouettes
 - Added `godot/data/pakistan_car_generation_research.json` with 16 initial generation records for Suzuki Alto, Suzuki Cultus, Toyota Corolla and Honda Civic; commit `582b77165c1c2595ffe66b7c9b3ccdfb16ae8d2f`.
+- Expanded generation research from 16 to 24 records in commit `b3229262a8ee1541ed24ffa751a8463a01fe3bb1`: added Pakistan-local Suzuki Mehran, local and JDM Wagon R as separate body records, local Swift RS413 seed, Honda City GD pre-facelift/GD facelift/GM2, and Honda Civic FD. Added source-specific dimensions and confidence/mapping caveats. This remains research data, not final 3D geometry.
 - Research separates Pakistan-local generations from JDM/import generations where known; includes generation/year discovery notes, broad visual traits, available dimensions, source URLs and missing-data markers.
 - Early verified examples: local Alto dimensions cross-referenced to Suzuki Pakistan specification sheet (3395 x 1475 x 1490 mm; 2460 mm wheelbase); 2008–2014 Corolla (4540 x 1760 x 1480 mm; 2600 mm wheelbase); 2007–2017 Cultus exterior description and dimensions; Mehran specs retained as a future priority reference. Exact variants and facelift differences still need confirmation.
 - Research references include PakWheels generation/spec pages and the official Suzuki Pakistan Alto specification PDF. Source URLs and limitations are embedded in the JSON.
@@ -159,3 +160,5 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: refined the door interaction loop so mobile interaction appears only when a door is in range and follows that door’s access/open state; per-door range now drives player targeting. Runtime test pending.
 - 2026-12-31: researched PakWheels new/used car indexes and sitemap; added 94-model Pakistan car reference catalogue, validator/lookup loader and startup integration, plus rights-aware original 3D asset workflow. Structural verification complete; game runtime and assets pending.
 - 2026-12-31: expanded car research with 16 generation-level records for Alto, Cultus, Corolla and Civic; added generation research loader and startup integration. Still reference data only; no car models or in-game vehicles yet.
+
+- 2026-12-31: expanded Pakistan car generation research from 16 to 24 records, prioritizing Mehran, Wagon R local/JDM distinction, Swift, Honda City GD/GM2 and Civic FD. Added source-backed dimensions and documented unresolved chassis/year/facelift mapping. No 3D assets created; runtime remains untested.
