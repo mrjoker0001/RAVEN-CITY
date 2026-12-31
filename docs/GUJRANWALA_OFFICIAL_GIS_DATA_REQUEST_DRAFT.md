@@ -106,3 +106,7 @@ For these materials, please clarify:
 - written permission and conditions for using derived geometry in a commercial game.
 
 The report states that the MC Gujranwala boundary notified in 2013 was used for its calculations and that EBA includes areas beyond MC limits. We therefore request these as dated historical/planning layers only, not as a replacement for the current PLGA 2025 Town Corporation and revenue-estate legal geometries.
+
+
+### PBS map products — format and licence clarification
+The PBS public dissemination schedule lists soft-copy map products for Mouza/Deh, Tehsil/Taluka revenue-estate and Urban Area Master Maps. Before considering any paid map product, please confirm whether Gujranwala-specific copies can be supplied as georeferenced vector data (GeoPackage, Shapefile, File Geodatabase or equivalent) rather than image/PDF only; provide CRS/EPSG, map vintage, positional accuracy, feature schema and update history; and state whether derived geometry may be used and redistributed in a commercial game. The published price schedule alone is not treated as a GIS-vector quote or reuse permission. We prefer any freely available/open vector data first; no purchase is authorized by this draft.
