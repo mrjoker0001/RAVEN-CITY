@@ -748,3 +748,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Updated `docs/GUJRANWALA_MAP_SOURCES.md` with report content, boundary caveats, production interpretation and data-request requirements. Commit: `a4ab8549d2a2e52c5e7bfa9f4299d29c89c19fa5`.
 - Next: add the 2023–2043 report and MC planning PDF to the unsent official GIS request; continue seeking authenticated PLGA 2025 Town Corporation/revenue-estate vectors. Do not digitize a legal boundary from the PDF or expand the OSM extract until an adequately sourced playable extent is approved.
 - No Godot import/runtime test or Android test performed. No merge to `main`.
+
+
+### Official GIS request draft extended for PMU planning source geodata (31 December 2026)
+- Extended `docs/GUJRANWALA_OFFICIAL_GIS_DATA_REQUEST_DRAFT.md` to request native source geodata/QGIS project/GeoPackage or shapefiles behind the PMU 2023–2043 District Gujranwala report and MC Gujranwala planning PDF, with CRS, imagery date, scale, accuracy, field-validation coverage, boundary vintage and commercial-game permission.
+- The request explicitly preserves the report's 2013 MC boundary and EBA as dated planning/historical layers, not current PLGA 2025 legal polygons.
+- Commit: `5f8da8b89592c092f39599be60acce01c45d271e`. The request remains unsent; no agency was contacted.
+- Latest branch head after this update: `5f8da8b89592c092f39599be60acce01c45d271e`. No merge to `main`.
