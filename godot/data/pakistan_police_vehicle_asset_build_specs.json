@@ -180,7 +180,7 @@
     {
       "id": "toyota_hilux_revo_2021_refresh",
       "display_name": "Toyota Hilux Revo 2021 refresh",
-      "status": "refresh_reference_only",
+      "status": "dimensioned_blockout_created_not_production_mesh",
       "body_variants": [
         "single_cabin",
         "double_cabin"
@@ -189,7 +189,30 @@
         "separate headlamp, grille, bumper and tail-lamp packages from pre-refresh",
         "do not assume every trim has same LED equipment or 18-inch wheel fitment",
         "police conversion is a separate modular scene inherited from a verified base trim"
-      ]
+      ],
+      "implementation_status": {
+        "blockout_script": "godot/scripts/hilux_revo_2021_blockout.gd",
+        "preview_scene": "godot/scenes/hilux_revo_2021_blockout.tscn",
+        "state": "procedural_primitive_dimensioned_blockout_created_not_import_or_runtime_tested",
+        "dimension_baseline_mm": {
+          "length": 5325,
+          "width_wide_body": 1855,
+          "height": 1815,
+          "wheelbase": 3085
+        },
+        "variant_support": [
+          "Revo G/V wide-body preview",
+          "Hilux E standard-width preview"
+        ],
+        "limitations": [
+          "primitive geometry only; no accurate Revo sculpted panels or detailed fascia",
+          "wheel radius and track are visual placeholders, not confirmed trim-specific OEM data",
+          "no drivetrain, suspension, steering or vehicle physics",
+          "single double-cab silhouette only; single-cab shell not built",
+          "police module is generic placeholder with no assigned insignia or lightbar colours",
+          "not a finished realistic mesh or playable vehicle"
+        ]
+      }
     }
   ],
   "validation_gates": [
