@@ -801,3 +801,12 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Identified geoBoundaries gbOpen Pakistan ADM3 as a second tehsil-polygon candidate, separate from OCHA COD-AB. Public catalogues describe 554 features and circa-2017 data; source vintage and exact PAK ADM3 metadata need verification.
 - geoBoundaries gbOpen uses source-specific licences (including ODbL, CC BY and CC BY-SA); exact PAK ADM3 `licenseDetail` / `licenseSource` must be checked before commercial use. No blanket licence assumption.
 - No geoBoundaries file downloaded or inspected. It is only a candidate historical tehsil layer, not PLGA 2025 Town Corporation geometry. Continue zero-cost source acquisition and legal/geometry validation before full-city extraction.
+
+
+### geoBoundaries gb80 and COD-AB licence cross-check (1 January 2027)
+- Rechecked the live geoBoundaries documentation: current API snapshot was gb80 (availability check 30 December 2026); Pakistan ADM2 appears in the gb70→gb80 update list, PAK ADM3 does not. geoBoundaries requires source-specific year, source and licence metadata review.
+- geoBoundaries GitHub repo confirms the PAK ADM3 GeoJSON and metadata are Git LFS objects; GeoJSON LFS pointer declares 9,172,490 bytes and SHA-256 OID cc18531b0b955d11bfe5875f6cf680a57c86bfde7d96be1ebba716906a529388. Actual object/API metadata could not be retrieved. Third-party catalogue says 554 features, 2017 vintage, ODbL 1.0, but another mirror says licence not recorded. Do not ingest until primary metadata confirms licence and attribution.
+- COD-AB UWM catalogue confirms public download resource, 577 ADM3 tehsils and 2022 creation / 2024 review dates. HDX's own licensing guidance confirms CC BY-IGO allows commercial reuse with attribution and change notices; a secondary Pakistan COD-AB register reports CC BY-IGO, but RIMES CKAN mirror still says No License Provided. Treat exact Pakistan resource-level licence as unresolved pending HDX metadata/terms check.
+- Attempts to download the UWM-linked HDX GeoJSON ZIP and geoBoundaries API/LFS objects failed in this environment. No actual candidate geometry has been downloaded, hashed or validated.
+- Keep both sources as free acquisition leads only. Neither defines the 2026 PLGA three-Town-Corporation union. Do not expand the tiny OSM prototype bbox or begin full-city extraction.
+- No payment, external contact, main merge, Godot runtime or Android test.
