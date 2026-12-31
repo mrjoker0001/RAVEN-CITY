@@ -907,3 +907,12 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - This is a stronger provenance lead, not proof of current legal boundary. Cross-check the OSM tehsil polygons against 2026 PLGA Gazette/corrigenda and authenticated maps. Preserve historical OSM geometry and current Town Corporation geometry as separate layers.
 - Added regional admin-only Overture acquisition script/workflow for padded research envelope [73.60,31.70,74.65,32.65] to retrieve the remaining tehsil candidate polygons and inspect the district-wide administrative hierarchy. Workflow/artifact status pending.
 - Source register updated in commit 750f7c15fe7cce5c4a86a6e9d17f3585e5d6cbcb.
+
+
+### Regional Overture tehsil/admin candidate workflow passed (1 January 2027)
+- Run 53026873804 succeeded and uploaded artifact 18354542976 (2,389,509 bytes compressed; ZIP SHA-256 `d1cc0d83c16b708b24837fee778aec3389e4f82de67655f9ff4ad1db85fafb05`).
+- The regional research envelope [73.60,31.70,74.65,32.65] returned 3,161 division points and 248 division_area polygons; Pakistan subset: 3,129 points and 211 areas. All Pakistan geometries passed validity checks.
+- Four tehsil/locality polygons were identified: Gujranwala City 147.097 km², Gujranwala Saddar 751.011 km², Nowshera Virkan 877.822 km², Kamoke 691.615 km². Their OSM relation IDs, update dates and bounds are recorded in the source register. Wazirabad appears only as a separate locality polygon, not a Gujranwala District tehsil candidate in this current subset.
+- Official Gujranwala District geography page lists City, Sadar, Kamoke and Nowshera Virkan as four tehsils, with Cantonment separately, corroborating the administrative names/hierarchy but not independently authenticating the geometry.
+- The large subset remains in a temporary Actions artifact, not committed to game data. These are ODbL tehsil/locality reference polygons, not current PLGA 2025 Town Corporation geometry or the playable city extent. No full-city OSM extraction, Android test or Godot import has begun.
+- Source register updated in commit bded911f8876e4e4da4ba441ccafc734a3ce2393.
