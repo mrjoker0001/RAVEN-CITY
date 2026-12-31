@@ -12,7 +12,7 @@ This is the single source of truth for work already completed, current state, kn
 ## Current verified state
 
 - Latest development work is on `develop-gujranwala-city`.
-- Latest known commit from the current session: `f29b31cfa8cd770664e56fa80fbe52e02753e647` (fallback-scene doorway interaction test rig).
+- Latest known commit from the current session: `6d545e31542b58991fa33cc1ca72e9e7219c2139` (contextual door interaction labels; mobile/player refinements are in the preceding commits).
 - The previous life catalogue loader commit is `1fa93190884f5e9fc0d6b8dde44b4b6cfd670c25`.
 - Files created/updated in this session were fetched again from GitHub after writing where noted in the prior turn; the new loader and startup integration commits were returned successfully by GitHub.
 - No Godot runtime/compiler is available in this workflow. GDScript syntax, project import, runtime loading, visual quality and phone performance remain unverified until opened/tested in Godot Android Editor on target hardware.
@@ -81,6 +81,12 @@ This is the single source of truth for work already completed, current state, kn
 - This is a door-mechanism prototype only. It does NOT yet load an interior, preserve a return anchor, create real doors on OSM building frontages, or represent a finished house/shop. The demo doorway is intentionally temporary and exists only in the fallback prototype world.
 - Changed files were fetched again from GitHub and confirmed present. Godot import, GDScript parse, mobile touch behavior, physics and runtime remain untested.
 
+### Door interaction refinement — contextual mobile control
+- Player now chooses the nearest door using each door's own exported `interaction_distance`, instead of a hard-coded 2.25 m radius; commit `6742181267153c8c4b33a9eaf23acdcf2a5835b2`.
+- Mobile INTERACT button is hidden when no door is in range, and displays the nearby door's current action label; commit `aa716cc72be2044f33fec1a494e5091a0718aba2`.
+- Door component exposes contextual labels (OPEN/CLOSE/LOCKED/CLOSED); commit `6d545e31542b58991fa33cc1ca72e9e7219c2139`.
+- All three updated files were fetched again from GitHub and checked for the new functions/logic. This is structural source verification only; Godot parser, Android touch UI and in-game behavior still need device testing.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
@@ -128,3 +134,4 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: canonical progress ledger created to prevent duplicate/restarted work.
 
 - 2026-12-31: added reusable hinged door component, player proximity interaction, mobile INTERACT button, keyboard E action and a temporary fallback-scene doorway test rig. Code is saved and GitHub-verified; runtime test pending.
+- 2026-12-31: refined the door interaction loop so mobile interaction appears only when a door is in range and follows that door’s access/open state; per-door range now drives player targeting. Runtime test pending.
