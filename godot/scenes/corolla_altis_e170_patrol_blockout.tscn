@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/corolla_altis_e170_patrol_blockout.gd" id="1_corolla"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(10, 10)
+
+[node name="Toyota_Corolla_Altis_E170_Patrol_Blockout" type="Node3D"]
+script = ExtResource("1_corolla")
+
+[node name="DisplayFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.025, 0)
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -28, 0)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+position = Vector3(4.2, 2.5, 5.0)
+rotation_degrees = Vector3(-15, 40, 0)
+current = true
+fov = 48.0
