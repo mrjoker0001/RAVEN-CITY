@@ -188,3 +188,42 @@ Required handling:
 6. Retain the earlier false-positive warning: the report as a whole is a Faisalabad EIA. Only the single Figure 1.2(a) drawing title block points to Gujranwala, and the apparent document mix-up must be resolved with EPA/PMA/NESPAK.
 
 This correction supersedes the earlier blanket statement that the PDF contains no usable Gujranwala map lead. It remains unsuitable as a complete Gujranwala EIA source, but its embedded Figure 1.2(a) is a promising drawing lead.
+
+
+## Exact EIA page and additional historic mobility reference — research update
+
+### Candidate Gujranwala drawing pinpointed
+
+The EPA-hosted PDF's extracted page text now identifies the exact candidate drawing location:
+- EIA Document No. 5005-01.
+- Printed page 1-7.
+- Figure 1.2(a), captioned "COI Map of the Proposed Project".
+- Drawing title block names Punjab Mass Transit Authority (PMA), National Engineering Services Pakistan (NESPAK), project "Gujranwala Mass Transit Corridor, Gujranwala", drawing "ROUTE - COI MAP".
+- The map's extracted visual description reports a north arrow, coordinate/grid frame, scale bar, proposed alignment, ROW and COI markings, and a predominantly west-east corridor that bends at the eastern end.
+- The PDF cover, disclaimer, contents, and main project narrative are still explicitly for Faisalabad Mass Transit System. Therefore this is a mixed-document anomaly: Figure 1.2(a) is a candidate Gujranwala drawing embedded in a Faisalabad EIA PDF. Do not label the whole PDF as a Gujranwala EIA.
+
+Direct PDF:
+https://epd.punjab.gov.pk/index.php/system/files/67.%20Fsd%20Mass%20Transit%20EIA%20Report.pdf#page=25
+
+The page image could not be downloaded/rendered at sufficient resolution in this research pass. Search-index visual extraction is not a substitute for inspection of the original drawing. No coordinates, scale measurements, station locations, or route polyline have been extracted. The map's coordinate reference system and grid labels still need visual verification.
+
+### Historic Gujranwala public transport network — contextual reference only
+
+Urban Unit publication, "Accessibility and Mobility Audit of Gujranwala Public Transport System", Chapter 4, Figure 4-10, printed page 80, "Proposed Public Transport Network":
+https://urbanunit.gov.pk/Download/publications/Files/8/2021/Dilemma%20of%20Accessibility%20And%20Mobility%20In%20Major%20Cities%20Of%20Punjab.pdf#page=90
+
+The map records historical proposed bus routes and stops, railway line and roads. Extracted route labels include:
+- Ali ji town to Ferozwala.
+- Merajpura to Chan da Qila.
+- Noshera Sansi to Mafi wala.
+- Qilla Sunder Singh to Sialkot Bypass.
+
+Named road labels include GT Road, Gujranwala Bypass, Kashmir Road, DC Road, Ferozwala Road, Jinnah Road, Prince Road, Hafizabad Road, Rasul Shah Road, Qazafi Road, Sadiq Road, Mianwali Road, Muslim Road, Jail Road, Sheikhupura Road, Nowshera-Sansi Road, Sialkot Bypass and Eminabad Road.
+
+This is a historic planning/mobility study, not proof these bus routes are operating today and not the current Yellow Line alignment. Use only as a dated contextual source to cross-check historic transport corridors and road-name spelling; validate current roads and conditions against current OSM, official planning layers and field observation.
+
+### Research handling
+- Prioritize obtaining a high-resolution original of EIA Figure 1.2(a) from EPA Punjab / PMA / NESPAK.
+- Request the full Gujranwala Yellow Line EIA package, drawing register, route/COI map, ROW map, station layout, and coordinate reference system.
+- Request the June 2025 Gujranwala Yellow Line geotechnical investigation bidding document and any annexed site/alignment plans from NESPAK's advertisements archive.
+- Keep the historic Urban Unit map in a separate "legacy_transport_reference" layer; never merge it into the current GMBS route.
