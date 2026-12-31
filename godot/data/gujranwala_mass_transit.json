@@ -30,7 +30,8 @@
       "May 2026 approval coverage reported 24 stations and 17–19 km underground in-principle; December 2026 PMA tender Annex III-A lists 25 stations.",
       "Public project summaries and tender scope differ on underpass/underground descriptions; retain source-specific counts and do not merge them.",
       "Official concept model depicts elevated-looking infrastructure, but tender scope does not establish that the entire route is elevated. Confirm each segment from engineering drawings.",
-      "Punjab Transport Vision 2030 booklet publishes 31.2 km, 26 stations, 36 articulated buses, 4 SRT/ART units and 2 depots; December 2026 PMA tender publishes about 31.5 km and 25 stations; May 2026 approval coverage described 24 stations and 3 planned depots. Preserve source-specific figures until formal reconciliation."
+      "Punjab Transport Vision 2030 booklet publishes 31.2 km, 26 stations, 36 articulated buses, 4 SRT/ART units and 2 depots; December 2026 PMA tender publishes about 31.5 km and 25 stations; May 2026 approval coverage described 24 stations and 3 planned depots. Preserve source-specific figures until formal reconciliation.",
+      "31 Dec 2026 ProPakistani report gives 9 underpasses and 32 km service lanes; Aug 2026 reports give 12 underpasses and 35 km service roads; Dec 2026 PMA tender scope lists 4 underpasses. These may represent different scopes or revisions; keep as separate dated claims."
     ],
     "official_vision_booklet_stats": {
       "length_km": 31.2,
@@ -76,6 +77,27 @@
         "surrounding low-rise development"
       ],
       "status": "Design-intent visual reference only; not georeferenced engineering drawings"
+    },
+    "latest_public_update_2026_12_31": {
+      "source": "ProPakistani report quoting Punjab Transport Minister",
+      "source_url": "https://propakistani.pk/2026/12/31/punjab-announces-completion-dates-for-two-mass-transit-projects/",
+      "target_completion": "2027-03-31",
+      "reported_underpasses": 9,
+      "reported_service_lanes_km": 32,
+      "stormwater_drainage_km": 62,
+      "reported_tree_planting": 17000,
+      "reported_electric_pole_removal": 5000,
+      "status": "Dated public progress report; not an engineering drawing or as-built confirmation"
+    },
+    "eia_candidate_drawing": {
+      "pdf_url": "https://epd.punjab.gov.pk/index.php/system/files/67.%20Fsd%20Mass%20Transit%20EIA%20Report.pdf",
+      "candidate_figure": "Figure 1.2(a), printed page 1-7, ROUTE - COI MAP",
+      "title_block_project": "Gujranwala Mass Transit Corridor, Gujranwala",
+      "title_block_client": "Punjab Mass Transit Authority (PMA)",
+      "title_block_consultant": "National Engineering Services Pakistan (NESPAK)",
+      "document_conflict": "The PDF cover, disclaimer and main narrative identify Faisalabad Mass Transit System; only Figure 1.2(a)'s extracted title block identifies Gujranwala.",
+      "confidence": "Candidate source drawing only; page image, coordinate grid, drawing revision and approval status require direct verification",
+      "allowed_use": "Research lead; do not digitize or place route geometry until high-resolution page and source identity are confirmed"
     }
   },
   "stations": [
