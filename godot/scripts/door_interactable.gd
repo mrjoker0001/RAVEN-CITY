@@ -104,3 +104,10 @@ func _build_proximity_prompt() -> void:
 	_prompt.position = Vector3(door_width * 0.5, door_height + 0.45, 0.0)
 	_prompt.visible = false
 	add_child(_prompt)
+
+func get_interaction_label() -> String:
+    if is_locked or access_state in ["locked", "staff_only", "quest_restricted"]:
+        return "LOCKED"
+    if access_state == "business_hours_only":
+        return "CLOSED"
+    return "CLOSE" if _is_open else "OPEN"
