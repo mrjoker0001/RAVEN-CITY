@@ -18,6 +18,9 @@ func _ready() -> void:
     var car_catalog := PakistanCarReferenceData.load_catalog()
     if not car_catalog.is_empty():
         print(PakistanCarReferenceData.get_summary(car_catalog))
+    var car_generation_research := PakistanCarReferenceData.load_generation_research()
+    if not car_generation_research.is_empty():
+        print(PakistanCarReferenceData.get_generation_summary(car_generation_research))
     print("RAVEN CITY playable character prototype initialized.")
 
 func _material(color: Color, roughness_value: float = 1.0) -> StandardMaterial3D:
