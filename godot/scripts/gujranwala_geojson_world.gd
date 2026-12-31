@@ -1,0 +1,204 @@
+extends Node3D
+class_name GujranwalaGeoJSONWorld
+
+## Builds a lightweight first-pass 3D city blockout from the generated OSM
+## GeoJSON. It is a geometry importer, not the final art pass.
+@export_file("*.geojson") var geojson_path := "res://data/generated/gujranwala_core.geojson"
+@export var origin_latitude := 32.16
+@export var origin_longitude := 74.18
+@export var road_y := 0.035
+@export var default_building_height := 8.0
+@export var max_features := 12000
+
+var road_material: StandardMaterial3D
+var building_material: StandardMaterial3D
+var park_material: StandardMaterial3D
+
+func _ready() -> void:
+	road_material = _make_material(Color(0.105, 0.115, 0.12), 0.92)
+	building_material = _make_material(Color(0.66, 0.61, 0.53), 0.88)
+	park_material = _make_material(Color(0.19, 0.34, 0.17), 0.95)
+	if not FileAccess.file_exists(geojson_path):
+		push_warning("Gujranwala GeoJSON missing. Build/download the GitHub Actions artifact first.")
+		return
+	var parsed := JSON.parse_string(FileAccess.get_file_as_string(geojson_path))
+	if not parsed is Dictionary or not parsed.has("features"):
+		push_error("Invalid Gujranwala GeoJSON FeatureCollection.")
+		return
+	var features: Array = parsed["features"]
+	var processed := 0
+	for feature in features:
+		if processed >= max_features:
+			break
+		if not feature is Dictionary:
+			continue
+		var geometry: Dictionary = feature.get("geometry", {})
+		var properties: Dictionary = feature.get("properties", {})
+		if geometry.is_empty():
+			continue
+		var kind: String = str(geometry.get("type", ""))
+		var tags: Dictionary = properties.get("tags", properties)
+		if tags.has("highway"):
+			_build_roads(kind, geometry.get("coordinates", []), str(tags.get("highway", "residential")))
+		elif tags.has("building"):
+			_build_buildings(kind, geometry.get("coordinates", []), tags)
+		elif tags.get("leisure", "") == "park" or tags.get("landuse", "") == "grass":
+			_build_areas(kind, geometry.get("coordinates", []), park_material)
+		processed += 1
+	print("RAVEN CITY: imported ", processed, " Gujranwala OSM features.")
+
+func _make_material(color: Color, roughness_value: float) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = roughness_value
+	return material
+
+func _to_world(coord: Array) -> Vector3:
+	var lat := float(coord[1])
+	var lon := float(coord[0])
+	var x := (lon - origin_longitude) * 111320.0 * cos(deg_to_rad(origin_latitude))
+	var z := -(lat - origin_latitude) * 110540.0
+	return Vector3(x, 0.0, z)
+
+func _road_width(road_type: String) -> float:
+	match road_type:
+		"motorway", "trunk": return 13.0
+		"primary": return 10.0
+		"secondary": return 8.0
+		"tertiary": return 6.5
+		"residential", "unclassified": return 5.2
+		"service": return 3.5
+		_: return 2.6
+
+func _build_roads(kind: String, coords: Variant, road_type: String) -> void:
+	var lines: Array = []
+	if kind == "LineString":
+		lines.append(coords)
+	elif kind == "MultiLineString":
+		lines = coords
+	else:
+		return
+	for line in lines:
+		if line.size() < 2:
+			continue
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var width := _road_width(road_type) * 0.5
+		for i in range(line.size() - 1):
+			var a := _to_world(line[i])
+			var b := _to_world(line[i + 1])
+			var direction := Vector2(b.x - a.x, b.z - a.z)
+			if direction.length_squared() < 0.01:
+				continue
+			var side := Vector3(-direction.normalized().y, 0.0, direction.normalized().x) * width
+			var a1 := a + side
+			var a2 := a - side
+			var b1 := b + side
+			var b2 := b - side
+			a1.y = road_y
+			a2.y = road_y
+			b1.y = road_y
+			b2.y = road_y
+			_add_quad(st, a1, b1, b2, a2)
+		var mesh := st.commit()
+		if mesh != null:
+			var instance := MeshInstance3D.new()
+			instance.mesh = mesh
+			instance.material_override = road_material
+			add_child(instance)
+
+func _build_buildings(kind: String, coords: Variant, tags: Dictionary) -> void:
+	var polygons: Array = []
+	if kind == "Polygon":
+		polygons.append(coords)
+	elif kind == "MultiPolygon":
+		for polygon in coords:
+			polygons.append_array(polygon)
+	else:
+		return
+	var levels := float(tags.get("building:levels", 2))
+	var height := float(tags.get("height", levels * 3.1))
+	height = clampf(height, 2.8, 65.0)
+	for polygon in polygons:
+		if polygon.is_empty() or polygon[0].size() < 4:
+			continue
+		var ring: Array = polygon[0]
+		var points := PackedVector2Array()
+		var world_points: Array[Vector3] = []
+		for i in range(ring.size() - 1):
+			var p := _to_world(ring[i])
+			points.append(Vector2(p.x, p.z))
+			world_points.append(p)
+		if points.size() < 3:
+			continue
+		var indices := Geometry2D.triangulate_polygon(points)
+		if indices.is_empty():
+			continue
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for index in range(0, indices.size(), 3):
+			var p0: Vector3 = world_points[indices[index]]
+			var p1: Vector3 = world_points[indices[index + 1]]
+			var p2: Vector3 = world_points[indices[index + 2]]
+			p0.y = height
+			p1.y = height
+			p2.y = height
+			st.add_vertex(p0)
+			st.add_vertex(p1)
+			st.add_vertex(p2)
+		for i in range(world_points.size()):
+			var a: Vector3 = world_points[i]
+			var b: Vector3 = world_points[(i + 1) % world_points.size()]
+			var a_top := a + Vector3.UP * height
+			var b_top := b + Vector3.UP * height
+			_add_quad(st, a, b, b_top, a_top)
+		st.generate_normals()
+		var mesh := st.commit()
+		if mesh != null:
+			var instance := MeshInstance3D.new()
+			instance.mesh = mesh
+			instance.material_override = building_material
+			add_child(instance)
+
+func _build_areas(kind: String, coords: Variant, material: Material) -> void:
+	var polygons: Array = []
+	if kind == "Polygon":
+		polygons.append(coords)
+	elif kind == "MultiPolygon":
+		for polygon in coords:
+			polygons.append_array(polygon)
+	for polygon in polygons:
+		if polygon.is_empty() or polygon[0].size() < 4:
+			continue
+		var ring: Array = polygon[0]
+		var points := PackedVector2Array()
+		for i in range(ring.size() - 1):
+			var p := _to_world(ring[i])
+			points.append(Vector2(p.x, p.z))
+		var indices := Geometry2D.triangulate_polygon(points)
+		if indices.is_empty():
+			continue
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(0, indices.size(), 3):
+			var a := points[indices[i]]
+			var b := points[indices[i + 1]]
+			var c := points[indices[i + 2]]
+			st.add_vertex(Vector3(a.x, road_y - 0.01, a.y))
+			st.add_vertex(Vector3(b.x, road_y - 0.01, b.y))
+			st.add_vertex(Vector3(c.x, road_y - 0.01, c.y))
+		st.generate_normals()
+		var mesh := st.commit()
+		if mesh != null:
+			var instance := MeshInstance3D.new()
+			instance.mesh = mesh
+			instance.material_override = material
+			add_child(instance)
+
+func _add_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+	st.add_vertex(a)
+	st.add_vertex(b)
+	st.add_vertex(c)
+	st.add_vertex(a)
+	st.add_vertex(c)
+	st.add_vertex(d)
