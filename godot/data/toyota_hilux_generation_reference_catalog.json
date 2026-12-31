@@ -57,7 +57,22 @@
         "https://www.pakwheels.com/new-cars/toyota/hilux/2005-2016/",
         "https://dps.psx.com.pk/download/document/152024.pdf#page=7"
       ],
-      "confidence": "high for Pakistan-market generation presence and body-style families; exact facelift-by-year mapping pending"
+      "confidence": "high for Pakistan-market generation presence and body-style families; exact facelift-by-year mapping pending",
+      "facelift_evidence": {
+        "milestone": "Vigo Champ Pakistan-market facelift",
+        "reported_year": "2012 global Vigo Champ refresh; Pakistan model-year/availability boundary should be confirmed against local VIN/brochure evidence",
+        "changes": [
+          "front fascia redesigned from A-pillar forward",
+          "new bonnet, front guards, headlamps, grille and bumpers",
+          "rear lamp/rear bumper and badge changes",
+          "revised upper dashboard and cabin trim"
+        ],
+        "source_refs": [
+          "https://www.pakwheels.com/blog/toyota-hilux-through-the-years/",
+          "https://www.pakwheels.com/new-cars/toyota/hilux/2005-2016/"
+        ],
+        "confidence": "medium; source describes the 2012 Champ refresh, but Pakistan showroom model-year boundaries and all local trims need image-by-image verification"
+      }
     },
     {
       "id": "hilux_an120_an130_revo_pkdm",
@@ -118,7 +133,22 @@
         "https://www.psx.com.pk/psx/files-attachment/?file=INDU-ANNUAL-2017.pdf#page=47",
         "https://www.pakwheels.com/blog/hands-on-experience-with-the-all-new-toyota-revo/"
       ],
-      "confidence": "high for listed current official specs and local launch; historical facelift/variant appearance still needs image-by-image validation"
+      "confidence": "high for listed current official specs and local launch; historical facelift/variant appearance still needs image-by-image validation",
+      "facelift_evidence": {
+        "milestone": "Pakistan Revo mid-cycle refresh",
+        "reported_year": "2021 Pakistan refresh; official Indus Motor annual report describes marketing launch towards end of June 2021",
+        "changes": [
+          "redesigned headlights",
+          "LED tail-lamps",
+          "front bumper and radiator grille revisions",
+          "18-inch alloy wheel design on the refreshed specification",
+          "engine/powertrain and equipment revisions also reported"
+        ],
+        "source_refs": [
+          "https://toyota-indus.com/wp-content/uploads/2022/08/Annual-Report-2021-IMC.pdf#page=61"
+        ],
+        "confidence": "high for Pakistan refresh timing and listed design changes in Indus Motor report; individual trim fitment and exact production-month cutover need brochure/VIN validation"
+      }
     }
   ],
   "police_visual_evidence": [
@@ -141,7 +171,9 @@
     "For Revo double cabin create standard-width Hilux E (1800 mm) and wide-body G/V/Rocco/GR-S (1855 mm) geometry; do not merely change wheel offsets.",
     "Keep police livery, roof lightbar, antenna, radio, grille equipment and accessories as modular unit-specific variants; no universal police conversion.",
     "Create front/rear facelift packages only when photo evidence verifies the change and exact year range.",
-    "Interior trim, seat layout, steering wheel, dashboard and infotainment equipment must follow exact trim rather than one generic cockpit."
+    "Interior trim, seat layout, steering wheel, dashboard and infotainment equipment must follow exact trim rather than one generic cockpit.",
+    "For Vigo, keep pre-Champ and 2012 Champ facelift front/rear fascia packages distinct; preserve the shared generation cabin/door/roof architecture only where references support it.",
+    "For Revo, create pre-2021 and 2021-refresh fascia/lamp/wheel packages as separate evidence-backed variants; do not assume every trim received identical equipment."
   ],
   "not_created": [
     "3D meshes",
