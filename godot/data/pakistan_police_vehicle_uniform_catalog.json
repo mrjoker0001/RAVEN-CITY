@@ -35,7 +35,7 @@
         "https://tribune.com.pk/story/2622719/police-uniform-accessories-standardised"
       ],
       "confidence": "high for recorded types; local allocation and livery unverified",
-      "vehicle_note": "Punjab Police procurement separately records Corolla Altis 1.6 M/T, but no source here establishes that its livery matches the 2014 NHMP Corolla. Keep district-police appearance separate until Gujranwala-specific evidence is found. Gujranwala district 2024-25 inventory records one Toyota Fortuner, but does not specify model year, GR-S/Sigma4 trim, livery or assignment; Punjab-wide 2023-24 procurement separately lists Fortuner GR-S 2.8L diesel and Fortuner Sigma4 2.8L diesel. Do not assume the local unit is either specific trim without field evidence. Punjab Police 2023-24 annual report records 17 + 21 Suzuki Cultus VXR 998cc procurements; fleet inventory as of 30 June 2024 lists 43 Cultus and 2 Wagon-R. The Wagon-R units appear in the oldest age band in the table, so treat it as legacy inventory, not a new current procurement. Neither entry confirms current Gujranwala deployment or exact livery.",
+      "vehicle_note": "Punjab Police procurement separately records Corolla Altis 1.6 M/T, but no source here establishes that its livery matches the 2014 NHMP Corolla. Keep district-police appearance separate until Gujranwala-specific evidence is found. Gujranwala district 2024-25 inventory records one Toyota Fortuner, but does not specify model year, GR-S/Sigma4 trim, livery or assignment; Punjab-wide 2023-24 procurement separately lists Fortuner GR-S 2.8L diesel and Fortuner Sigma4 2.8L diesel. Do not assume the local unit is either specific trim without field evidence. Punjab Police 2023-24 annual report records 17 + 21 Suzuki Cultus VXR 998cc procurements; fleet inventory as of 30 June 2024 lists 43 Cultus and 2 Wagon-R. The Wagon-R units appear in the oldest age band in the table, so treat it as legacy inventory, not a new current procurement. Neither entry confirms current Gujranwala deployment or exact livery. Punjab Police transport inventory as at 30 June 2024 records four Suzuki Mehran cars, all 5–10 years old at that snapshot. This does not establish current roadworthiness or Gujranwala district assignment; the local livery remains unverified.",
       "fortuner_blockout_status": {
         "state": "dimensioned_primitive_visual_blockout_created_not_runtime_tested",
         "script": "godot/scripts/fortuner_grs_sigma4_police_blockout.gd",
@@ -56,6 +56,12 @@
           "scene": "godot/scenes/suzuki_wagonr_police_blockout.tscn",
           "source": "Punjab Police transport inventory as at 30 June 2024: 2 vehicles, both in oldest age band. Treat as legacy fleet; current serviceability unknown."
         }
+      },
+      "mehran_blockout_status": {
+        "state": "dimensioned_primitive_blockout_created_runtime_unverified",
+        "script": "godot/scripts/suzuki_mehran_police_blockout.gd",
+        "scene": "godot/scenes/suzuki_mehran_police_blockout.tscn",
+        "source": "Punjab Police 2023-24 transport inventory: 4 Mehran cars at 30 June 2024; local district assignment and livery unverified."
       }
     },
     {
