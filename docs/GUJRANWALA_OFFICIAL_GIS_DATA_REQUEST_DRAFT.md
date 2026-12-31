@@ -89,3 +89,20 @@ For each document/layer, please confirm:
 - Do not claim that a request has been submitted until an email/call is actually made and recorded.
 - Do not use any supplied file until its provenance, legal boundary class, CRS, geometry quality and reuse terms have been reviewed.
 - The PLGA 2025 Gazette transcription in the repository is based on a mirrored copy pending authenticated official confirmation; it is not a substitute for an official certified document.
+
+
+### Additional PMU planning-report source materials
+Please also provide the native GIS source layers and metadata underlying these published PMU-LGCDD materials:
+- District Gujranwala Land Use & Zoning Plan Report (2023–2043): https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/District-Gujranwala-Land-Use-and-Zoning-Plan-Report.pdf
+- MC Gujranwala Site Development Zone / land-use planning map PDF: https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/02-MC-Gujranwala.pdf
+- Gujranwala district planning landing page and KMZ: https://pmu-lgcdd.gop.pk/gujranwala/
+
+For these materials, please clarify:
+- the exact geometry and notification/vintage of the MC boundary versions labelled 2013 and 2019;
+- the EBA, urban growth/PUSP and district/tehsil boundary source layers and their definitions;
+- existing road, railway, canal, nullah, water-body, settlement and public-facility layers separately from proposed structure-plan roads and future land-use zones;
+- whether the 2023–2043 plan's source geodatabase, QGIS project, shapefiles, GeoPackage or other vector data can be released;
+- the base imagery date, map scale, CRS/EPSG, positional accuracy, field-verification coverage and any known limitations;
+- written permission and conditions for using derived geometry in a commercial game.
+
+The report states that the MC Gujranwala boundary notified in 2013 was used for its calculations and that EBA includes areas beyond MC limits. We therefore request these as dated historical/planning layers only, not as a replacement for the current PLGA 2025 Town Corporation and revenue-estate legal geometries.
