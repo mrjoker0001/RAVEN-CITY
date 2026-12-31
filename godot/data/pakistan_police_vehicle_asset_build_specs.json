@@ -297,5 +297,33 @@
       "not wired into main gameplay scene",
       "Godot import/runtime and Android tests not performed"
     ]
+  },
+  "toyota_hilux_vigo_champ_blockout": {
+    "id": "toyota_hilux_vigo_champ_2012",
+    "display_name": "Toyota Hilux Vigo Champ (2012 facelift family)",
+    "status": "independent_visual_blockout_created_dimensions_provisional_runtime_unverified",
+    "files": {
+      "script": "godot/scripts/hilux_vigo_champ_blockout.gd",
+      "scene": "godot/scenes/hilux_vigo_champ_blockout.tscn"
+    },
+    "body_variants": [
+      "double_cab",
+      "single_cab"
+    ],
+    "implemented_features": [
+      "independent Vigo-era cab and bed proportions",
+      "separate Champ-style front grille/headlamp/bumper placeholders",
+      "selectable single-cab and double-cab silhouette",
+      "optional generic police beacon/stripe preview"
+    ],
+    "dimension_policy": "All envelope dimensions, wheelbase placement, track and wheel radius in this prototype are visual placeholders; do not use for physics, collision scale or OEM claims until exact Pakistan-market trim/year data is verified.",
+    "limitations": [
+      "primitive geometry only; not an accurate production body mesh",
+      "exact local Champ model-year/trim boundary and dimensions not yet verified",
+      "front/rear details are silhouette placeholders, not photo-matched final fascia",
+      "no steering, suspension, drivetrain, collision rig, LOD or playable vehicle",
+      "not connected to main gameplay scene",
+      "Godot import/runtime and Android testing pending"
+    ]
   }
 }
