@@ -1,0 +1,118 @@
+# RAVEN CITY — Canonical Development Progress Ledger
+
+Last updated: 2026-12-31
+Working branch: `develop-gujranwala-city`
+Repository: https://github.com/mrjoker0001/RAVEN-CITY
+Protected release branch: `main` (do not merge without explicit founder approval)
+
+## Purpose and rules
+
+This is the single source of truth for work already completed, current state, known limitations and next tasks. Before starting any new task, read this ledger and inspect the relevant existing files/commits. Update this ledger after meaningful work. Never recreate a feature/file just because a conversation restarted. Extend existing work in place where appropriate. A design document or data catalogue is not the same as a playable/verified feature.
+
+## Current verified state
+
+- Latest development work is on `develop-gujranwala-city`.
+- Latest known commit from this work session: `f262f0ea3afb9de88e0030e46344b5409b5fa808` (startup integration for life-simulation catalogue).
+- The previous life catalogue loader commit is `1fa93190884f5e9fc0d6b8dde44b4b6cfd670c25`.
+- Files created/updated in this session were fetched again from GitHub after writing where noted in the prior turn; the new loader and startup integration commits were returned successfully by GitHub.
+- No Godot runtime/compiler is available in this workflow. GDScript syntax, project import, runtime loading, visual quality and phone performance remain unverified until opened/tested in Godot Android Editor on target hardware.
+- No complete realistic Gujranwala map, complete vehicle simulation, full NPC simulation or universal enterable-interior system is finished yet.
+
+## Completed foundations — do not restart
+
+### Project and architecture
+- Repository: `mrjoker0001/RAVEN-CITY`, private, default branch `main`.
+- Development branch: `develop-gujranwala-city`; other branches include `develop`, `develop-mobile-godot-foundation`, and `develop-pakistan-environment`.
+- Android-first, cross-platform architecture direction; desktop/PlayStation future targets; modular systems and future post-launch expansions.
+- Master roadmap exists at `PROJECT_ROADMAP.md`.
+- Godot 4 mobile prototype project exists at `godot/project.godot`, Compatibility renderer selected provisionally for Android.
+- Preserve premium grounded Pakistani visual quality; use scalable quality/streaming for mobile.
+
+### Player and mobile controls
+- Third-person player/camera prototype and mobile dual controls exist in prior commits.
+- Camera/player separation fix: `8e7c07eef524c6a51f830fadc72b69a38f815a81`.
+- Mobile dual controls: `8ea78c47255380c5c5e272042c9d4e2d3f1636ae`.
+- Camera make-current: `ded8eeb7ca0bfa73ac9f41ff13b238e530f99e33`.
+- Third-person camera fix: `f7bf8e36f8fcb0622b0b1c4cc7c6c63c406d65d6`.
+- User previously reported movement joystick/camera coupling and excessive camera motion. Treat controller tuning as a known QA item; do not replace the controller blindly.
+
+### Gujranwala geographic and city data foundation
+- City catalogue: `godot/data/gujranwala_city_catalog.json`.
+- GeoJSON importer: `godot/scripts/gujranwala_geojson_world.gd`.
+- Startup integration: `godot/scripts/main.gd` calls geographic importer when generated GeoJSON exists; fallback placeholder world remains.
+- OSM builder: `tools/build_gujranwala_osm.py`.
+- GeoJSON validator: `tools/validate_gujranwala_geojson.py`.
+- Official planning KMZ inspector: `tools/inspect_gujranwala_planning_kmz.py`.
+- GitHub Actions workflow: `.github/workflows/build-gujranwala-osm.yml`.
+- Research/source docs include `docs/GUJ...MAP_SOURCES.md` and dated research updates; inspect repo for exact paths before editing.
+- Current OSM core bbox [74.17, 32.15, 74.19, 32.17] is only a small prototype tile, NOT the full city or official municipal boundary.
+- Importer is first-pass blockout: road ribbons, extruded building footprints, park/water areas and basic collisions. Polygon holes, topology, batching, detailed facades, markings, road junctions and mobile optimization are incomplete.
+- Workflow runs previously failed during runner/job initialization with no usable logs (steps:null / 404 log retrieval). Root cause not confirmed. Diagnose workflow infrastructure before rerunning repeatedly.
+- Official KMZ download has not been successfully retrieved in the prior environment; no claims of full boundary extraction.
+- Keep source confidence and OSM attribution/licensing visible; do not scrape Google Maps/Earth tiles.
+
+### Gujranwala transit research
+- `godot/data/gujranwala_mass_transit.json` contains Yellow Line / mass transit station data and source notes; check exact file before changing.
+- `godot/data/gujranwala_feeder_bus_routes.json` contains Route 3 competing 25-stop and 26-stop variants. Discrepancy is unresolved; 26-stop version includes Gali Wala Peha between Awan Chowk and Alam Chowk. Do not choose one definitive stop count or invent coordinates.
+- Yellow Line tender references a BRT-style dedicated electric-bus corridor, not rail. Keep Yellow Line separate from Route 3 feeder bus.
+- Engineering alignment/GPS/stop coordinates and current field service status still need authoritative verification.
+- Transit source docs and official contacts recorded in dated research documents.
+
+### Local visual research
+- Creator/walking-tour observation index exists at `docs/GUJRANWALA_CREATOR_VISUAL_RESEARCH_2026-12-31.md`.
+- Use creator videos for street character only; do not rip video/audio/frames/logos or reproduce identifiable private people. Cross-check location and geometry independently.
+
+### Vehicles, NPCs, enterable buildings — catalogue now exists
+- Design and evidence document: `docs/GUJRANWALA_STREET_LIFE_VEHICLES_AND_ENTERABLE_INTERIORS_2026-12-31.md`.
+- Structured catalogue: `godot/data/gujranwala_life_simulation_catalog.json`.
+- Catalogue includes 13 vehicle families (motorcycles, scooters, bicycles, rickshaws, Qingqi, cars, public transport, goods vehicles, emergency/municipal service and slow traffic), NPC archetypes, building archetypes, door states/types and access/transition requirements.
+- This is data/design, not completed runtime vehicles, NPCs, doors or interiors.
+- New loader: `godot/scripts/gujranwala_life_data.gd`, commit `1fa93190884f5e9fc0d6b8dde44b4b6cfd670c25`. It parses/validates the life catalogue and exposes summary/archetype lookup helpers.
+- Startup integration: `godot/scripts/main.gd` updated in commit `f262f0ea3afb9de88e0030e46344b5409b5fa808` to load and print the life catalogue summary.
+- The loader and integration have not yet been run in Godot; do not mark runtime verified.
+
+## Work still required — prioritized queue
+
+### P0 — protect continuity and establish a testable build
+1. Read this ledger and inspect the current branch head before every new development session.
+2. Diagnose GitHub Actions runner initialization with a minimal diagnostic workflow; do not repeatedly trigger the full GIS workflow blindly.
+3. Obtain a successful OSM artifact and validate it; expand beyond the tiny core bbox only after official EBA/MC boundaries and source terms are inspected.
+4. Import the current project into Godot Android Editor; fix syntax/import/runtime errors and verify catalogue loader startup. Record screenshots/logs and exact tested device/build.
+5. Revisit player joystick/camera separation based on user's earlier feedback; change only after inspecting current controller scripts.
+
+### P1 — build one complete street-to-interior vertical slice
+1. Add stable building IDs and street-frontage/door anchors to mapped/procedural buildings.
+2. Implement reusable door interaction component: mobile interaction prompt, range check, door states, animation/collision, access rules.
+3. Implement one tested exterior-to-interior transition with saved exterior transform and exact return doorway.
+4. Build one complete home interior and one shop interior using distinct archetypes; collision, navigation, lighting and interactables.
+5. Verify enter/exit repeatedly on Android and persist relevant state.
+
+### P2 — people and vehicles on real streets
+1. Build a validated connected road graph from OSM/official data and junctions.
+2. Add traffic lane paths, vehicle spawn/parking nodes and traffic rules.
+3. Implement one drivable motorcycle and one car; then passenger rickshaw and other vehicle classes.
+4. Implement pedestrian navigation, crossings, vendor/shopkeeper/customer routines and time-of-day schedules.
+5. Add more vehicle variants only after controls, collision, camera, audio and performance pass.
+
+### P3 — expand city fidelity and content
+- Street-specific assets: Urdu signage, awnings, shutters, balconies, boundary walls, drains, kerbs, utility wires, poles, transformers, streetlights, vendor carts, bus stops, road repairs and local clutter.
+- District-specific architecture and curated landmarks.
+- Yellow Line/feeder transit after source alignment verification.
+- Chunk streaming, batching, LODs, occlusion, nav/traffic budgets and performance profiling.
+- Add more Gujranwala districts only after the central vertical slice is geographically and visually validated.
+
+## Definition of done
+
+A feature is only marked COMPLETE when:
+1. Code/data exists on the working branch.
+2. Relevant files are fetched/reviewed and structural validation passes.
+3. Godot import/runtime test passes on a stated device, where applicable.
+4. User-facing controls and gameplay work as intended.
+5. Known limitations and source confidence are documented.
+6. The ledger is updated with commit SHA and test evidence.
+
+## Session log
+
+- 2026-12-31: added Gujranwala street-life/vehicle/interior design doc and structured life catalogue.
+- 2026-12-31: added validated life-catalogue loader and integrated it into `main.gd` startup. Runtime validation pending.
+- 2026-12-31: canonical progress ledger created to prevent duplicate/restarted work.
