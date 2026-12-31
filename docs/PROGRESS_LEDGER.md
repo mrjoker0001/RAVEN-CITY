@@ -530,3 +530,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Updated `docs/GUJRANWALA_MAP_SOURCES.md` with these sources, the distinctions, and a ranked acquisition path: official MC 2019 GIS request/export first; documented source-layer PSS export second; georeferenced official PDF only as provisional cartographic reference; OSM City Tehsil relation as separate context.
 - Still no official MC 2019 vector, reviewed polygon, .poly audit, full-city OSM extract, successful CI build, Godot runtime verification or Android test. The 0.02° prototype bbox remains unchanged. No other Pakistani city detailed production has started.
 - Next: pursue an explicit MC 2019 GIS source/export; in parallel, investigate a runner-independent way to execute the existing GIS tests and inspect the workflow bootstrap failure. Only use a polygon for full-city extraction after source identity, vintage, licence and geometry checks are documented.
+
+## Continuation — official boundary-data request route identified (31 December 2026)
+
+- Identified current official contact routes from Punjab LG&CD / PMU pages: Metropolitan Corporation Gujranwala directory entry lists **055-9230096** and **mcg.gujranwala@gmail.com**; PMU-LGCDD lists **(042)-99202313-14** via its contact page; LG&CD Public Information Officer lists **042-99214320** and **lgcd.dept@gmail.com**.
+- Added these contacts and their intended use to `docs/GUJRANWALA_MAP_SOURCES.md`. No email or phone call has been sent; the user must authorize/contact the offices if an external request is to be made.
+- Preferred next step is to request MC 2019 boundary GIS/KML/Shapefile, coordinate reference system, source date, metadata, and permitted reuse/redistribution terms directly from Metropolitan Corporation Gujranwala, copying PMU-LGCDD if needed. Request separate MC 2013, MC 2019 and EBA layers if available.
+- Repository source notes and canonical ledger remain the sole tracking records. No data file or boundary geometry has yet been acquired; no full-city extraction or Android test is claimed.
