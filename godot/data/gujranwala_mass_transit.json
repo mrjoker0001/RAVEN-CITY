@@ -29,8 +29,54 @@
     "source_conflicts": [
       "May 2026 approval coverage reported 24 stations and 17–19 km underground in-principle; December 2026 PMA tender Annex III-A lists 25 stations.",
       "Public project summaries and tender scope differ on underpass/underground descriptions; retain source-specific counts and do not merge them.",
-      "Official concept model depicts elevated-looking infrastructure, but tender scope does not establish that the entire route is elevated. Confirm each segment from engineering drawings."
-    ]
+      "Official concept model depicts elevated-looking infrastructure, but tender scope does not establish that the entire route is elevated. Confirm each segment from engineering drawings.",
+      "Punjab Transport Vision 2030 booklet publishes 31.2 km, 26 stations, 36 articulated buses, 4 SRT/ART units and 2 depots; December 2026 PMA tender publishes about 31.5 km and 25 stations; May 2026 approval coverage described 24 stations and 3 planned depots. Preserve source-specific figures until formal reconciliation."
+    ],
+    "official_vision_booklet_stats": {
+      "length_km": 31.2,
+      "station_count": 26,
+      "articulated_buses": 36,
+      "srt_art_units": 4,
+      "depots": 2,
+      "source": "Punjab Transport Department, Chief Minister's Vision Transport 2030, page 16",
+      "source_url": "https://transport.punjab.gov.pk/system/files/chief-minister-vision-transport-2030.pdf",
+      "status": "Official publication; differs from December 2026 PMA tender figures and retained as separate source record"
+    },
+    "pma_tender_infrastructure": {
+      "corridor_pole_lights_estimated": 1274,
+      "under_bridge_flood_lights_estimated": 555,
+      "lighting_control_panels_estimated": 27,
+      "controlled_intersections": 10,
+      "underpasses": 4,
+      "corridor_fence": true,
+      "gakkhar_depot_area_acres_approx": 6,
+      "gakkhar_depot_facilities": [
+        "bus parking",
+        "charging",
+        "workshop",
+        "offices"
+      ],
+      "source_url": "https://pma.punjab.gov.pk/system/files?file=Tender+Document_37.pdf",
+      "note": "Quantities are estimates subject to confirmation at handover; tender Annex III-B does not identify intersection names/chainages in available text."
+    },
+    "design_concept_reference": {
+      "title": "Chief Minister's Vision Transport 2030 — Gujranwala Mass Transit System architectural scale model",
+      "page": 15,
+      "pdf_page": 19,
+      "source_url": "https://transport.punjab.gov.pk/system/files/chief-minister-vision-transport-2030.pdf",
+      "visible_design_features": [
+        "elevated guideway sections",
+        "connecting ramps",
+        "green articulated transit vehicles",
+        "elevated station/access structures",
+        "wide multi-lane roads",
+        "barriers",
+        "streetlights",
+        "landscaped strips",
+        "surrounding low-rise development"
+      ],
+      "status": "Design-intent visual reference only; not georeferenced engineering drawings"
+    }
   },
   "stations": [
     {
@@ -251,7 +297,9 @@
     "Keep corridor alignment distinct from nearby feeder-bus routes.",
     "Treat the system as BRT/electric bus mass transit, not rail; do not add train tracks.",
     "Do not assume the full corridor is elevated based only on the official concept model; verify structure type section-by-section.",
-    "Record source date and confidence for conflicting station, underground-section and underpass counts."
+    "Record source date and confidence for conflicting station, underground-section and underpass counts.",
+    "Treat the Vision Transport 2030 architectural scale model as a visual design-intent reference only, not as a georeferenced route or proof that every corridor section is elevated.",
+    "Do not fabricate locations for the 10 controlled intersections; the tender text confirms the count but its Annex III-B does not provide their names or chainages."
   ],
   "related_feeder_bus_routes_reported": [
     {
