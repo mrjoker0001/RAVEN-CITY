@@ -83,8 +83,7 @@ func _create_follow_camera() -> void:
     follow_camera.rotation.x = -0.30
     follow_camera.fov = 72.0
     camera_pivot.add_child(follow_camera)
-    follow_camera.current = true
-    get_viewport().set_camera_3d(follow_camera)
+    follow_camera.make_current()
 
 func rotate_camera(delta_pixels: Vector2) -> void:
     camera_yaw -= delta_pixels.x * 0.006
