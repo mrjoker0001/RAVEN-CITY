@@ -23,7 +23,8 @@
         "Suzuki Wagon-R",
         "prison van",
         "Hiace van/ambulance",
-        "motorcycles (model unknown)"
+        "motorcycles (model unknown)",
+        "white marked Toyota Hilux police patrol pickup with rear security cage (photo-observed configuration; exact Gujranwala generation/trim and local rollout unverified)"
       ],
       "uniforms": [
         "olive-green district police procurement variant"
@@ -307,5 +308,26 @@
     "police motorcycle models",
     "police character meshes/uniforms",
     "sirens and emergency lighting gameplay"
-  ]
+  ],
+  "white_hilux_police_dala_reference": {
+    "display_name": "White Police Hilux Dala — photo-informed patrol conversion",
+    "observed_configuration": [
+      "white Hilux body",
+      "blue POLICE side stripe",
+      "roof emergency light",
+      "rear cargo-bed steel mesh/security enclosure"
+    ],
+    "visual_reference": "https://www.scmp.com/news/asia/south-asia/article/3251680/pakistan-police-threaten-crackdown-after-khan-party-calls-protests-over-alleged-election-rigging",
+    "evidence_scope": "Photographed Lahore police vehicle; it does not prove exact generation, trim, local Gujranwala allocation or universal Punjab Police livery.",
+    "fleet_context_sources": [
+      "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89",
+      "https://www.cartoq.com/toyota-hilux-punjab-police-patrolling-ssf-fleet/"
+    ],
+    "implementation": {
+      "scene": "godot/scenes/hilux_revo_white_police_dala.tscn",
+      "script": "godot/scripts/hilux_revo_white_police_dala.gd",
+      "status": "procedural_conversion_blockout_created_runtime_unverified",
+      "base_generation": "AN120/AN130 Revo 2021 refresh is a provisional prototype base only; exact photo vehicle year/trim unconfirmed"
+    }
+  }
 }
