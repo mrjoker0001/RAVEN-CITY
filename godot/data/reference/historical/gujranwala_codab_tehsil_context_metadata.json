@@ -1,0 +1,141 @@
+{
+  "source": "World Food Programme SDI / OCHA COD-AB v01, distributed via EduSpatia",
+  "source_url": "https://data.humdata.org/dataset/cod-ab-pak",
+  "download_url": "https://eduspatia.com/media/datalibrary/PAK_admin_boundaries/download/PAK_ADM3_tehsils_geojson.zip",
+  "source_vintage": "valid from 2022-09-09; reviewed 2024-09-27",
+  "licence": "CC BY-IGO (attribution required; cite WFP and OCHA)",
+  "archive_sha256": "ecbea7cdd6a4775c3f22d6948446c3120c58cd16c03347b403abe691c88263fc",
+  "archive_bytes": 3902350,
+  "zip_members": [
+    "PAK_ADM3_tehsils.geojson",
+    "README.txt"
+  ],
+  "geojson_layers": [
+    {
+      "file": "PAK_ADM3_tehsils.geojson",
+      "feature_count": 577,
+      "geometry_types": {
+        "Polygon": 568,
+        "MultiPolygon": 9
+      },
+      "property_keys": [
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm2_name",
+        "adm2_name1",
+        "adm2_name2",
+        "adm2_name3",
+        "adm2_pcode",
+        "adm3_name",
+        "adm3_name1",
+        "adm3_name2",
+        "adm3_name3",
+        "adm3_pcode",
+        "adm3_ref_n",
+        "area_sqkm",
+        "center_lat",
+        "center_lon",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "valid_on",
+        "valid_to",
+        "version"
+      ],
+      "invalid_geometry_count": 0,
+      "empty_geometry_count": 0,
+      "bounds": [
+        60.8785974,
+        23.6946831,
+        77.8339671,
+        37.0894239
+      ],
+      "gujranwala_feature_count": 4
+    }
+  ],
+  "gujranwala_matches": [
+    {
+      "source_member": "PAK_ADM3_tehsils.geojson",
+      "output_file": "PAK_ADM3_tehsils_gujranwala_only.geojson",
+      "feature_count": 4,
+      "features": [
+        {
+          "district": "Gujranwala",
+          "tehsil": "Gujranwala",
+          "pcode": "PK60901",
+          "source_area_sqkm": 862.88730752,
+          "geodesic_area_sqkm": 862.887308,
+          "bounds_wgs84": [
+            73.9519402,
+            31.9751593,
+            74.4225752,
+            32.3297634
+          ],
+          "geometry_valid": true,
+          "geometry_type": "Polygon"
+        },
+        {
+          "district": "Gujranwala",
+          "tehsil": "Kamoke",
+          "pcode": "PK60902",
+          "source_area_sqkm": 675.7256635,
+          "geodesic_area_sqkm": 675.725647,
+          "bounds_wgs84": [
+            74.0841687,
+            31.8206082,
+            74.5588012,
+            32.1700821
+          ],
+          "geometry_valid": true,
+          "geometry_type": "Polygon"
+        },
+        {
+          "district": "Gujranwala",
+          "tehsil": "Nowshera Virkan",
+          "pcode": "PK60903",
+          "source_area_sqkm": 876.24412359,
+          "geodesic_area_sqkm": 876.24415,
+          "bounds_wgs84": [
+            73.7937725,
+            31.8209199,
+            74.1765383,
+            32.1806365
+          ],
+          "geometry_valid": true,
+          "geometry_type": "Polygon"
+        },
+        {
+          "district": "Gujranwala",
+          "tehsil": "Wazirabad",
+          "pcode": "PK60904",
+          "source_area_sqkm": 1204.97576009,
+          "geodesic_area_sqkm": 1204.975755,
+          "bounds_wgs84": [
+            73.6764192,
+            32.1386083,
+            74.234164,
+            32.5562575
+          ],
+          "geometry_valid": true,
+          "geometry_type": "Polygon"
+        }
+      ]
+    }
+  ],
+  "status": "gujranwala_tehsil_candidates_found",
+  "limitations": [
+    "Not current PLGA 2025 Town Corporation geometry.",
+    "Tehsil boundary is not municipal city boundary or full playable urban extent.",
+    "Does not replace authenticated revenue-estate or Town Corporation geometry.",
+    "Feature names and geometry must be cross-checked against current legal notifications."
+  ]
+}
