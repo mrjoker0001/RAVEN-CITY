@@ -42,3 +42,10 @@ It records departments, fleet types, Hilux variants/specification values, motorc
 - Vehicle trademarks, distinctive trade dress, police crests and exact livery require a rights review before commercial release.
 - No playable police vehicles, Hilux meshes, police motorcycles, character uniforms, sirens or emergency-light systems have been created in this research pass.
 - Godot runtime and Android visual/performance validation were not performed.
+
+
+## Dolphin Force motorcycle model identification — 31 December 2026
+- The earlier procurement record confirms 500cc motorcycles but does not name the manufacturer/model. Additional evidence now identifies the Dolphin Force heavy patrol bike as the **Honda CB500X / CBX 500**: official Lahore Police describes the force as equipped with 500cc Honda sports bikes; PakWheels reported CB500X deployment in the Dolphin programme and specifically listed Gujranwala among intended expansion cities; The News described two Honda CBX 500 bikes per four-person patrol team; a 2018 Pakistan Auto Show video is explicitly titled Atlas Honda CB500X / Dolphin Police Force Heavy Bike.
+- Sources: https://lahorepolice.punjab.gov.pk/index.php/force-units ; https://www.pakwheels.com/blog/dolphin-force-will-be-launched-in-rawalpindi-multan-faisalabad-and-gujranwala-as-well/ ; https://www.thenews.com.pk/tns/detail/565726-force-reckon ; https://www.youtube.com/watch?v=VWrVDiCyNvk
+- Modelling decision: use a Honda CB500X 500cc base reference for the Dolphin heavy patrol bike, then verify model year, local trim, livery, emergency equipment and current Gujranwala operational status from local images. Do not infer that every historical bike remains in service or assign an unverified current fleet count.
+- The Anti-Riot 125cc motorcycle make/model remains unknown; no guess added.
