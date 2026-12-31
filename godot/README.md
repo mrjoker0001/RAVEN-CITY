@@ -81,3 +81,9 @@ The character is a temporary capsule placeholder, not a final human model. Build
 - `data/gujranwala_police_stations.json` records the current official CPO directory circles and station names. The 2024–25 annual plan is a separate dated snapshot with a different station count; no unsupported coordinates or jurisdiction polygons are invented.
 - `scripts/police_station_manager.gd` manages station lookup, staff/shift rosters, vehicle parking states, station-scoped patrol registration and incident dispatch through the shared `PolicePatrolDirector`.
 - Elite Force remains a separate specialist formation and is not assigned to an invented local base. No staff/vehicles auto-spawn. Godot runtime/Android validation pending.
+
+
+## Police station architecture prototype
+- `scenes/police_station_prototype.tscn` + `scripts/police_station_prototype.gd` provide an original modular exterior and public lobby greybox with a reusable front door, collision shell, reception counter, waiting benches and locked staff-only door.
+- It is added only to the fallback test world at an arbitrary prototype position. It is not geolocated on the Gujranwala map and does not copy a named real station or official insignia.
+- This is a functional layout blockout, not final realistic art. Godot import/runtime and Android testing pending. See `docs/POLICE_STATION_ARCHITECTURE_PROTOTYPE_2026-12-31.md`.
