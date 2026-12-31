@@ -736,3 +736,15 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Updated `docs/GUJranwala_MAP_SOURCES.md` (canonical path uses uppercase GUJRANWALA) with the portal and its limits, and expanded `docs/GUJRANWALA_OFFICIAL_GIS_DATA_REQUEST_DRAFT.md` to request Gujranwala exports, metadata and commercial reuse terms from PMU-LGCDD. The request remains unsent; no contact was made.
 - Source register commit: `b65720ca7681b9e6b8dd2aeb46751969d1bb1f21`; GIS request update commit: `f6dee2a2769ddf2820056aba3b65e0e68dfaa46f`.
 - Latest branch head after these documentation updates: `f6dee2a2769ddf2820056aba3b65e0e68dfaa46f`. No merge to `main`.
+
+
+### PMU Gujranwala 2023–2043 report review and run #38 artifact re-verification (31 December 2026)
+- Re-downloaded run #38 artifact ID `18350704657` from GitHub Actions. Local archive size: 13,570,840 bytes. Recomputed SHA-256: `1196b6bf249a1ac155d0d5803bdf64deec49bd789b4fcfe33db95fa424bf75af`, matching GitHub's artifact digest.
+- Inspected archive contents: Gazette transcription JSON, core GeoJSON, validation report, chunk index and 34 prototype chunks, district planning KMZ, candidate manifests, and Sentinel-2 footprint/inventory metadata are present.
+- Reconfirmed the output is still generated from bbox `[74.17,32.15,74.19,32.17]`; the archive must not be described as full-city coverage.
+- Reviewed the official PMU-LGCDD District Gujranwala Land Use & Zoning Plan report (2023–2043): https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/District-Gujranwala-Land-Use-and-Zoning-Plan-Report.pdf . It includes an MC Gujranwala classification map, 1992–2022 land-cover comparison, EBA, road/rail/canal/nullah context, growth/accessibility analysis and a 2023–2043 structure-plan road map.
+- The report explicitly states that the MC Gujranwala boundary notified in 2013 was used for calculations, and its EBA extends beyond MC limits. Treat this report as historical/planning and visual QA context, not current PLGA 2025 legal geometry. Proposed roads remain a separate planned layer.
+- The official PMU Gujranwala landing page separately links a 41 MB MC Gujranwala map PDF and the District Gujranwala KMZ: https://pmu-lgcdd.gop.pk/gujranwala/ . The PDF has not been georeferenced or converted into vectors; no reuse licence or native GIS export was established.
+- Updated `docs/GUJRANWALA_MAP_SOURCES.md` with report content, boundary caveats, production interpretation and data-request requirements. Commit: `a4ab8549d2a2e52c5e7bfa9f4299d29c89c19fa5`.
+- Next: add the 2023–2043 report and MC planning PDF to the unsent official GIS request; continue seeking authenticated PLGA 2025 Town Corporation/revenue-estate vectors. Do not digitize a legal boundary from the PDF or expand the OSM extract until an adequately sourced playable extent is approved.
+- No Godot import/runtime test or Android test performed. No merge to `main`.
