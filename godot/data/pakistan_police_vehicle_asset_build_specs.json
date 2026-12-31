@@ -263,6 +263,43 @@
           "not a finished realistic mesh or playable police vehicle"
         ]
       }
+    },
+    {
+      "id": "toyota_corolla_altis_e170_nhmp_2014_patrol",
+      "display_name": "Toyota Corolla Altis E170 — 2014-era Pakistan patrol sedan blockout",
+      "status": "dimensioned_visual_blockout_created_runtime_unverified",
+      "evidence": "Pakistan-market Corolla brochure gives 4620 x 1775 x 1475 mm and 2700 mm wheelbase for 1.6L Altis MT/AT family. PakWheels 18 Dec 2014 report documents National Highways & Motorway Police induction of Corolla Altis 1.6 patrol cars and describes navy-painted body panels, reflective markings, lightbar, siren/speaker and fire-extinguisher mounts. Punjab Police 2023-24 procurement separately records Corolla Altis 1.6 M/T; this does not prove the same NHMP livery or exact local Gujranwala assignment.",
+      "source_dimensions_mm": {
+        "length": 4620,
+        "width": 1775,
+        "height": 1475,
+        "wheelbase": 2700
+      },
+      "variants": [
+        "Pakistan-market Corolla Altis 1.6 MT/AT family (2014-era dimensional baseline; exact police fleet trim/year not established)"
+      ],
+      "implementation_status": {
+        "script": "godot/scripts/corolla_altis_e170_patrol_blockout.gd",
+        "scene": "godot/scenes/corolla_altis_e170_patrol_blockout.tscn",
+        "state": "primitive_dimensioned_visual_blockout_created_not_runtime_tested",
+        "modules": [
+          "NHMP navy-panel/reflective-marking/lightbar/siren-speaker visual preview",
+          "generic police appearance preview"
+        ],
+        "limitations": [
+          "primitive block geometry, not final sculpted E170 mesh",
+          "NHMP configuration is an evidence-based visual interpretation of 2014 induction reporting, not a universal Punjab Police livery",
+          "exact local Gujranwala assignment and police fleet year/trim unverified",
+          "no steering, drivetrain, suspension, collision rig, LOD or playable handling",
+          "not integrated into main gameplay",
+          "Godot import/runtime and Android validation pending"
+        ]
+      },
+      "source_refs": [
+        "https://cache3.pakwheels.com/system/brochures/95/original/Corolla_Brochure.pdf?1670851794=#page=25",
+        "https://www.pakwheels.com/blog/inside-motorway-police-toyota-corolla-altis-1-6/",
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89"
+      ]
     }
   ],
   "validation_gates": [
