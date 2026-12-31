@@ -233,6 +233,14 @@ This is the single source of truth for work already completed, current state, kn
 - Historical 2010 Sargodha photo metadata identifies an Isuzu NPR Euro I, but it is not evidence of the current Gujranwala fleet. No 3D model was created to avoid inventing the base chassis. Research-only state; need current multi-angle local reference or official technical tender before blockout.
 - Provincial procurement separately identifies Toyota Hiace high-roof 3000cc dual-AC van (Dolphin Lahore) and Hiace high-roof ambulance (SPU); not Gujranwala allocation: https://punjabpolice.gov.pk/system/files/APP.pdf#page=11 .
 
+
+### Toyota Hiace H200 high-roof 3.0L reference blockout
+- Added `godot/scripts/toyota_hiace_h200_high_roof_blockout.gd` and `godot/scenes/toyota_hiace_h200_high_roof_blockout.tscn`. Preview configurations: plain high-roof van, ambulance conversion and generic police-support fit-out.
+- Toyota distributor brochure identifies H200 KDH222R-LEMDY / KDH-10 high-roof 3.0 diesel reference dimensions: 5380 × 1880 × 2285 mm, wheelbase 3110 mm; front/rear track 1655/1650 mm. Source: https://toyotagt.com.pk/wp-content/uploads/2024/03/hiace-brochure.pdf#page=10 .
+- Punjab Police provincial purchase plan lists 2 Japan-made 3000cc Hiace high-roof dual-AC vans for Dolphin Lahore and 1 Hiace high-roof van/ambulance for SPU. It does not identify KDH222R or a Gujranwala allocation: https://punjabpolice.gov.pk/system/files/APP.pdf#page=11 .
+- H200 KDH222R is therefore a reference candidate, not a confirmed police purchase-batch identity. Ambulance/police appearance is schematic only. Primitive blockout; no physics, collision, LOD, gameplay integration, Godot runtime or Android validation.
+- Script/scene commits: `d15f695b7d1ebc5acd7b4f25c41f9a1808e58f29`, `e0a42b1ec5e36ff2674353bfc223bd8241f6c7c1`.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
