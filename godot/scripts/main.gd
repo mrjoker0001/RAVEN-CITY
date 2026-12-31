@@ -63,6 +63,12 @@ func _build_environment() -> void:
 
 func _build_world() -> void:
     _add_plane("Grassland", Vector2(120.0, 120.0), Vector3.ZERO, Color(0.20, 0.34, 0.18))
+    var ground_body := StaticBody3D.new()
+    ground_body.name = "GroundCollision"
+    var ground_collision := CollisionShape3D.new()
+    ground_collision.shape = WorldBoundaryShape3D.new()
+    ground_body.add_child(ground_collision)
+    add_child(ground_body)
     _add_plane("MainRoad", Vector2(9.0, 100.0), Vector3(0.0, 0.035, 0.0), Color(0.105, 0.12, 0.13))
 
     for z in range(-45, 50, 10):
