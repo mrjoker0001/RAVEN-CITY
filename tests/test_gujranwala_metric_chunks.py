@@ -47,7 +47,11 @@ class GujranwalaMetricChunkTests(unittest.TestCase):
             if f["id"] == "building-1" and f["geometry"]["type"] in {"Polygon", "MultiPolygon"}
         ]
         self.assertTrue(clipped_polygons)
-        self.assertTrue(any(len(shape(f["geometry"]).interiors) > 0 for f in clipped_polygons),
+        def has_hole(feature):
+            geom = shape(feature["geometry"])
+            polygons = [geom] if geom.geom_type == "Polygon" else list(geom.geoms)
+            return any(len(polygon.interiors) > 0 for polygon in polygons)
+        self.assertTrue(any(has_hole(f) for f in clipped_polygons),
                         "polygon holes must survive metric clipping")
         to_metric = Transformer.from_crs("EPSG:4326", "EPSG:32643", always_xy=True).transform
         for (ix, iy), payload in chunks.items():
