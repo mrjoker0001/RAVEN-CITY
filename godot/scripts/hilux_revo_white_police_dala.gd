@@ -5,8 +5,8 @@ extends "res://scripts/hilux_revo_2021_blockout.gd"
 
 func _ready() -> void:
     police_preview = true
-    paint = _mat(Color(0.91, 0.92, 0.89), 0.42, 0.02)
     super._ready()
+    paint.albedo_color = Color(0.91, 0.92, 0.89)
     _build_rear_security_cage()
     _build_blue_police_stripe()
     _build_police_text_markings()
@@ -14,6 +14,7 @@ func _ready() -> void:
 func _build_rear_security_cage() -> void:
     var cage_dark := _mat(Color(0.055, 0.062, 0.066), 0.68, 0.48)
     var mesh_dark := _mat(Color(0.12, 0.14, 0.15, 0.82), 0.78, 0.22)
+    mesh_dark.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     var x := 0.72
     var y_bottom := 1.48
     var y_top := 2.12
@@ -52,8 +53,6 @@ func _build_blue_police_stripe() -> void:
         _box("PoliceBlueRearQuarterStripe", Vector3(0.018, 0.13, 0.38), Vector3(side * 0.858, 1.05, 0.47), blue)
 
 func _build_police_text_markings() -> void:
-    var text_material := StandardMaterial3D.new()
-    text_material.albedo_color = Color.WHITE
     for side in [-1.0, 1.0]:
         var label := Label3D.new()
         label.name = "PoliceDoorText"
