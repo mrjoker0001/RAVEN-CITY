@@ -715,3 +715,14 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - The KartaView probe is a deliberately slow, rate-limited research step. Updated the workflow so it runs only on scheduled or manually dispatched QA, not every push, and added a 5-minute step timeout. This prevents ordinary GIS/data commits from repeatedly calling the external API and prevents a stalled probe from holding the entire city-build job indefinitely.
 - Workflow change commit: 679d891ffcc079f253e92c8743185d250056cd7d.
 - At the latest check, run #35 (ID 53018997684) was still in progress at the KartaView probe; steps 1–12 including the full GIS unittest suite, OSM build/validation and prototype chunking had passed. Run #37 (ID 53019292904) was pending and was created before this workflow safeguard commit. Check the next run before claiming the safeguard has been exercised.
+
+
+### CI verification and artifact inspection — runs #35 and #38 (31 December 2026)
+- Rechecked GitHub Actions run #35 (ID `53018997684`): completed **success**. All 14 build steps passed, including manifest validation, full GIS unittest suite, Sentinel-2 metadata inventory, KMZ/candidate inspection, OSM extract, GeoJSON validation, metric chunk generation, the non-blocking KartaView metadata probe and artifact upload.
+- Run #35 artifact ID `18352557009`, name `raven-city-gujranwala-osm`, 13,571,706 bytes, SHA-256 `539d3b759780c80df73bad347069736823f55cf1c533cd1cd504603663a67c59`, expires 30 January 2027.
+- Rechecked run #38 (ID `53019433399`), commit `679d891ffcc079f253e92c8743185d250056cd7d`: completed **success**. Required build/test/chunk/upload steps all passed; KartaView was correctly skipped on a push event under the new schedule/manual-only safeguard.
+- Downloaded and inspected run #38 artifact ID `18350704657`, 13,570,840 bytes, SHA-256 `1196b6bf249a1ac155d0d5803bdf64deec49bd789b4fcfe33db95fa424bf75af`. Confirmed it includes `gujranwala_plga_2025_demarcation.json`, generated core GeoJSON, validation report, 1 km chunk index/chunks, planning KMZ and candidate manifests, and Sentinel-2 footprint/inventory metadata.
+- The artifact's inclusion of the Gazette transcription dataset and successful test step confirms the latest corrected dataset is carried into the QA artifact. This is structural/data-pipeline verification only.
+- The output still uses the unchanged prototype bbox `[74.17,32.15,74.19,32.17]`; its chunks remain explicitly prototype-only. No full-city legal geometry, complete Gujranwala map, rendered Godot scene, Android install, or device performance test is complete.
+- Run URLs: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53018997684 and https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53019433399 .
+- Latest known branch head at this verification: `679d891ffcc079f253e92c8743185d250056cd7d`. Do not merge to `main`.
