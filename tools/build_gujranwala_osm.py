@@ -4,7 +4,8 @@
 The rectangle is a development tile around the central city, NOT an official
 municipal boundary. OSM data is ODbL; retain attribution in game credits.
 """
-import json, os, subprocess, urllib.request
+import hashlib, json, os, subprocess, urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +53,9 @@ def polygon_bounds(poly_path):
 
 print("Downloading Geofabrik Pakistan OSM extract...")
 urllib.request.urlretrieve(URL, PBF)
+pbf_sha256 = hashlib.sha256(PBF.read_bytes()).hexdigest()
+pbf_bytes = PBF.stat().st_size
+retrieved_at = datetime.now(timezone.utc).isoformat()
 print("Clipping the selected Gujranwala extent...")
 extract_args = ["osmium", "extract"]
 if POLYGON_FILE:
@@ -101,7 +105,10 @@ meta = {
     "license": "Open Database License (ODbL) 1.0",
     "source_url": "https://www.openstreetmap.org/copyright",
     "extract_source_url": URL,
-    "tag_filter_expressions": FILTER_EXPRESSIONS
+    "tag_filter_expressions": FILTER_EXPRESSIONS,
+    "retrieved_at_utc": retrieved_at,
+    "source_snapshot": {"file": PBF.name, "bytes": pbf_bytes, "sha256": pbf_sha256},
+    "generated_geojson": {"file": geojson.name, "sha256": hashlib.sha256(geojson.read_bytes()).hexdigest()}
 }
 (OUT / "source_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 with geojson.open(encoding="utf-8") as stream:
