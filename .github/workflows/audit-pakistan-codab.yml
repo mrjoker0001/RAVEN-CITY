@@ -1,0 +1,50 @@
+name: Audit Pakistan COD-AB Gujranwala tehsil reference
+on:
+  push:
+    branches: [develop-gujranwala-city]
+    paths:
+      - '.github/workflows/audit-pakistan-codab.yml'
+      - 'tools/audit_pakistan_codab.py'
+  workflow_dispatch:
+  schedule:
+    - cron: "20 3 1 * *"
+permissions:
+  contents: read
+concurrency:
+  group: pakistan-codab-audit
+  cancel-in-progress: false
+jobs:
+  acquire-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout project branch
+        uses: actions/checkout@v4
+        with:
+          ref: develop-gujranwala-city
+      - name: Download public COD-AB tehsil GeoJSON archive
+        run: |
+          mkdir -p /tmp/codab
+          curl --fail --location --retry 3 --retry-delay 3 \
+            'https://eduspatia.com/media/datalibrary/PAK_admin_boundaries/download/PAK_ADM3_tehsils_geojson.zip' \
+            --output /tmp/codab/PAK_ADM3_tehsils_geojson.zip
+          file /tmp/codab/PAK_ADM3_tehsils_geojson.zip
+          sha256sum /tmp/codab/PAK_ADM3_tehsils_geojson.zip
+          unzip -t /tmp/codab/PAK_ADM3_tehsils_geojson.zip
+      - name: Install geometry validation dependency
+        run: python -m pip install --disable-pip-version-check shapely
+      - name: Audit tehsil layer and extract Gujranwala parent-district candidates
+        run: |
+          python tools/audit_pakistan_codab.py \
+            /tmp/codab/PAK_ADM3_tehsils_geojson.zip \
+            --out-dir /tmp/codab/audit
+      - name: Upload source archive and audit report (not committed to repository)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pakistan-codab-gujranwala-audit
+          path: |
+            /tmp/codab/PAK_ADM3_tehsils_geojson.zip
+            /tmp/codab/audit/
+          if-no-files-found: warn
+          retention-days: 30
