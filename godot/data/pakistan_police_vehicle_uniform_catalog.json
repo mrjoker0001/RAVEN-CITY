@@ -1,0 +1,231 @@
+{
+  "project": "RAVEN CITY",
+  "region": "Pakistan; Gujranwala-first",
+  "schema_version": 1,
+  "status": "research_catalogue_only_not_playable_assets",
+  "evidence_policy": "Procurement records prove recorded vehicle categories, not current Gujranwala deployment. Unknown make/model, livery and rollout must remain unknown until verified.",
+  "rights_policy": {
+    "photos": "reference only; do not package without permission",
+    "models": "original meshes or explicit commercial game-use licence",
+    "badges": "rights review; use fictional insignia until cleared"
+  },
+  "departments": [
+    {
+      "id": "district_police",
+      "name": "Punjab Police District Police",
+      "vehicles": [
+        "Toyota Corolla/Corolla Altis",
+        "Toyota Hilux 4x4 Double Cabin Revo-V/Revo-G",
+        "Toyota Hilux 4x2 Single Cabin",
+        "Toyota Fortuner",
+        "Suzuki Cultus",
+        "Suzuki Mehran",
+        "Suzuki Wagon-R",
+        "prison van",
+        "Hiace van/ambulance",
+        "motorcycles (model unknown)"
+      ],
+      "uniforms": [
+        "olive-green district police procurement variant"
+      ],
+      "sources": [
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89",
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169",
+        "https://tribune.com.pk/story/2622719/police-uniform-accessories-standardised"
+      ],
+      "confidence": "high for recorded types; local allocation and livery unverified"
+    },
+    {
+      "id": "traffic_warden",
+      "name": "Punjab Traffic Warden Service",
+      "vehicles": [
+        "traffic motorcycles (model unknown)",
+        "traffic patrol cars (exact models unverified)",
+        "electric monitoring vehicles (reported 2026)"
+      ],
+      "uniforms": [
+        "bluish-grey legacy uniform",
+        "white shirt and navy trousers transition uniform; peak cap/reflective jacket"
+      ],
+      "sources": [
+        "https://www.punjabpolice.gov.pk/trafficpolice",
+        "https://punjabpolice.gov.pk/system/files/Standing%20Orders%20Volume%201%20Complete.pdf#page=143",
+        "https://english.aaj.tv/news/amp/330452648",
+        "https://dunyanews.tv/en/Pakistan/967396--punjab-traffic-police-switch-to-new-whiteandnavy-uniform"
+      ],
+      "confidence": "high for uniform references; Gujranwala rollout date unverified"
+    },
+    {
+      "id": "dolphin_squad",
+      "name": "Punjab Police Dolphin Squad",
+      "vehicles": [
+        "500cc motorcycles (make/model not stated in procurement record)",
+        "Toyota Hiace support van"
+      ],
+      "uniforms": [
+        "riding uniform, helmet and protective gear; exact pattern needs official image verification"
+      ],
+      "sources": [
+        "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11"
+      ],
+      "confidence": "high for 500cc allocation and support van; motorcycle make/model unknown"
+    },
+    {
+      "id": "elite_force",
+      "name": "Punjab Police Elite Force",
+      "vehicles": [
+        "single-cabin fabricated pickups",
+        "double-cabin pickups",
+        "armoured security vehicles"
+      ],
+      "uniforms": [
+        "specialist field uniform/protective equipment; exact configuration unverified"
+      ],
+      "sources": [
+        "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89"
+      ],
+      "confidence": "high for procurement categories"
+    },
+    {
+      "id": "punjab_highway_patrol",
+      "name": "Punjab Highway Patrol",
+      "vehicles": [
+        "highway patrol pickups; exact make/model requires verification"
+      ],
+      "uniforms": [
+        "PHP unit-specific uniform; current pattern needs imagery"
+      ],
+      "sources": [
+        "https://tribune.com.pk/story/2622719/police-uniform-accessories-standardised"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ccd",
+      "name": "Punjab Crime Control Department",
+      "vehicles": [
+        "10 reported Land Cruisers",
+        "8 double-cabin pickups",
+        "100 single-cabin pickups; delivery/allocation needs confirmation"
+      ],
+      "uniforms": [
+        "CCD field uniform not yet verified"
+      ],
+      "sources": [
+        "https://www.pakwheels.com/blog/ccd-rs1-billion-land-cruiser-fleet-purchase/",
+        "https://propakistani.pk/2025/11/22/punjab-crime-control-dept-purchases-new-luxury-cars-like-land-cruisers-for-rs-1-billion/"
+      ],
+      "confidence": "medium; reports describe procurement and delivery plan"
+    },
+    {
+      "id": "nhmp",
+      "name": "National Highways & Motorway Police",
+      "vehicles": [
+        "white marked highway patrol car (make/model not confirmed)",
+        "patrol vans and motorcycles (exact models unverified)"
+      ],
+      "uniforms": [
+        "NHMP-specific uniform and insignia; verify exact pattern"
+      ],
+      "sources": [
+        "https://nhmp.gov.pk/storage/yearbooks/Year%20Book%20Final%202025-26.pdf"
+      ],
+      "confidence": "high for unit and visual identity; exact car model unknown"
+    },
+    {
+      "id": "anti_riot_support",
+      "name": "Punjab Police Anti-Riot and Support Fleet",
+      "vehicles": [
+        "Hino bus and minibus",
+        "double/single-cabin pickups",
+        "Isuzu FTR truck",
+        "prison van",
+        "Hiace ambulance",
+        "125cc motorcycles (make/model unknown)"
+      ],
+      "uniforms": [
+        "anti-riot protective kit; exact configuration needs references"
+      ],
+      "sources": [
+        "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Book%202022-23.pdf#page=136"
+      ],
+      "confidence": "high for listed vehicle classes"
+    }
+  ],
+  "hilux": {
+    "official_variant_list": [
+      "Hilux E",
+      "Revo G M/T",
+      "Revo G A/T",
+      "Revo V A/T",
+      "Revo Rocco",
+      "Revo GR-S"
+    ],
+    "police_confirmed_variants": [
+      "Revo-V A/T 4x4 double cabin 2.8L",
+      "Revo-G A/T 4x4 double cabin 2.8L"
+    ],
+    "dimensions_mm": {
+      "length": 5325,
+      "wheelbase": 3090,
+      "height": 1815,
+      "width_standard": 1800,
+      "width_wide": 1855
+    },
+    "sources": [
+      "https://toyota-indus.com/wp-content/uploads/2023/06/Spec-Sheet-Toyota-Revo-GR-S.pdf",
+      "https://toyota-indus.com/revo-v/",
+      "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89"
+    ],
+    "notes": "Separate Hilux generations (including older Vigo and Revo) and single-/double-cabin silhouettes. Dimensions are Revo spec-sheet values, not universal across every generation/variant."
+  },
+  "motorcycle_evidence": {
+    "dolphin": "345 motorcycles, 500cc, allocated to Dolphin across five districts in procurement document; make/model unspecified.",
+    "anti_riot": "125cc motorcycles listed for Anti-Riot unit; make/model unspecified.",
+    "sources": [
+      "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11"
+    ]
+  },
+  "uniform_evidence": [
+    {
+      "id": "district_police_olive_green",
+      "unit": "District Police",
+      "detail": "Olive-green uniforms included in 2026 procurement programme; rollout and local issue must be verified.",
+      "source": "https://tribune.com.pk/story/2622719/police-uniform-accessories-standardised"
+    },
+    {
+      "id": "traffic_bluish_grey_legacy",
+      "unit": "Traffic Warden Service",
+      "detail": "Bluish-grey shirt/trousers; standing orders specify white belt/gloves, nameplate and beret/field cap.",
+      "source": "https://punjabpolice.gov.pk/system/files/Standing%20Orders%20Volume%201%20Complete.pdf#page=143"
+    },
+    {
+      "id": "traffic_white_navy_transition",
+      "unit": "Traffic Police",
+      "detail": "White shirt, navy trousers, field peak cap and reflective jacket reported in 2026; rollout phased.",
+      "source": "https://english.aaj.tv/news/amp/330452648"
+    },
+    {
+      "id": "nhmp_unit_uniform",
+      "unit": "NHMP",
+      "detail": "Separate unit identity; exact garment pattern needs yearbook image inspection.",
+      "source": "https://nhmp.gov.pk/storage/yearbooks/Year%20Book%20Final%202025-26.pdf"
+    }
+  ],
+  "modelling_requirements": [
+    "Original generation-specific Hilux meshes; separate single and double cabin geometry.",
+    "Police fit-out as modular lightbar, siren speaker, radio/antenna, interior equipment and unit-specific livery.",
+    "Do not assign a make/model to Dolphin 500cc or Anti-Riot 125cc bikes until evidence identifies it.",
+    "Separate district police, traffic warden, PHP, Elite, Dolphin and NHMP uniform sets with rollout metadata.",
+    "Use licensed/original references; no copied photos, logos, badges or meshes."
+  ],
+  "not_yet_created": [
+    "playable police cars",
+    "3D Hilux assets",
+    "police motorcycle models",
+    "police character meshes/uniforms",
+    "sirens and emergency lighting gameplay"
+  ]
+}
