@@ -350,6 +350,82 @@
         "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
         "https://toyotagt.com.pk/wp-content/uploads/2024/02/Fortuner-GR-Specs-sheet.pdf#page=1"
       ]
+    },
+    {
+      "id": "suzuki_cultus_2017_pkdm_police_fleet",
+      "display_name": "Suzuki Cultus 2017+ PKDM VXR",
+      "status": "dimensioned_primitive_blockout_created_runtime_unverified",
+      "evidence": "Punjab Police 2023-24 annual statutory report records procurement of 17 Suzuki Cultus VXR 998cc and a further 21 Suzuki Cultus VXR 998cc. Punjab Police transport inventory as of 30 June 2024 lists 43 Cultus cars. These records establish fleet presence, not current Gujranwala allocation or police livery.",
+      "source_dimensions_mm": {
+        "length": 3600,
+        "width": 1600,
+        "height": 1540,
+        "wheelbase": 2425,
+        "front_tread": 1420,
+        "rear_tread": 1410,
+        "minimum_ground_clearance": 145
+      },
+      "mechanical_reference": {
+        "engine": "K10B 998cc petrol",
+        "drive": "2WD",
+        "tyres": "165/65R14"
+      },
+      "implementation_status": {
+        "script": "godot/scripts/suzuki_cultus_wagonr_police_blockout.gd",
+        "scene": "godot/scenes/suzuki_cultus_police_blockout.tscn",
+        "variant": "Cultus 2017+ VXR",
+        "state": "dimensioned_primitive_visual_blockout_created_not_runtime_tested",
+        "limitations": [
+          "primitive geometry only; no sculpted production body surfaces",
+          "wheel radius is a provisional visual proxy; source sheet does not specify tyre rolling radius",
+          "police livery, lightbar and siren fitment are not verified for Gujranwala; preview equipment is optional generic",
+          "no steering, drivetrain, suspension, collision rig, LOD or gameplay integration",
+          "Godot runtime/import and Android validation pending"
+        ]
+      },
+      "source_refs": [
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89",
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169",
+        "https://suzukipakistan.com/api/media/file/Cultus%20Specification%20Sheet-2.pdf#page=1"
+      ]
+    },
+    {
+      "id": "suzuki_wagonr_pkdm_police_fleet",
+      "display_name": "Suzuki Wagon R PKDM 2014+",
+      "status": "dimensioned_primitive_blockout_created_runtime_unverified",
+      "evidence": "Punjab Police transport inventory as of 30 June 2024 lists two Suzuki Wagon-R cars, both in the oldest age band shown in that table. The report establishes historical fleet presence, not current Gujranwala allocation. Do not conflate PKDM 998cc Wagon R with Japanese-market FA/FX/FZ hybrid Wagon R.",
+      "source_dimensions_mm": {
+        "length": 3600,
+        "width": 1475,
+        "height": 1670,
+        "wheelbase": 2400,
+        "front_tread": 1295,
+        "rear_tread": 1290,
+        "ground_clearance": 165
+      },
+      "mechanical_reference": {
+        "engine": "K10B 998cc petrol",
+        "drive": "FWD",
+        "tyres": "145/80R13"
+      },
+      "implementation_status": {
+        "script": "godot/scripts/suzuki_cultus_wagonr_police_blockout.gd",
+        "scene": "godot/scenes/suzuki_wagonr_police_blockout.tscn",
+        "variant": "Wagon R PKDM",
+        "state": "dimensioned_primitive_visual_blockout_created_not_runtime_tested",
+        "limitations": [
+          "primitive geometry only; no sculpted production body surfaces",
+          "wheel radius is a provisional visual proxy",
+          "police livery, lightbar and siren fitment are not verified for Gujranwala; preview equipment is optional generic",
+          "no steering, drivetrain, suspension, collision rig, LOD or gameplay integration",
+          "Godot runtime/import and Android validation pending"
+        ]
+      },
+      "source_refs": [
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169",
+        "https://www.pakwheels.com/new-cars/suzuki/wagon-r/specifications/",
+        "https://fcache1.pakwheels.com/original/4X/4/a/1/4a1e76ad6b696d8434dcf5535be29e1208da2b90.pdf#page=159"
+      ]
     }
   ],
   "validation_gates": [
