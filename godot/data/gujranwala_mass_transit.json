@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "project": "Gujranwala Metrobus System (GMBS) / Yellow Line",
+  "source_authority": "Punjab Masstransit Authority",
+  "source_document": "Bidding Documents for Hiring of Security and Safety Services for the Gujranwala Metrobus System (GMBS), December 2026, Tender PMA-GMBS/2026/02, Annex III-A",
+  "source_url": "https://pma.punjab.gov.pk/system/files?file=Tender+Document_37.pdf",
+  "source_status": "Official tender station schedule; not a surveyed GIS alignment",
+  "corridor": {
+    "from": "Eimanabad Morr",
+    "to": "Gakkhar",
+    "length_km_approx": 31.5,
+    "mode": "Electric buses on dedicated access-controlled lane",
+    "station_count_documented": 25,
+    "underpasses_documented": 4,
+    "underground_stations": [
+      "GONDIANWALA",
+      "SHERANWALA BAGH"
+    ],
+    "tunnel": "Gondalanwala Tunnel",
+    "depots": [
+      "Eminanabad Depot",
+      "Gakkhar Depot"
+    ],
+    "chainage_note": "RD values are station chainages in metres as printed in Annex III-A; station coordinates and exact road geometry are not supplied by this schedule."
+  },
+  "stations": [
+    {
+      "seq": 1,
+      "name": "SABZI MANDI",
+      "chainage_m": 660,
+      "spacing_km": null,
+      "type": "AT GRADE WITH OVER HEAD ACCESS",
+      "bus_stop": "BOTH SIDES",
+      "remarks": "WITHOUT BYPASS LANE"
+    },
+    {
+      "seq": 2,
+      "name": "GHAKKAR",
+      "chainage_m": 2040,
+      "spacing_km": 1.4,
+      "type": "AT GRADE WITH OVER HEAD ACCESS",
+      "bus_stop": "LEFT SIDE",
+      "remarks": "WITHOUT BYPASS LANE"
+    },
+    {
+      "seq": 3,
+      "name": "DHA",
+      "chainage_m": 4550,
+      "spacing_km": 2.5,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 4,
+      "name": "CHENAB GATE",
+      "chainage_m": 6331,
+      "spacing_km": 1.8,
+      "type": "AT GRADE WITH OVER HEAD ACCESS",
+      "bus_stop": "BOTH SIDES",
+      "remarks": "WITHOUT BYPASS LANE"
+    },
+    {
+      "seq": 5,
+      "name": "RAWHALI CANTT",
+      "chainage_m": 8010,
+      "spacing_km": 1.7,
+      "type": "AT GRADE WITH OVER HEAD ACCESS",
+      "bus_stop": "LEFT SIDE",
+      "remarks": "WITHOUT BYPASS LANE"
+    },
+    {
+      "seq": 6,
+      "name": "DC COLONY",
+      "chainage_m": 9735,
+      "spacing_km": 1.7,
+      "type": "AT GRADE WITH OVER HEAD ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 7,
+      "name": "GULSHAN COLONY",
+      "chainage_m": 11275,
+      "spacing_km": 1.5,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 8,
+      "name": "LOHINAWALA",
+      "chainage_m": 12325,
+      "spacing_km": 1.1,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 9,
+      "name": "MUSTAFA COLONY",
+      "chainage_m": 13800,
+      "spacing_km": 1.5,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 10,
+      "name": "INDUSTRIAL STATE",
+      "chainage_m": 15175,
+      "spacing_km": 1.4,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 11,
+      "name": "RAILWAY STATION",
+      "chainage_m": 16040,
+      "spacing_km": 0.9,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 12,
+      "name": "GENERAL BUS STAND",
+      "chainage_m": 16460,
+      "spacing_km": 0.4,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 13,
+      "name": "GONDIANWALA",
+      "chainage_m": 17500,
+      "spacing_km": 1,
+      "type": "UNDERGROUND STATION",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 14,
+      "name": "SHERANWALA BAGH",
+      "chainage_m": 18325,
+      "spacing_km": 0.8,
+      "type": "UNDERGROUND STATION",
+      "bus_stop": "- ",
+      "remarks": "WITHOUT BYPASS LANE"
+    },
+    {
+      "seq": 15,
+      "name": "SHEIKHUPURA MORR",
+      "chainage_m": 19250,
+      "spacing_km": 0.9,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 16,
+      "name": "PEOPLES COLONY",
+      "chainage_m": 20050,
+      "spacing_km": 0.8,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 17,
+      "name": "JINNAH COLONY",
+      "chainage_m": 21330,
+      "spacing_km": 1.3,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 18,
+      "name": "KANGNI WALA",
+      "chainage_m": 22075,
+      "spacing_km": 0.7,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 19,
+      "name": "SIALKOT BYPASS",
+      "chainage_m": 23190,
+      "spacing_km": 1.1,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 20,
+      "name": "THERI SENSI",
+      "chainage_m": 24240,
+      "spacing_km": 1.1,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 21,
+      "name": "CHAN DA QILA",
+      "chainage_m": 25010,
+      "spacing_km": 0.8,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES",
+      "remarks": "WITHOUT BYPASS LANE"
+    },
+    {
+      "seq": 22,
+      "name": "JALIL TOWN",
+      "chainage_m": 26060,
+      "spacing_km": 1.1,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 23,
+      "name": "ATTAWA",
+      "chainage_m": 27400,
+      "spacing_km": 1.3,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "LEFT SIDE",
+      "remarks": "WITHOUT BYPASS LANE"
+    },
+    {
+      "seq": 24,
+      "name": "CITY HOUSING",
+      "chainage_m": 28075,
+      "spacing_km": 0.7,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES"
+    },
+    {
+      "seq": 25,
+      "name": "EIMNABAD MORR",
+      "chainage_m": 30185,
+      "spacing_km": 2.1,
+      "type": "AT GRADE WITH UNDERGROUND ACCESS",
+      "bus_stop": "BOTH SIDES",
+      "remarks": "TERMINAL"
+    }
+  ],
+  "implementation_rules": [
+    "Do not fabricate station latitude/longitude from names or chainage alone.",
+    "Keep official route geometry as pending until a georeferenced PMA/NESPAK alignment drawing or verified GIS line is obtained.",
+    "Represent underground station boxes, access portals, tunnel and underpasses as separate geometry types.",
+    "Keep construction status and operational status separate; the project is under construction as of the source context.",
+    "Use station design drawings and site photos only as references; do not reproduce copyrighted engineering drawings or logos without permission.",
+    "Keep corridor alignment distinct from nearby feeder-bus routes."
+  ],
+  "related_feeder_bus_routes_reported": [
+    {
+      "from": "Chan Da Qila",
+      "to": "Lohianwala",
+      "status": "Reported launched October 2026; separate feeder/e-bus service"
+    },
+    {
+      "from": "Khiali",
+      "to": "Jinnah / Nandipur",
+      "status": "Reported launched October 2026; separate feeder/e-bus service"
+    }
+  ]
+}
