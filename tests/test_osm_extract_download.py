@@ -48,7 +48,7 @@ class OSMExtractDownloadTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     MODULE.download_osm_pbf(["https://first.invalid/file"], destination, min_bytes=100)
             self.assertFalse(destination.exists())
-            self.assertFalse(destination.parent / (destination.name + ".part").exists())
+            self.assertFalse((destination.parent / (destination.name + ".part")).exists())
 
     def test_provider_identification(self):
         self.assertEqual(MODULE.provider_for_url("https://download.geofabrik.de/asia/pakistan-latest.osm.pbf"), "Geofabrik")
