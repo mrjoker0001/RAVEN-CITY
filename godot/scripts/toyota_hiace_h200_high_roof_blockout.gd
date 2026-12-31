@@ -66,7 +66,8 @@ func _materials() -> void:
     blue = _material(Color(0.015, 0.045, 0.62), 0.22, 0.0, Color(0.005, 0.025, 0.4))
     amber = _material(Color(0.85, 0.28, 0.005), 0.24, 0.0, Color(0.4, 0.08, 0.0))
 
-func _box(n: String, size: Vector3, pos: Vector3, mat: Material, parent: Node3D = self) -> void:
+func _box(n: String, size: Vector3, pos: Vector3, mat: Material, parent: Node3D = null) -> void:
+    var target: Node3D = self if parent == null else parent
     var mesh := BoxMesh.new()
     mesh.size = size
     var node := MeshInstance3D.new()
@@ -74,7 +75,7 @@ func _box(n: String, size: Vector3, pos: Vector3, mat: Material, parent: Node3D 
     node.mesh = mesh
     node.material_override = mat
     node.position = pos
-    parent.add_child(node)
+    target.add_child(node)
 
 func _wheel(n: String, radius: float, depth: float, mat: Material, parent: Node3D) -> void:
     var mesh := CylinderMesh.new()
