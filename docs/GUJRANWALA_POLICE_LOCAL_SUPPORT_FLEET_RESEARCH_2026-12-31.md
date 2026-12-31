@@ -50,3 +50,15 @@ Research-only in this pass; no new vehicle blockouts created. Prioritize gatheri
 
 ## RAVEN CITY status
 District inventory categories and counts documented; structured catalogue and asset research specification updated. No new 3D models were created. Godot runtime/Android testing not applicable to this research-only update.
+
+
+## Addendum — vehicle table continuation rows recovered
+A full-text extraction of the official district plan exposes the continuation of the same vehicle table (rows 17–20), which was omitted from the initial short table extraction:
+- CG 125 motorcycles: 345.
+- CB-X 500 motorcycles: 60.
+- Hyundai Shahzore: 1 available / 1 required.
+- Foton Tunland Double Cabin: 1 available (no required count stated).
+
+Source: https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12
+
+These are district-specific annual-plan records, not live 2026 counts. The document writes "CB-X 500"; existing Honda CB500X research makes that the likely family, but the exact batch/year remains unverified. The source identifies Hyundai Shahzore and Foton Tunland families but not exact year, generation, trim, engine or police fit-out. CG125 row does not name the manufacturer. No new blockouts were created in this update; existing CB500X work is retained and not duplicated.
