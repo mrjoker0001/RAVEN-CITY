@@ -568,6 +568,32 @@
         "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
         "https://www.pakwheels.com/new-vans/toyota/hiace/specifications/"
       ]
+    },
+    {
+      "id": "punjab_police_hino_bus_families_research",
+      "display_name": "Punjab Police Hino 17-seat bus, 27-seat mini-bus and Coaster fleet",
+      "status": "research_only_no_blockout_chassis_and_body_identity_unverified",
+      "evidence": "Punjab Police purchase schedule lists one Hino 17-seater and forty Hino 27-seat mini-buses for Anti-Riot Unit. 2023-24 provincial inventory lists five Hino buses and four Hino Coasters, with age bands. None identifies delivered chassis/body dimensions or Gujranwala allocation.",
+      "source_dimensions_mm": null,
+      "geometry_rules": [
+        "Keep 17-seat bus, 27-seat mini-bus and Hino Coaster as separate families.",
+        "Do not assume Hino GB XZU730R is the chassis for historical police Coasters or procurement buses.",
+        "Require verified chassis/body-builder drawings and multi-angle reference before blockout."
+      ],
+      "sources": [
+        "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169",
+        "https://sharazicars.pk/buses/hino-gb-price-in-pakistan/"
+      ],
+      "unresolved": [
+        "exact chassis/model for each procurement category",
+        "body builder and body dimensions",
+        "seating/door/window layout",
+        "Gujranwala allocation and current serviceability"
+      ],
+      "implementation_status": {
+        "state": "research_only_no_3d_asset_created"
+      }
     }
   ],
   "validation_gates": [
