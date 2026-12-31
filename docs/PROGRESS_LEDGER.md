@@ -844,3 +844,11 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Sentinel-2 search produced footprint/inventory metadata only; no raster scenes were downloaded. KartaView metadata probe skipped.
 - No current PLGA 2025 vector boundary or full-city playable extent acquired. Continue free/licensed boundary research; do not expand OSM extraction until extent is validated. Zero-payment policy maintained; no external contacts, main merge, Godot runtime test or Android test.
 - Latest known branch head before these ledger/source-register updates: `d0d6147117b73b42cc1ece4b3b3379b03addd24d`.
+
+
+### PakGeoJSON and historic Gujranwala UC source review (1 January 2027)
+- Identified PakGeoJSON's Gujranwala City Tehsil page and its May 2026 About/licensing statement. It describes independent census/admin geography, claims downloadable GeoJSON CC BY 4.0 with attribution, and reports 650 tehsils / 5,884 UCs nationally. Direct Gujranwala geometry URL was not exposed/retrieved; no file downloaded or validated.
+- The candidate is not proven equivalent to the three PLGA 2025 Town Corporations. Keep it as a potential cross-check only until geometry, source vintage, hierarchy and legal-unit crosswalk are validated.
+- Revisited official LG&CD 2015 Gujranwala UC notification (dated 16 Feb 2017). It is a historic list of urban MC and rural District Council UC names, not geometry, and predates PLGA 2025. Use only for historical name cross-check, never as current boundaries.
+- No new city polygon acquired; full-city OSM extraction remains blocked. No paid data, external contact, main merge, Godot runtime or Android test.
+- Source register updated in commit `b87e3e669bea182ef2b9860479f146542bf82822`.
