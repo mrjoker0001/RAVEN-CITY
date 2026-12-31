@@ -41,3 +41,5 @@ The character is a temporary capsule placeholder, not a final human model. Build
 - A separate Toyota Hilux N140 (1997–2005) visual blockout is available at `scenes/hilux_n140_blockout.tscn`, with single/double-cab selection and late-1990s boxy styling cues. Catalogue dimensions are generation-level only; wheelbase and detailed geometry remain provisional. No Godot runtime or Android validation has been performed.
 
 - Toyota Hilux Vigo pre-Champ (AN10/AN20/AN30) has its own preview scene at `scenes/hilux_vigo_pre_champ_blockout.tscn`, separate from the Vigo Champ and Revo shells. Single/double-cab options are schematic; all dimensions are provisional and runtime/Android testing is pending.
+
+- Toyota Corolla Altis E170 2014-era patrol sedan preview: `scenes/corolla_altis_e170_patrol_blockout.tscn`. Base dimensions follow a Pakistan-market 1.6L Altis brochure (4620 × 1775 × 1475 mm; 2700 mm wheelbase). Default preview shows an NHMP-style navy-panel/reflective-marking module based on 2014 reporting; it is not a Punjab District Police livery. Primitive blockout only; runtime/Android validation pending.
