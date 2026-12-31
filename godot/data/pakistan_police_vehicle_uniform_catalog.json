@@ -225,6 +225,34 @@
       ],
       "exact_police_batch_year": "not verified; use 2016-era CB500X as the initial modelling hypothesis only, and keep police year/trim unassigned until local fleet photos or procurement invoice confirms it.",
       "modelling_rule": "Do not combine 2016 and 2019/2022 front suspension, wheel, fairing and lighting into one inaccurate hybrid motorcycle."
+    },
+    "dolphin_technical_baseline": {
+      "model": "Honda CB500X 2016 specification baseline; not proof of exact police batch year",
+      "dimensions_mm": {
+        "length": 2095,
+        "width": 830,
+        "height_low_screen": 1360,
+        "height_high_screen": 1390,
+        "wheelbase": 1420,
+        "seat_height": 810,
+        "ground_clearance": 170
+      },
+      "engine": {
+        "displacement_cc": 471,
+        "configuration": "liquid-cooled parallel twin"
+      },
+      "wheels": {
+        "front": "120/70ZR17",
+        "rear": "160/60ZR17"
+      },
+      "brakes": {
+        "front_disc_mm": 320,
+        "rear_disc_mm": 240
+      },
+      "fuel_capacity_l": 17.5,
+      "official_source": "https://hondanews.eu/gb/en/media/pressreleases/66657/2016-honda-cb500x",
+      "owner_manual": "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.2016_31mjwc00_cb500x.pdf#page=131",
+      "confidence": "high for 2016 CB500X manufacturer specifications; police batch year and exact accessories not confirmed"
     }
   },
   "uniform_evidence": [
