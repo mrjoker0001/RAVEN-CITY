@@ -1,0 +1,166 @@
+{
+  "project": "RAVEN CITY",
+  "region": "Gujranwala, Punjab, Pakistan",
+  "catalog_version": 1,
+  "coordinate_status": "pending_geospatial_import",
+  "coordinate_reference": "WGS84 longitude/latitude; convert to a local metric projection before creating Godot meshes",
+  "data_policy": {
+    "roads_buildings_waterways": "OpenStreetMap contributors (ODbL 1.0); retain attribution and review share-alike obligations for redistributed derived databases",
+    "official_reference": "Punjab government and public planning documents used to validate landmark names, parks and road corridors",
+    "imagery": "Do not scrape Google Maps, Google Earth or commercial map tiles; use separately licensed imagery/assets only"
+  },
+  "road_corridors": [
+    {
+      "name": "Grand Trunk Road / N-5",
+      "type": "national_highway",
+      "priority": "critical"
+    },
+    {
+      "name": "Sialkot Road",
+      "type": "arterial",
+      "priority": "high"
+    },
+    {
+      "name": "Hafizabad Road",
+      "type": "arterial",
+      "priority": "high"
+    },
+    {
+      "name": "Gondlanwala Road",
+      "type": "arterial",
+      "priority": "high"
+    },
+    {
+      "name": "Pasrur Road",
+      "type": "arterial",
+      "priority": "high"
+    },
+    {
+      "name": "Alipur Chattha Road",
+      "type": "arterial",
+      "priority": "medium"
+    },
+    {
+      "name": "Qila Didar Singh Road",
+      "type": "arterial",
+      "priority": "medium"
+    },
+    {
+      "name": "Ferozwala Road",
+      "type": "arterial",
+      "priority": "medium"
+    },
+    {
+      "name": "Gurjakh Road",
+      "type": "arterial",
+      "priority": "medium"
+    }
+  ],
+  "districts_and_neighbourhoods": [
+    "Old Town / Androon Gujranwala",
+    "Civil Lines",
+    "Model Town",
+    "Satellite Town",
+    "Peoples Colony",
+    "Shaheenabad",
+    "DC Colony",
+    "Rahwali Cantonment",
+    "Aroop",
+    "Nandipur",
+    "Chan Da Qila",
+    "Wapda Town",
+    "Eminabad"
+  ],
+  "landmarks": [
+    {
+      "name": "Gujranwala Clock Tower (Ghanta Ghar)",
+      "type": "historic_landmark",
+      "priority": "critical"
+    },
+    {
+      "name": "Sialkoti Darwaza / Brandreth Gate",
+      "type": "historic_gate",
+      "priority": "critical"
+    },
+    {
+      "name": "Lahori Gate",
+      "type": "historic_gate",
+      "priority": "high"
+    },
+    {
+      "name": "Khiali Darwaza",
+      "type": "historic_gate",
+      "priority": "high"
+    },
+    {
+      "name": "Sheranwala Bagh Baradari",
+      "type": "heritage_site",
+      "priority": "critical"
+    },
+    {
+      "name": "Haveli of Maharaja Ranjit Singh",
+      "type": "heritage_site",
+      "priority": "critical"
+    },
+    {
+      "name": "Nishan-e-Manzil",
+      "type": "monument",
+      "priority": "high"
+    },
+    {
+      "name": "Gujranwala Railway Station",
+      "type": "transport_hub",
+      "priority": "high"
+    },
+    {
+      "name": "Jinnah Stadium",
+      "type": "sports_venue",
+      "priority": "high"
+    }
+  ],
+  "parks": [
+    {
+      "name": "Gulshan-e-Iqbal Park",
+      "area_acres": 25.15
+    },
+    {
+      "name": "Liaquat Park / Company Bagh"
+    },
+    {
+      "name": "Sheranwala Bagh"
+    },
+    {
+      "name": "Jinnah Park, Kangniwala"
+    },
+    {
+      "name": "Rasikh Irfani Park, Model Town"
+    },
+    {
+      "name": "Dhobi Ghat Park, Satellite Town"
+    },
+    {
+      "name": "Aroop Family Park"
+    }
+  ],
+  "market_areas": [
+    "Rail Bazaar",
+    "Jinnah Bazaar",
+    "Dal Bazaar",
+    "Haji Pura Bazaar",
+    "Degan Wala Bazaar",
+    "Said Nagri Bazaar",
+    "Mumtaz Market",
+    "Super X Market, Peoples Colony"
+  ],
+  "planned_world_layers": [
+    "terrain_and_city_boundary",
+    "roads_and_intersections",
+    "railways_and_stations",
+    "canals_and_waterways",
+    "building_footprints",
+    "parks_and_green_belts",
+    "land_use_districts",
+    "landmarks_and_points_of_interest",
+    "traffic_and_pedestrian_spawn_zones"
+  ]
+}
