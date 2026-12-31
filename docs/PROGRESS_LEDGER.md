@@ -784,3 +784,14 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - OCHA legacy Pakistan UC archive is explicitly listed as “No License Provided” on its CKAN record; exclude from commercial game data pending explicit licence clarification.
 - Updated `docs/GUJRANWALA_MAP_SOURCES.md` with exact Gujranwala page URLs, separation rules and next validation checks. Commit: `7d1487bc399f6bcd15e4b795e1a86d4ea576f23d`.
 - Zero-budget policy unchanged: no payments, subscriptions, paid APIs, or external contact. No purchase or contact made. No Godot/Android runtime test; existing 34 chunks remain prototype-only.
+
+
+### Free geometry source review — pak-geodata and OCHA COD-AB (1 January 2027)
+- Confirmed working branch head before this update: `cb181568d8a16827fd0d72c149078b8ad1a395c5`; branch remains `develop-gujranwala-city`. No changes to `main`.
+- Reviewed `sohaibbinmohsin/pak-geodata`: Gujranwala has 156 area/place records, but the inspected JSON contains only point coordinates and metadata, no polygons. Keep it as a place-name/centroid reference candidate only; do not use it to define the city boundary.
+- The repository's `LICENSE-DATA` specifies ODbL 1.0 for OSM-derived data and CC BY 4.0 for NGA/GeoNames/OCHA-derived gazetteer records. Preserve per-record upstream source provenance if later used; code MIT and dataset licences are distinct.
+- Identified Pakistan COD-AB as a potentially useful tehsil-polygon source: ADM0–ADM3, 577 tehsils, geometry created 2 September 2022 and reviewed 27 September 2024. `pkmapr` 1.4.0 embeds tehsil MULTIPOLYGON GeoPackages from OCHA/HDX. The package code is GPL-3, which does not automatically establish the embedded boundary-data licence.
+- Licence is unresolved for exact resource: the RIMES CKAN record says “No License Provided”; another secondary registry reports CC BY-IGO. No commercial ingestion until the exact HDX resource's licence and attribution conditions are verified.
+- No COD-AB file was downloaded/inspected. No Gujranwala City Tehsil polygon, 2025 Town Corporation geometry, or full-city boundary is yet acquired. Do not expand the tiny OSM prototype bbox or label any tehsil geometry as current PLGA 2025 municipal limits.
+- Next: verify COD-AB exact resource terms and obtain its actual tehsil GeoPackage/GeoJSON through a legitimate free route; inspect the Gujranwala district's tehsil names, geometry validity, CRS, bounds and area, then compare only as a historical reference against the Gazette. Continue searching for current 2025 estate/Town Corporation geometry separately.
+- No spending, external contacts, main merge, Godot runtime test or Android test occurred.
