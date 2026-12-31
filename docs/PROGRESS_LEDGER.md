@@ -177,6 +177,14 @@ This is the single source of truth for work already completed, current state, kn
 - Updated Hilux asset specification, generation reference catalogue and Godot README. Script/scene commits: `4d30030dcecca977e44c3e839a6847a78651ed80`, `0aabd5d5465a47383ccf05437b95afeb73d0edcd`.
 - Static source review only; Godot import/runtime, Android, collision, physics and driving tests remain pending. This is not a final realistic mesh.
 
+
+### Toyota Hilux N140 (1997–2005) independent blockout
+- Added `godot/scripts/hilux_n140_blockout.gd` and `godot/scenes/hilux_n140_blockout.tscn` as a separate late-1990s Hilux shell, not a Vigo/Revo reskin.
+- Includes selectable single/double-cab silhouettes, boxy body, swept trapezoid headlamp placeholders, trapezoid/chrome grille cue and vertical rear-lamp placeholders; optional generic police preview.
+- Catalogue generation-level envelope is 4730 x 1690 x 1795 mm. Wheelbase, wheel radius, track and detailed body split are provisional visual placeholders; do not use for physics or OEM claims until variant/trim data is reconciled.
+- Updated asset specification, Hilux generation catalogue and README. Script/scene commits: `7049bd3272fa4b840ab670df4ff664a19b708cd3`, `2f34028f9b4aa627b9707eb6b30d54ac1d504b08`.
+- Static source and JSON structure verification pending after metadata write; Godot import/runtime/Android tests remain pending. Not a final realistic mesh or playable vehicle.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
