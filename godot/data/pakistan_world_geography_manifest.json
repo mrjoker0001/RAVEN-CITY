@@ -61,10 +61,11 @@
       "candidate_sources": [
         "Relevant provincial Local Government departments",
         "PBS urban area maps",
-        "PMU-LGCDD Gujranwala planning materials"
+        "PMU-LGCDD Gujranwala planning materials",
+        "PMU-LGCDD MC Gujranwala & MC Ladhewala Warraich SDZ Structure Plan (2023–2043)"
       ],
       "confidence": "unverified_geometry",
-      "notes": "Municipal corporation/committee boundaries are distinct from district, tehsil, built-up area and game streaming extent."
+      "notes": "Municipal corporation/committee boundaries are distinct from district, tehsil, built-up area and game streaming extent. The 2023–2043 SDZ plan visibly distinguishes MC Boundary 2013, MC Boundary 2019, Established Built-up Area, PUSP Boundary and Urban Growth Boundary; these are separate line classes, not interchangeable extents. MC Ladhewala Warraich is separately mapped."
     },
     {
       "id": "terrain_elevation",
@@ -144,7 +145,7 @@
         "official planning/land-use datasets"
       ],
       "confidence": "unverified_geometry",
-      "notes": "OSM coverage varies by location. Do not infer dense buildings from settlement labels or land-use polygons."
+      "notes": "OSM coverage varies by location. Do not infer dense buildings from settlement labels or land-use polygons. The SDZ map's existing settlement/land-use layers must be kept distinct from proposed zoning and proposed structure-plan roads."
     },
     {
       "id": "gujranwala_detailed_city",
@@ -205,6 +206,26 @@
       "license": "Confirm per-layer reuse terms",
       "status": "reference_acquisition_pending",
       "use": "Reconcile MC 2013/2019, EBA, growth boundary and proposed versus existing transport layers."
+    },
+    {
+      "id": "pmu_gujranwala_sdz_2023_2043",
+      "name": "PMU-LGCDD Site Development Zone Structure Plan of MC Gujranwala & MC Ladhewala Warraich (2023–2043)",
+      "url": "https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/02-MC-Gujranwala.pdf",
+      "data_type": "municipal_boundary_versions_existing_landuse_eba_growth_boundary_transport_and_proposed_zoning",
+      "source_vintage": "Plan period 2023–2043; MC Gujranwala plan notified 29 April 2024",
+      "license": "Confirm per-layer reuse terms before redistributing extracted geometry; PDF is a planning reference, not a GIS vector download",
+      "status": "authoritative_planning_reference_downloaded_not_vectorized",
+      "use": "Cross-check MC 2013 and MC 2019 boundary linework, EBA, PUSP and Urban Growth Boundary; separate existing roads/settlements from proposed roads and proposed zoning. MC Ladhewala Warraich is a separate local government."
+    },
+    {
+      "id": "pbs_data_dissemination_policy",
+      "name": "Pakistan Bureau of Statistics Official Statistics and Data Dissemination Policy",
+      "url": "https://www.pbs.gov.pk/data-dissemination/",
+      "data_type": "official_geospatial_asset_access_and_reuse_policy",
+      "source_vintage": "Policy page reviewed 2026-12-31",
+      "license": "Tier-specific; open-government reuse applies to Tier 1/2 products with attribution, while block maps/shapefiles/coordinates are specifically classified and map products may require approval or fees",
+      "status": "policy_reference_reviewed_asset_level_permission_required",
+      "use": "Do not assume all PBS GIS boundary files are automatically free/open. Confirm classification, access tier, MOU/approval and reuse terms for the exact requested map layer."
     }
   ],
   "streaming_profile": {
