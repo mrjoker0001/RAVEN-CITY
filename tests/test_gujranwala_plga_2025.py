@@ -16,6 +16,7 @@ class GujranwalaPLGA2025Tests(unittest.TestCase):
         self.assertEqual(basis["order_number"], "SOR(LG)5-1/2026(Gujranwala)")
         self.assertEqual(basis["gazette_notification_number"], "35 of 2026")
         self.assertEqual(basis["corrigendum_date"], "2026-03-25")
+        self.assertEqual(basis["corrigendum_replaces_date"], "2026-03-14")
         self.assertEqual(basis["corrigendum_gazette_publication_date"], "2026-03-30")
 
     def test_three_city_town_corporations_and_corrected_totals(self):
