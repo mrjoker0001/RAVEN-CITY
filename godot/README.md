@@ -22,3 +22,9 @@ This is a lightweight Godot 4.x prototype for Android testing.
 - Desktop keyboard fallback: arrow keys / UI directions.
 
 The character is a temporary capsule placeholder, not a final human model. Buildings and vegetation are placeholders, not real Gujranwala assets or a geographically accurate Pakistan map. This branch has not yet been run or benchmarked on the target phone. Test on the Samsung Galaxy A17 before adding heavier assets.
+
+
+## Vehicle asset previews
+- A standalone Honda CB500X dimensioned primitive blockout preview is available at `scenes/cb500x_dimensioned_blockout.tscn`.
+- It is a first scale/silhouette study using procedural primitives, not a finished realistic motorcycle or playable vehicle. It is not wired into the main game scene. Open it directly in Godot to inspect after import; Android/Godot runtime validation is still pending.
+- The police version is intentionally not assigned official insignia, exact livery or accessories until Gujranwala-specific visual evidence is verified.
