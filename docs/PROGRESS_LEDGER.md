@@ -241,6 +241,14 @@ This is the single source of truth for work already completed, current state, kn
 - H200 KDH222R is therefore a reference candidate, not a confirmed police purchase-batch identity. Ambulance/police appearance is schematic only. Primitive blockout; no physics, collision, LOD, gameplay integration, Godot runtime or Android validation.
 - Script/scene commits: `d15f695b7d1ebc5acd7b4f25c41f9a1808e58f29`, `e0a42b1ec5e36ff2674353bfc223bd8241f6c7c1`.
 
+
+
+### Punjab Police Hino bus, mini-bus and Coaster research
+- Added `docs/PUNJAB_POLICE_HINO_BUS_COASTER_RESEARCH_2026-12-31.md` and structured research-only catalogue/spec records.
+- Provincial purchase schedule lists one Hino 17-seater and forty Hino 27-seat mini-buses for Anti-Riot Unit. Punjab Police 2023–24 inventory (30 June 2024) separately lists five Hino buses (all above 15 years) and four Hino Coasters (one 10–15 years; three above 15 years). Sources: https://punjabpolice.gov.pk/system/files/APP.pdf#page=11 ; https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169 .
+- These are provincial records, not Gujranwala allocation. Exact chassis, body builder, dimensions and current serviceability are not identified. Hino GB/XZU730R is retained only as a separate discovery lead, not assigned to police fleet.
+- No blockout was created to avoid inventing the bus body/chassis. Require technical tender/delivery data and multi-angle references before modelling. Godot/Android validation not applicable to this research-only update.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
@@ -298,3 +306,5 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: indexed PakWheels photo-gallery references for 8 priority generations and recorded their reported view coverage, colour choices, missing angles and rights restrictions. The local Wagon R gallery has only one image, so it is explicitly flagged as insufficient. No photos or meshes downloaded; runtime untested.
 - 2026-12-31: added source-backed Pakistan police/emergency fleet, Hilux Revo variant and unit-uniform research catalogue. Catalogue commit: `658f6d70f3bd3c0671047db1794121056eb1946f`; research document commit: `c3e8e05861a72db1b26307824f6bf312d70ad4c5`; later updates are in the Hilux generation section above. JSON structure and GitHub file persistence verified. No 3D or playable police assets created; runtime untested.
 - 2026-12-31: expanded Hilux research to N140, Vigo and Revo generation families; separated single/double cabin and Revo standard/wide-body dimensions; added CC BY-SA Motorway Police Hilux photo evidence and recorded conflicting traffic-uniform rollout evidence. No 3D assets or runtime tests yet.
+
+- 2026-12-31: researched Punjab Police Hino 17-seat bus, 27-seat mini-bus and Coaster fleet; added source-qualified catalogue/spec entries and documented why no chassis-specific blockout is yet justified.
