@@ -156,6 +156,11 @@ This is the single source of truth for work already completed, current state, kn
 - Blockout uses the documented double-cab Revo baseline: 5325 mm length, 3085 mm wheelbase, 1815 mm height; selectable wide-body 1855 mm G/V preview and standard-width 1800 mm Hilux E preview. The wheel radius/track are explicitly provisional visual placeholders, not OEM specifications.
 - Includes primitive chassis, wheels, cab/glazing, bonnet, pickup bed, front/rear fascia placeholders and an optional generic police preview module. It is not wired into the main game scene.
 - Updated asset-build specification and Godot README. Static source review only; no Godot import/runtime, physics, steering, suspension, drivable vehicle or Android test. No finished realistic mesh/GLB exists.
+### White Punjab Police Hilux Dala conversion
+- Researched a photo-observed white Hilux police patrol pickup in Lahore with blue POLICE side stripe, roof beacon and rear mesh security enclosure. Procurement sources independently record Punjab Police Hilux single-cabin and Revo G/V double-cabin categories; 2024 reporting also describes 121 Hilux pickups inducted for Sadak Suraksha Force. None proves exact Gujranwala trim/fitment.
+- Added `godot/scripts/hilux_revo_white_police_dala.gd` and standalone `godot/scenes/hilux_revo_white_police_dala.tscn`. It inherits the Revo 2021-refresh double-cab blockout and adds white paint, generic blue side stripe/POLICE marking, blue roof beacon and a rear cargo-bed steel mesh cage.
+- Updated `godot/data/pakistan_police_vehicle_asset_build_specs.json`, `godot/data/pakistan_police_vehicle_uniform_catalog.json` and `godot/README.md` with evidence, asset paths and limitations.
+- Base generation is explicitly provisional: Lahore photo does not confirm exact model year/trim; Gujranwala deployment/livery needs local photo verification. Cage and body remain primitive blockout, not final realistic mesh; no Godot runtime, collision, physics or Android test.
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
