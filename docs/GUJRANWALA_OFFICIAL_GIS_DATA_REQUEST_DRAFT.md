@@ -32,7 +32,7 @@ Our immediate requests are:
 
 1. **Authenticated legal documents**
    - Official Gazette Notification 35 of 2026 and the complete Gujranwala order dated 2 March 2026.
-   - The 25 March 2026 corrigendum published 30 March 2026, plus any later corrigenda, amendments, stay orders, superseding notifications or transition/continuity orders.
+   - The corrigendum dated 14 March 2026, the substituted corrigendum dated 25 March 2026 published in the Gazette on 30 March 2026, and any later corrigenda, amendments, stay orders, superseding notifications or transition/continuity orders. The mirrored final Gazette copy states that the 25 March text is to be substituted bearing a notification of even number dated 14 March 2026; please confirm and provide both versions.
    - Confirmation of the current legal status and effective date of the three urban local areas: Town Corporation Khiali Town, Town Corporation Aroop Town and Town Corporation Peoples Town.
    - Confirmation whether any later order has changed their names, limits, classification or constituent revenue estates.
 
