@@ -218,6 +218,14 @@ This is the single source of truth for work already completed, current state, kn
 - Police livery and fitted emergency equipment for Gujranwala remain unverified; optional lightbar is generic preview only. Primitive geometry, not final sculpted models; no physics/rig/LOD/gameplay integration or Godot/Android runtime test.
 - Script/scene commits: `e636afbee4b50c8f1a9e776de9930b8c4778aab7`, `1499dc89310138eba40b2e4e4e863eb10d08bc4b`, `3825629c5729f48b347ebf49b583d2d6567ae656`.
 
+
+### Suzuki Mehran SB308 police fleet blockout
+- Added `godot/scripts/suzuki_mehran_police_blockout.gd` and `godot/scenes/suzuki_mehran_police_blockout.tscn`; selectable VX/VXR Euro II trim cues and optional generic emergency equipment preview.
+- Punjab Police transport inventory (30 June 2024) records four Suzuki Mehran cars, all in the 5–10-year age band. This is a dated fleet snapshot, not proof of current roadworthiness or Gujranwala district allocation. Source: https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169 .
+- Pakistan-market dimensions: 3300 × 1405 × 1410 mm; wheelbase 2175 mm; front/rear tread 1215/1200 mm. Reference: https://www.pakwheels.com/new-cars/suzuki/mehran/specifications/ and https://1cars.org/35244-suzuki-mehran-specs-price-history-pakistan.html . Engine reference: 796cc F8B three-cylinder; later Euro II EFI. VX/VXR production discontinuation milestones differ; model family ended in 2019. See https://www.pakwheels.com/blog/suzuki-discontinue-mehran-vx/ .
+- Local police livery/equipment and district deployment remain unverified. Primitive blockout only; no steering/drivetrain/suspension/physics, collision rig, LOD, gameplay integration or Godot/Android runtime validation.
+- Script/scene commits: `f4d8f7957a253001327d8a0e3de4c26be1664188`, `255e7b25753a8a220b5340d432ab51945c8c47c1`.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
