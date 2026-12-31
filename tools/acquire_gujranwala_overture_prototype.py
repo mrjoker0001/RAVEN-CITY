@@ -14,7 +14,7 @@ from shapely.geometry import box, shape
 from shapely.validation import explain_validity
 
 DEFAULT_BBOX = "74.17,32.15,74.19,32.17"
-TYPES = ("building", "segment", "connector")
+TYPES = ("building", "segment", "connector", "division", "division_area")
 
 
 def sha256(path):
@@ -104,7 +104,8 @@ def main():
         "download_tool": "Overture Maps official overturemaps Python CLI",
         "licensing": {
             "building": "ODbL 1.0", "segment": "ODbL 1.0",
-            "connector": "ODbL 1.0",
+            "connector": "ODbL 1.0", "division": "ODbL 1.0",
+            "division_area": "ODbL 1.0",
             "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
             "commercial_use": "Permitted subject to ODbL attribution and database share-alike obligations"
         },
