@@ -140,3 +140,22 @@ Next verification steps:
 2. Check PMA-GMBS project page and NESPAK procurement/bidding records for the corridor alignment, station layout, and geotechnical investigation map.
 3. Do not digitize or georeference any similarly named Faisalabad or Lahore Yellow Line drawing as a Gujranwala asset.
 4. Continue using PMA December 2026 tender station chainages as linear reference only; no station GPS or exact route polyline until a Gujranwala-specific map with coordinate/grid control is verified.
+
+
+## Additional December 2026 procurement leads
+
+### PMA operating-services tender
+
+PMA's December 2026 GMBS security/safety RFP confirms the 25-station system from Eimanabad to Gakkhar and states that Annex III-A (station details) and Annex III-B (10 intersections with chainage) form part of the RFP. The publicly indexed text confirms the annexes are part of the RFP but does not expose their detailed map geometry in the search extract. The full tender is available at:
+https://pma.punjab.gov.pk/system/files?file=Tender+Document_37.pdf
+
+This is an operations/security procurement document, not the EPC engineering drawing set. It is useful for operational layout requirements and chainage-based station/intersection referencing, but should not be treated as a geospatial alignment file.
+
+### Green-belt design procurement lead
+
+A December 2026 tender listing reports that Parks and Horticulture Authority Gujranwala sought consultancy for a comprehensive master plan, detailed design and implementation supervision of green belts along the GT Road Metro Bus Corridor. This indicates a separate corridor-landscaping design package may exist. The tender listing is a lead only; obtain the original PHA notice and any issued drawings before using planting layouts or dimensions:
+https://pakopportunities.pk/tender/3436-hiring-of-consultancy-services-for-preparation-of-comprehensive-master
+
+### Source distinction
+
+Keep the Yellow Line GMBS main corridor separate from Gujranwala's existing/announced electric feeder bus routes. Feeder routes are separate transit services and must not be merged into the 31.5 km main corridor geometry without official route data.
