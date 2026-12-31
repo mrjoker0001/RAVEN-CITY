@@ -28,6 +28,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
     if player != null and is_instance_valid(player):
         player.joystick_input = joystick_vector
+        interact_button.visible = player.has_method("has_nearby_door") and player.has_nearby_door()
+        if interact_button.visible and player.has_method("get_nearest_door_label"):
+            interact_button.text = player.get_nearest_door_label()
+    else:
+        interact_button.visible = false
     queue_redraw()
 
 func _draw() -> void:
@@ -85,6 +90,7 @@ func _create_interact_button() -> void:
     interact_button = Button.new()
     interact_button.name = "InteractButton"
     interact_button.text = "INTERACT"
+    interact_button.visible = false
     interact_button.custom_minimum_size = Vector2(118.0, 54.0)
     interact_button.anchor_left = 1.0
     interact_button.anchor_right = 1.0
