@@ -308,3 +308,23 @@ These are public progress observations, not approved as-built drawings or survey
 - Feeder electric bus routes: separate local services, initially reported as Chan Da Qila–Lohianwala and Khiali–Jinnah/Nandipur in October 2026.
 - Historic Urban Unit bus routes: legacy proposed network only.
 Do not merge the three systems into a single route network.
+
+
+## Direct PDF text inspection of candidate COI page — confirmed page structure
+
+The EPA-hosted PDF was opened as a full PDF text source and the relevant section inspected directly (not only search-result snippets). The extracted PDF text confirms:
+- Figure 1.2(a) appears after the report's printed page 1-6 and before printed page 1-8; its footer explicitly reads EIA Document No. 5005-01, Page No. 1-7.
+- Its drawing title block explicitly identifies PMA, NESPAK, "Gujranwala Mass Transit Corridor, Gujranwala", and "ROUTE - COI MAP".
+- The extracted map description records a north arrow, coordinate/grid frame, scale bar, a predominantly west-east corridor, an eastern bend, and colored proposed-alignment / ROW / COI markings.
+- The same PDF's cover, disclaimer, Figure 1.1, main project narrative, and subsequent figures identify Faisalabad Orange Line. This remains a mixed-document anomaly; the drawing title block is the only evidence tying Figure 1.2(a) to Gujranwala.
+- Figure 1.2(b) is a separate map on printed page 1-8. Its extracted title block says only "COI MAP" and does not identify Gujranwala in the extracted text. Do not assume it belongs to Gujranwala.
+
+PDF viewer URL targeting the figure:
+https://epd.punjab.gov.pk/index.php/system/files/67.%20Fsd%20Mass%20Transit%20EIA%20Report.pdf#page=25
+
+The PDF viewer's page screenshot endpoint returned an access error during this pass. Therefore the map's grid labels, CRS, exact coordinates, scale-bar value, drawing number/revision, and alignment linework have NOT been visually verified or digitized. The candidate is elevated to "document-text confirmed / map-image pending", not "approved alignment".
+
+Research decision:
+- Retain Figure 1.2(a) as the highest-priority candidate Gujranwala route/COI drawing.
+- Request a clean original from EPA Punjab, PMA or NESPAK, with its drawing register and approval/revision history.
+- Once obtained, georeference using its printed grid/CRS and independently validate against the PMA Annex III-A station chainages and verified road/rail/canal features.
