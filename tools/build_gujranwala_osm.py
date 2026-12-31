@@ -12,8 +12,13 @@ OUT = ROOT / "godot" / "data" / "generated"
 OUT.mkdir(parents=True, exist_ok=True)
 PBF = Path("/tmp/pakistan-latest.osm.pbf")
 URL = "https://download.geofabrik.de/asia/pakistan-latest.osm.pbf"
-# west,south,east,north: first playable central-city development tile
-BBOX = "74.17,32.15,74.19,32.17"
+# The default remains the original tiny test tile until a reviewed boundary
+# polygon is supplied. Never silently treat this rectangle as the full city.
+BBOX = os.environ.get("GUJRANWALA_OSM_BBOX", "74.17,32.15,74.19,32.17")
+POLYGON_FILE = os.environ.get("GUJRANWALA_OSM_POLYGON", "").strip()
+EXTENT_NAME = os.environ.get("GUJRANWALA_EXTENT_NAME", "central_city_prototype_tile")
+BOUNDARY_SOURCE = os.environ.get("GUJRANWALA_BOUNDARY_SOURCE", "prototype_bbox_only")
+BOUNDARY_CONFIDENCE = os.environ.get("GUJRANWALA_BOUNDARY_CONFIDENCE", "provisional")
 FILTER_EXPRESSIONS = [
     "nwr/highway", "nwr/building", "nwr/leisure", "nwr/landuse",
     "nwr/natural", "nwr/waterway", "nwr/railway", "n/amenity",
@@ -23,11 +28,56 @@ FILTER_EXPRESSIONS = [
 def run(*args):
     subprocess.run(args, check=True)
 
+def polygon_bounds(poly_path):
+    """Read an Osmosis .poly file and return [west,south,east,north]."""
+    points = []
+    with Path(poly_path).open(encoding="utf-8") as stream:
+        for raw in stream:
+            parts = raw.strip().split()
+            if len(parts) != 2:
+                continue
+            try:
+                lon, lat = float(parts[0]), float(parts[1])
+            except ValueError:
+                continue
+            if -180 <= lon <= 180 and -90 <= lat <= 90:
+                points.append((lon, lat))
+    if not points:
+        raise RuntimeError(f"No WGS84 polygon coordinates found in {poly_path}")
+    return [
+        min(p[0] for p in points), min(p[1] for p in points),
+        max(p[0] for p in points), max(p[1] for p in points),
+    ]
+
+
 print("Downloading Geofabrik Pakistan OSM extract...")
 urllib.request.urlretrieve(URL, PBF)
-print("Clipping the central-city development tile...")
-run("osmium", "extract", "--bbox", BBOX, "--strategy", "complete_ways",
-    "-o", "/tmp/gujranwala-tile.osm.pbf", str(PBF), "--overwrite")
+print("Clipping the selected Gujranwala extent...")
+extract_args = ["osmium", "extract"]
+if POLYGON_FILE:
+    polygon_path = Path(POLYGON_FILE)
+    if not polygon_path.is_file():
+        raise RuntimeError(f"Configured boundary polygon does not exist: {polygon_path}")
+    bbox_wsen = polygon_bounds(polygon_path)
+    extract_args.extend(["--polygon", str(polygon_path)])
+    extent_method = "reviewed_polygon"
+else:
+    try:
+        bbox_values = [float(value) for value in BBOX.split(",")]
+    except ValueError as exc:
+        raise RuntimeError("GUJRANWALA_OSM_BBOX must be west,south,east,north") from exc
+    if len(bbox_values) != 4 or not (
+        bbox_values[0] < bbox_values[2] and bbox_values[1] < bbox_values[3]
+    ):
+        raise RuntimeError("GUJRANWALA_OSM_BBOX has invalid west,south,east,north bounds")
+    bbox_wsen = bbox_values
+    extract_args.extend(["--bbox", BBOX])
+    extent_method = "prototype_bbox" if EXTENT_NAME == "central_city_prototype_tile" else "configured_bbox"
+extract_args.extend([
+    "--strategy", "complete_ways",
+    "-o", "/tmp/gujranwala-tile.osm.pbf", str(PBF), "--overwrite"
+])
+run(*extract_args)
 print("Filtering useful city features...")
 run("osmium", "tags-filter", "-o", "/tmp/gujranwala-features.osm.pbf",
     "--overwrite", "/tmp/gujranwala-tile.osm.pbf", *FILTER_EXPRESSIONS)
@@ -36,12 +86,21 @@ geojson = OUT / "gujranwala_core.geojson"
 run("osmium", "export", "/tmp/gujranwala-features.osm.pbf",
     "-o", str(geojson), "--overwrite")
 meta = {
-    "name": "Gujranwala Central Development Tile",
-    "bbox_wsen": [74.17, 32.15, 74.19, 32.17],
-    "bbox_note": "Small central-city prototype tile; approximate bounds, not an official city boundary.",
+    "name": EXTENT_NAME,
+    "bbox_wsen": bbox_wsen,
+    "extent_method": extent_method,
+    "boundary_source": BOUNDARY_SOURCE,
+    "boundary_confidence": BOUNDARY_CONFIDENCE,
+    "bbox_note": (
+        "Bounds are the reviewed polygon envelope; the extract itself is clipped "
+        "to the polygon."
+        if POLYGON_FILE else
+        "Prototype/configured rectangle only; not proof of full city coverage."
+    ),
     "source": "© OpenStreetMap contributors",
     "license": "Open Database License (ODbL) 1.0",
-    "source_url": "https://www.openstreetmap.org/copyright"
+    "source_url": "https://www.openstreetmap.org/copyright",
+    "extract_source_url": URL
 }
 (OUT / "source_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 with geojson.open(encoding="utf-8") as stream:
