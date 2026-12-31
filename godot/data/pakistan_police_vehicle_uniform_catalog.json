@@ -59,16 +59,20 @@
       "id": "dolphin_squad",
       "name": "Punjab Police Dolphin Squad",
       "vehicles": [
-        "500cc motorcycles (make/model not stated in procurement record)",
+        "Honda CB500X 500cc heavy patrol motorcycles (historical Dolphin Force fleet; present-day serviceability/remaining fleet varies and must not be assumed)",
         "Toyota Hiace support van"
       ],
       "uniforms": [
         "riding uniform, helmet and protective gear; exact pattern needs official image verification"
       ],
       "sources": [
-        "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11"
+        "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+        "https://lahorepolice.punjab.gov.pk/index.php/force-units",
+        "https://punjabpolice.gov.pk/node/5567",
+        "https://www.pakwheels.com/blog/dolphin-force-will-be-launched-in-rawalpindi-multan-faisalabad-and-gujranwala-as-well/",
+        "https://www.thenews.com.pk/tns/detail/565726-force-reckon"
       ],
-      "confidence": "high for 500cc allocation and support van; motorcycle make/model unknown"
+      "confidence": "high that Honda 500cc sports bikes/CB500X were used by Dolphin Force and that Gujranwala was included in the provincial rollout; exact current local fleet count and operational status remain unverified"
     },
     {
       "id": "elite_force",
@@ -184,11 +188,16 @@
     "notes": "Separate Hilux generations (including older Vigo and Revo) and single-/double-cabin silhouettes. Dimensions are Revo spec-sheet values, not universal across every generation/variant."
   },
   "motorcycle_evidence": {
-    "dolphin": "345 motorcycles, 500cc, allocated to Dolphin across five districts in procurement document; make/model unspecified.",
+    "dolphin": "345 motorcycles, 500cc, allocated across five districts in procurement record; official Lahore Police describes 500cc Honda sports bikes, and contemporary reporting/video identifies the model as Honda CB500X / CBX 500. Treat CB500X as the evidenced Dolphin fleet model, but do not assume every bike remains operational or that all districts retain the same count.",
     "anti_riot": "125cc motorcycles listed for Anti-Riot unit; make/model unspecified.",
     "sources": [
-      "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11"
-    ]
+      "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+      "https://lahorepolice.punjab.gov.pk/index.php/force-units",
+      "https://www.pakwheels.com/blog/dolphin-force-will-be-launched-in-rawalpindi-multan-faisalabad-and-gujranwala-as-well/",
+      "https://www.thenews.com.pk/tns/detail/565726-force-reckon",
+      "https://www.youtube.com/watch?v=VWrVDiCyNvk"
+    ],
+    "dolphin_model": "Honda CB500X (500cc) — high confidence for Dolphin Force fleet identification; confirm year/ABS/colour/trim from local photographic references before modelling."
   },
   "uniform_evidence": [
     {
@@ -232,7 +241,8 @@
     "Police fit-out as modular lightbar, siren speaker, radio/antenna, interior equipment and unit-specific livery.",
     "Do not assign a make/model to Dolphin 500cc or Anti-Riot 125cc bikes until evidence identifies it.",
     "Separate district police, traffic warden, PHP, Elite, Dolphin and NHMP uniform sets with rollout metadata.",
-    "Use licensed/original references; no copied photos, logos, badges or meshes."
+    "Use licensed/original references; no copied photos, logos, badges or meshes.",
+    "Dolphin heavy patrol motorcycle baseline: Honda CB500X 500cc, with year-specific body/colour/accessory variants; do not substitute a generic sport bike. Keep current Gujranwala operational quantity unknown."
   ],
   "not_yet_created": [
     "playable police cars",
