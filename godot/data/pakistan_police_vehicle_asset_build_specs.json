@@ -515,6 +515,59 @@
         "Isuzu NPR Euro I image is historical Sargodha evidence and must not be used as a current Gujranwala claim",
         "No 3D model, dimensions, physics, gameplay or runtime validation"
       ]
+    },
+    {
+      "id": "toyota_hiace_h200_kdh222r_high_roof_3l_reference",
+      "display_name": "Toyota Hiace H200 KDH222R high-roof 3.0L",
+      "status": "dimensioned_primitive_reference_blockout_created_runtime_unverified",
+      "evidence": "Toyota distributor brochure identifies KDH222R-LEMDY KDH-10 high-roof 3.0 diesel body, dimensions 5380 x 1880 x 2285 mm, wheelbase 3110 mm. Punjab Police provincial purchase plan records two Japan-made Toyota Hiace high-roof 3000cc dual-AC vans for Dolphin Lahore and one Hiace high-roof van/ambulance for SPU. The purchase plan does not identify KDH222R, model year, body generation or Gujranwala allocation; H200 is therefore a dimensioned reference candidate, not a confirmed police batch.",
+      "dimensions_mm": {
+        "length": 5380,
+        "width": 1880,
+        "height": 2285,
+        "wheelbase": 3110,
+        "front_track": 1655,
+        "rear_track": 1650,
+        "ground_clearance": 185
+      },
+      "mechanical_reference": {
+        "engine": "3.0L diesel (procurement category; exact engine code/year to confirm)",
+        "drive": "rear-wheel drive per high-roof 3.0 specification reference",
+        "transmission": "5-speed manual reference",
+        "tyres": "195/80 R15 reference"
+      },
+      "implementation": {
+        "script": "godot/scripts/toyota_hiace_h200_high_roof_blockout.gd",
+        "scene": "godot/scenes/toyota_hiace_h200_high_roof_blockout.tscn",
+        "configurations": [
+          "plain high-roof van",
+          "ambulance conversion preview",
+          "police support preview"
+        ],
+        "features": [
+          "H200 high-roof envelope and long-wheelbase proportions",
+          "front/rear/side glazing placeholders",
+          "sliding-door and rear-door seam cues",
+          "wheel and chassis proxies",
+          "dashboard and passenger bench placeholders",
+          "optional ambulance conversion module",
+          "optional generic police support equipment module"
+        ],
+        "limitations": [
+          "primitive geometry only; no final sculpted body mesh",
+          "H200 KDH222R is not confirmed as the chassis in the Punjab Police procurement entry",
+          "no evidence these provincial purchase-plan vehicles were allocated to Gujranwala",
+          "ambulance/police livery and equipment are schematic previews, not a verified unit livery",
+          "wheel radius, track fitment and tyre are reference proxies",
+          "no steering, drivetrain, suspension physics, collision rig, LOD or gameplay integration",
+          "Godot import/runtime and Android validation pending"
+        ]
+      },
+      "sources": [
+        "https://toyotagt.com.pk/wp-content/uploads/2024/03/hiace-brochure.pdf#page=10",
+        "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+        "https://www.pakwheels.com/new-vans/toyota/hiace/specifications/"
+      ]
     }
   ],
   "validation_gates": [
