@@ -4,8 +4,3 @@
 
 [node name="RavenCityWorld" type="Node3D"]
 script = ExtResource("1_main")
-
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(25, 23, 31)
-rotation_degrees = Vector3(-27, 38, 0)
-current = true
