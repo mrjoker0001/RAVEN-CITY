@@ -13,8 +13,10 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from collections import Counter
+from statistics import mean, median
 
-from shapely.geometry import shape
+from shapely.geometry import shape, box
 from shapely.validation import explain_validity
 
 
@@ -38,6 +40,11 @@ def inspect_geojson(path):
     invalid = []
     empty = 0
     bounds = []
+    source_datasets = Counter()
+    source_licenses = Counter()
+    source_confidence = []
+    centroids_outside_bbox = 0
+    bbox = box(*BBOX_VALUES)
     for index, feature in enumerate(data.get("features", [])):
         geometry = feature.get("geometry")
         if not geometry:
@@ -45,6 +52,14 @@ def inspect_geojson(path):
             continue
         geom = shape(geometry)
         counts[geom.geom_type] = counts.get(geom.geom_type, 0) + 1
+        if not bbox.covers(geom.centroid):
+            centroids_outside_bbox += 1
+        for source in (feature.get("properties") or {}).get("sources", []):
+            source_datasets[source.get("dataset", "unknown")] += 1
+            source_licenses[source.get("license", "unspecified")] += 1
+            confidence = source.get("confidence")
+            if isinstance(confidence, (int, float)):
+                source_confidence.append(float(confidence))
         if geom.is_empty:
             empty += 1
         elif not geom.is_valid and len(invalid) < 20:
@@ -62,6 +77,10 @@ def inspect_geojson(path):
     return {
         "feature_count": len(data.get("features", [])),
         "geometry_types": counts,
+        "source_dataset_records": dict(source_datasets),
+        "source_licenses": dict(source_licenses),
+        "source_confidence": ({\n            "count": len(source_confidence),\n            "minimum": min(source_confidence),\n            "median": median(source_confidence),\n            "mean": mean(source_confidence),\n            "maximum": max(source_confidence),\n            "below_0_70": sum(value < 0.70 for value in source_confidence),\n            "at_least_0_70": sum(value >= 0.70 for value in source_confidence),\n        } if source_confidence else None),
+        "centroid_outside_bbox_count": centroids_outside_bbox,
         "empty_geometry_count": empty,
         "invalid_geometry_samples": invalid,
         "bounds_wgs84": merged_bounds,
@@ -70,7 +89,8 @@ def inspect_geojson(path):
     }
 
 
-def main():
+BBOX_VALUES = [float(value) for value in DEFAULT_BBOX.split(",")]
+\n\ndef main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bbox", default=DEFAULT_BBOX,
                         help="prototype bbox: west,south,east,north")
@@ -79,7 +99,7 @@ def main():
     values = [float(value) for value in args.bbox.split(",")]
     if len(values) != 4 or not (values[0] < values[2] and values[1] < values[3]):
         raise SystemExit("--bbox must be west,south,east,north")
-    out_dir = Path(args.out_dir)
+    global BBOX_VALUES\n    BBOX_VALUES = values\n    out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     report = {
