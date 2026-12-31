@@ -10,6 +10,7 @@ func _ready() -> void:
     _build_rear_security_cage()
     _build_blue_police_stripe()
     _build_police_text_markings()
+    _build_blue_emergency_light()
 
 func _build_rear_security_cage() -> void:
     var cage_dark := _mat(Color(0.055, 0.062, 0.066), 0.68, 0.48)
@@ -63,3 +64,9 @@ func _build_police_text_markings() -> void:
         label.position = Vector3(side * 0.875, 1.05, -0.28)
         label.rotation.y = PI * 0.5 if side < 0.0 else -PI * 0.5
         add_child(label)
+
+func _build_blue_emergency_light() -> void:
+    var beacon := _mat(Color(0.025, 0.18, 0.95), 0.22, 0.05)
+    beacon.emission_enabled = true
+    beacon.emission = Color(0.02, 0.12, 0.8)
+    _box("BluePoliceLightbarLens", Vector3(0.72, 0.075, 0.16), Vector3(0.0, 1.985, -0.28), beacon)
