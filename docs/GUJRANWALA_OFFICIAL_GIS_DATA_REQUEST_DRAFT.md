@@ -47,6 +47,11 @@ Our immediate requests are:
    - Any official document explaining how the former PLGA 2019 MC limits relate to the three PLGA 2025 Town Corporations.
    - MC 2013, proposed metropolitan, established built-up area, urban-growth, tehsil and district boundaries as separately named layers where available.
 
+3A. **Existing official PMU-LG&CD Planning Support System layers**
+   - The public Planning Support System portal (https://pmu-lgcdd.gop.pk/portal/) lists relevant layers: Established Built-Up Area (EBA) Boundaries, MC 2019 Boundaries, Mauza Boundary, Khasra Boundary, State Land, Union Council Boundary, Railway Line, road-network classes, Motorway and Bridges/Flyover.
+   - Please identify the Gujranwala coverage and custodian for each layer and, where releasable, provide native GIS exports with metadata and commercial-game reuse terms. In particular, clarify whether MC 2019 and EBA can be supplied separately and whether updated PLGA 2025 Town Corporation/revenue-estate layers are available through the same system.
+   - The portal's MC layer is labelled MC 2019 and is not a substitute for the current three PLGA 2025 Town Corporation geometries. EBA, mauza and UC layers are distinct data classes and should retain their own definitions.
+
 4. **Special jurisdictions and surrounding context**
    - Current Cantonment Board / Rahwali Cantonment boundary and any other excluded or special jurisdiction touching the urban area.
    - Union Council boundaries and revenue-estate boundaries, with official identifiers.
