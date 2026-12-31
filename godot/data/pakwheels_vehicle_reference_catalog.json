@@ -1,0 +1,877 @@
+{
+  "project": "RAVEN CITY",
+  "schema_version": 1,
+  "status": "reference_catalogue_only_not_game_ready",
+  "source": "PakWheels public new-car directory, used-car make/model directory and sitemap",
+  "source_urls": [
+    "https://www.pakwheels.com/new-cars/",
+    "https://www.pakwheels.com/used-cars/",
+    "https://www.pakwheels.com/sitemap/",
+    "https://www.pakwheels.com/new-cars/pricelist/"
+  ],
+  "rights_and_asset_policy": {
+    "pakwheels_photos": "reference_only_no_copy_or_redistribution_without_permission",
+    "pakwheels_text_and_database": "do_not_bulk_republish",
+    "three_d_models": "create_original_meshes_or_acquire_explicitly_licensed_assets",
+    "trademarks_and_vehicle_designs": "commercial_release_requires_brand_model_trade_dress_rights_review",
+    "reference_photography": "use_independently_licensed_manufacturer_press_images_commissioned_photos_or_user_owned_photos_with_permission"
+  },
+  "model_record_fields": [
+    "make",
+    "model",
+    "pakistan_market_status",
+    "body_style_reference",
+    "visual_reference_status",
+    "three_d_asset_status",
+    "generation_variants_to_research"
+  ],
+  "models": [
+    {
+      "make": "Suzuki",
+      "model": "Alto",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "kei_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Mehran",
+      "pakistan_market_status": "used",
+      "body_style_reference": "compact_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Cultus",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Wagon R",
+      "pakistan_market_status": "used_and_recent_market",
+      "body_style_reference": "tall_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Swift",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Bolan",
+      "pakistan_market_status": "used",
+      "body_style_reference": "microvan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Every",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "microvan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Khyber",
+      "pakistan_market_status": "used",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Baleno",
+      "pakistan_market_status": "used",
+      "body_style_reference": "sedan_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Liana",
+      "pakistan_market_status": "used",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Ravi",
+      "pakistan_market_status": "used",
+      "body_style_reference": "mini_pickup",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Margalla",
+      "pakistan_market_status": "used",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Suzuki",
+      "model": "Jimny",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "compact_4x4",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Yaris",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Vitz",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Passo",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Aqua",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "hybrid_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Prius",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "hybrid_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Prado",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Land Cruiser",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "full_size_4x4",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Fortuner",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Hilux",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "pickup",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Raize",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "compact_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla Cross",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "crossover_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Rush",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Allion",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Premio",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Toyota",
+      "model": "Mark X",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Honda",
+      "model": "Civic",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Honda",
+      "model": "City",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Honda",
+      "model": "BR-V",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "compact_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Honda",
+      "model": "Vezel",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "hybrid_crossover",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Honda",
+      "model": "Fit",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Honda",
+      "model": "N Wgn",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "kei_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Honda",
+      "model": "N Box",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "kei_tall_wagon",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Honda",
+      "model": "HR-V",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "crossover_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Daihatsu",
+      "model": "Cuore",
+      "pakistan_market_status": "used",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Daihatsu",
+      "model": "Mira",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "kei_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Daihatsu",
+      "model": "Move",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "kei_tall_wagon",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Daihatsu",
+      "model": "Hijet",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "microvan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Daihatsu",
+      "model": "Terios",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "compact_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Hyundai",
+      "model": "Santro",
+      "pakistan_market_status": "used",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Hyundai",
+      "model": "Tucson",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Hyundai",
+      "model": "Elantra",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Hyundai",
+      "model": "Sonata",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Hyundai",
+      "model": "Santa Fe",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "KIA",
+      "model": "Picanto",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "KIA",
+      "model": "Sportage",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "KIA",
+      "model": "Sportage L",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "KIA",
+      "model": "Sorento",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "KIA",
+      "model": "Stonic",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "crossover",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "KIA",
+      "model": "Carnival",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "mpv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Changan",
+      "model": "Alsvin",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Changan",
+      "model": "Oshan X7",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Changan",
+      "model": "Karvaan",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "mpv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "MG",
+      "model": "HS",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "MG",
+      "model": "ZS",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "crossover",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "MG",
+      "model": "4",
+      "pakistan_market_status": "new_market",
+      "body_style_reference": "electric_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Haval",
+      "model": "H6",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Haval",
+      "model": "Jolion",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "crossover",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "BYD",
+      "model": "Atto 3",
+      "pakistan_market_status": "new_market",
+      "body_style_reference": "electric_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "BYD",
+      "model": "Seal",
+      "pakistan_market_status": "new_market",
+      "body_style_reference": "electric_sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "BYD",
+      "model": "Shark 6",
+      "pakistan_market_status": "new_market",
+      "body_style_reference": "plug_in_hybrid_pickup",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Peugeot",
+      "model": "2008",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "crossover",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Proton",
+      "model": "Saga",
+      "pakistan_market_status": "used_and_recent_market",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Proton",
+      "model": "X70",
+      "pakistan_market_status": "used_and_recent_market",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "DFSK",
+      "model": "Glory 580",
+      "pakistan_market_status": "used_and_recent_market",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "BAIC",
+      "model": "BJ40 Plus",
+      "pakistan_market_status": "new_and_used",
+      "body_style_reference": "offroad_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Jetour",
+      "model": "Dashing",
+      "pakistan_market_status": "new_market",
+      "body_style_reference": "crossover",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Jetour",
+      "model": "X70 Plus",
+      "pakistan_market_status": "new_market",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Jaecoo",
+      "model": "J7",
+      "pakistan_market_status": "new_market",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "BMW",
+      "model": "3 Series",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "BMW",
+      "model": "5 Series",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "BMW",
+      "model": "X5",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "C-Class",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "E-Class",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "G-Class",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_4x4",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Audi",
+      "model": "A4",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Audi",
+      "model": "A6",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Audi",
+      "model": "Q7",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "Lancer",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "Pajero",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "4x4_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Nissan",
+      "model": "Dayz",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "kei_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Nissan",
+      "model": "Moco",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "kei_hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Nissan",
+      "model": "Juke",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "crossover",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Nissan",
+      "model": "X-Trail",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Mazda",
+      "model": "Demio",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "hatchback",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Subaru",
+      "model": "Forester",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "crossover_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Jeep",
+      "model": "Wrangler",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "offroad_4x4",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Land Rover",
+      "model": "Defender",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "offroad_4x4",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Porsche",
+      "model": "Cayenne",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_suv",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Ford",
+      "model": "Mustang",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "sports_coupe",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    },
+    {
+      "make": "Rolls-Royce",
+      "model": "Phantom",
+      "pakistan_market_status": "used_and_imported",
+      "body_style_reference": "luxury_sedan",
+      "visual_reference_status": "needs_generation_specific_reference_research",
+      "three_d_asset_status": "not_created",
+      "generation_variants_to_research": []
+    }
+  ],
+  "implementation_note": "Curated first-pass Pakistan-market catalogue, not every listing or every model-year/generation on PakWheels. Listings change. Add model-year/generation variants only after source verification. Body-style labels are broad categories, not final exterior design specifications."
+}
