@@ -429,3 +429,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Phase 1 includes full Gujranwala extent reconciliation; full-city GIS acquisition/validation; roads, rail, canals, terrain and buildings; neighbourhood chunks; traffic/NPCs/vehicles/businesses/interiors; evidence-based police/service placement; player/camera/mobile controls; Godot runtime and Android device testing.
 - Phase 2 (detailed work on other cities) is blocked until Gujranwala reaches the first playable acceptance standard and founder Android test is completed, with blockers fixed or explicitly accepted.
 - This is a sequencing/requirements update only. It does not claim that full Gujranwala GIS, runtime integration or Android testing is complete.
+
+
+## Continuation — Gujranwala OSM feature coverage refinement (31 December 2026)
+
+- Inspected the existing builder and validator before editing. Extended the existing OSM tag-filter profile in place so amenity, shop, tourism, historic and public-transport features are extracted from nodes, ways and relations where OSM tagging supports them; the earlier profile only included nodes for amenity/tourism/historic and node/way shop features.
+- Recorded the exact tag-filter expressions in generated source metadata so future validation/review can identify the extraction profile used for an artifact.
+- This is a pipeline coverage improvement only. It does not create or validate a full-city dataset, prove feature completeness, or resolve the official municipal boundary. The current prototype bbox remains unchanged, and OSMium extraction plus Godot/Android runtime are still pending.
