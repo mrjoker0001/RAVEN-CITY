@@ -81,6 +81,8 @@ jobs:
           --tile-size-m 1000
           --epsg 32643
       - name: Probe KartaView metadata coverage (prototype tile only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        timeout-minutes: 5
         continue-on-error: true
         run: >-
           python3 tools/probe_gujranwala_kartaview.py
