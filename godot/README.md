@@ -28,3 +28,5 @@ The character is a temporary capsule placeholder, not a final human model. Build
 - A standalone Honda CB500X dimensioned primitive blockout preview is available at `scenes/cb500x_dimensioned_blockout.tscn`.
 - It is a first scale/silhouette study using procedural primitives, not a finished realistic motorcycle or playable vehicle. It is not wired into the main game scene. Open it directly in Godot to inspect after import; Android/Godot runtime validation is still pending.
 - The police version is intentionally not assigned official insignia, exact livery or accessories until Gujranwala-specific visual evidence is verified.
+
+- A standalone Toyota Hilux Revo 2021-refresh double-cab blockout is available at `scenes/hilux_revo_2021_blockout.tscn`. It supports a wide-body Revo G/V preview and a standard-width Hilux E preview. Geometry is primitive and provisional; it is not a finished realistic or drivable vehicle. Runtime/device validation remains pending.
