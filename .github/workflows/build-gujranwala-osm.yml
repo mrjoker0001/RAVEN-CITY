@@ -78,6 +78,17 @@ jobs:
           --out-dir godot/data/generated/gujranwala_chunks
           --tile-size-m 1000
           --epsg 32643
+      - name: Probe KartaView metadata coverage (prototype tile only)
+        continue-on-error: true
+        run: >-
+          python3 tools/probe_gujranwala_kartaview.py
+          --bbox 74.17,32.15,74.19,32.17
+          --spacing-m 500
+          --max-points 4
+          --delay-seconds 36.5
+          --zoom-level 17
+          --out godot/data/research/gujranwala_kartaview_coverage.geojson
+          --report godot/data/research/gujranwala_kartaview_coverage_report.json
       - name: Upload city data and QA report
         if: always()
         uses: actions/upload-artifact@v4
