@@ -161,6 +161,14 @@ This is the single source of truth for work already completed, current state, kn
 - Added `godot/scripts/hilux_revo_white_police_dala.gd` and standalone `godot/scenes/hilux_revo_white_police_dala.tscn`. It inherits the Revo 2021-refresh double-cab blockout and adds white paint, generic blue side stripe/POLICE marking, blue roof beacon and a rear cargo-bed steel mesh cage.
 - Updated `godot/data/pakistan_police_vehicle_asset_build_specs.json`, `godot/data/pakistan_police_vehicle_uniform_catalog.json` and `godot/README.md` with evidence, asset paths and limitations.
 - Base generation is explicitly provisional: Lahore photo does not confirm exact model year/trim; Gujranwala deployment/livery needs local photo verification. Cage and body remain primitive blockout, not final realistic mesh; no Godot runtime, collision, physics or Android test.
+
+### White single-cab police Hilux Dala blockout
+- Added `godot/scripts/hilux_single_cab_white_police_dala.gd` and standalone `godot/scenes/hilux_single_cab_white_police_dala.tscn` as a separate single-cab police utility pickup, not a double-cab Revo reskin.
+- Dimensional envelope uses Toyota Indus Hilux single-cabin 4x2 UPSPEC published dimensions: 5335 x 1800 x 1690 mm; wheelbase 3085 mm. Wheel radius/track and police fit-out remain provisional.
+- Includes single-cab cabin, open cargo bed, generic blue POLICE side stripe/text, blue roof beacon placeholder and rear steel cage bar blockout. This is still procedural primitive geometry, not a final realistic mesh or drivable vehicle.
+- Updated the vehicle asset specification, police catalogue and Godot README. Files saved in commits `59909911d5ca3227b55e9a41c8c9a20f1e1d9950` and `97dc0e3fbc06eef16f65eb6731ec2d632bdb072c`; metadata/documentation commits follow in the session history.
+- Static source review and Godot import/runtime/Android validation are still pending. The exact local police single-cab model year, cage and livery need Gujranwala photographic confirmation.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
