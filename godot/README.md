@@ -75,3 +75,9 @@ The character is a temporary capsule placeholder, not a final human model. Build
 - Elite is a separate specialist formation, not routine beat patrol. data/elite_force_operations.json records DEU, REU, SOU, Monitoring Branch and Training School with evidence and uncertainty notes.
 - scripts/elite_force_coordinator.gd bridges manually registered DEU units into the shared PolicePatrolDirector and supports specialist-support requests. No personnel or vehicles auto-spawn; no Gujranwala roster/base/chassis is guessed.
 - Uniform reference follows published Punjab Police standing orders (black base uniform; black/camel field boots). Provincial vehicle evidence includes fabricated single-cabin pickups for Elite only. See docs/PUNJAB_POLICE_ELITE_FORCE_RESEARCH_2026-12-31.md. Godot runtime/Android validation pending.
+
+
+## Gujranwala Police Station System
+- `data/gujranwala_police_stations.json` records the current official CPO directory circles and station names. The 2024–25 annual plan is a separate dated snapshot with a different station count; no unsupported coordinates or jurisdiction polygons are invented.
+- `scripts/police_station_manager.gd` manages station lookup, staff/shift rosters, vehicle parking states, station-scoped patrol registration and incident dispatch through the shared `PolicePatrolDirector`.
+- Elite Force remains a separate specialist formation and is not assigned to an invented local base. No staff/vehicles auto-spawn. Godot runtime/Android validation pending.
