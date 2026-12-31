@@ -39,6 +39,12 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_gujranwala_boundary_candidates.py' -v
       - name: Acquire and inspect official planning KMZ
         run: python3 tools/inspect_gujranwala_planning_kmz.py
+      - name: Extract every unreviewed polygon candidate
+        run: >-
+          python3 tools/extract_gujranwala_boundary_candidates.py
+          godot/data/planning_reference/district_gujranwala_official.kmz
+          --out godot/data/planning_reference/gujranwala_boundary_candidates.geojson
+          --manifest godot/data/planning_reference/gujranwala_boundary_candidates_manifest.json
       - name: Build clipped GeoJSON
         run: python3 tools/build_gujranwala_osm.py
       - name: Validate generated city data
