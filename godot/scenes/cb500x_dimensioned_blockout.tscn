@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/cb500x_dimensioned_blockout.gd" id="1_cb500x"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(8, 8)
+
+[node name="CB500X_DimensionedBlockout" type="Node3D"]
+script = ExtResource("1_cb500x")
+
+[node name="DisplayFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.025, 0)
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -28, 0)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+position = Vector3(2.7, 2.15, 3.3)
+rotation_degrees = Vector3(-15, 40, 0)
+current = true
+fov = 48.0
