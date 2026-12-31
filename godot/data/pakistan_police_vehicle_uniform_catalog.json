@@ -34,7 +34,8 @@
         "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169",
         "https://tribune.com.pk/story/2622719/police-uniform-accessories-standardised"
       ],
-      "confidence": "high for recorded types; local allocation and livery unverified"
+      "confidence": "high for recorded types; local allocation and livery unverified",
+      "vehicle_note": "Punjab Police procurement separately records Corolla Altis 1.6 M/T, but no source here establishes that its livery matches the 2014 NHMP Corolla. Keep district-police appearance separate until Gujranwala-specific evidence is found."
     },
     {
       "id": "traffic_warden",
@@ -138,7 +139,14 @@
         "https://nhmp.gov.pk/storage/yearbooks/Year%20Book%20Final%202025-26.pdf",
         "https://commons.wikimedia.org/wiki/File:Pakistan_Motorway_Police_Vehicle.jpg"
       ],
-      "confidence": "high for unit and visual identity; exact car model unknown"
+      "confidence": "high for unit and visual identity; exact car model unknown",
+      "vehicle_blockout_status": {
+        "vehicle": "Toyota Corolla Altis 1.6 patrol sedan (2014-era reference)",
+        "state": "primitive_visual_blockout_created_runtime_unverified",
+        "script": "godot/scripts/corolla_altis_e170_patrol_blockout.gd",
+        "scene": "godot/scenes/corolla_altis_e170_patrol_blockout.tscn",
+        "appearance_note": "Navy body panels and reflective markings are based on 2014 NHMP Corolla induction reporting. This must not be reused as Punjab District Police livery."
+      }
     },
     {
       "id": "anti_riot_support",
