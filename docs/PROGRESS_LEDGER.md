@@ -249,6 +249,14 @@ This is the single source of truth for work already completed, current state, kn
 - These are provincial records, not Gujranwala allocation. Exact chassis, body builder, dimensions and current serviceability are not identified. Hino GB/XZU730R is retained only as a separate discovery lead, not assigned to police fleet.
 - No blockout was created to avoid inventing the bus body/chassis. Require technical tender/delivery data and multi-angle references before modelling. Godot/Android validation not applicable to this research-only update.
 
+
+
+### Punjab Police Isuzu FTR support truck research
+- Added `docs/PUNJAB_POLICE_ISUZU_FTR_SUPPORT_TRUCK_RESEARCH_2026-12-31.md` and structured catalogue/spec records.
+- Punjab Police provincial Anti-Riot procurement schedule lists an Isuzu FTR truck. Gujranwala Annual Policing Plan 2024–25 records 2 trucks available / 2 required but does not identify make/model or body. Sources: https://punjabpolice.gov.pk/system/files/APP.pdf#page=11 ; https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12 .
+- Pakistan market references distinguish FTR33 4x2 rigid and FTR33K 6x2 ten-wheeler. A third-party FTR33K overall-length field appears malformed; no dimensions are adopted for modelling. Sources: https://all.biz/pk-en/isuzu-ftr33-heavy-duty-truck-gvw-18-000-kg-4x2-forward-control-g4909 ; https://all.biz/pk-en/isuzu-ftr33k-6x2-10-wheeler-truck-g85399 ; https://docs.vis.com.pk/docs/TrucksandBusesSector201910.pdf#page=5 .
+- No blockout created: exact police procurement variant, body conversion and Gujranwala local identity remain unresolved. Runtime/Android validation not applicable to research-only update.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
@@ -308,3 +316,5 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: expanded Hilux research to N140, Vigo and Revo generation families; separated single/double cabin and Revo standard/wide-body dimensions; added CC BY-SA Motorway Police Hilux photo evidence and recorded conflicting traffic-uniform rollout evidence. No 3D assets or runtime tests yet.
 
 - 2026-12-31: researched Punjab Police Hino 17-seat bus, 27-seat mini-bus and Coaster fleet; added source-qualified catalogue/spec entries and documented why no chassis-specific blockout is yet justified.
+
+- 2026-12-31: researched Isuzu FTR police support-truck family; separated FTR33 4x2 and FTR33K 6x2 evidence, recorded Gujranwala's generic two-truck inventory, and withheld blockout pending exact chassis/body evidence.
