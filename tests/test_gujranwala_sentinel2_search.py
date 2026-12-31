@@ -23,6 +23,18 @@ class Sentinel2CatalogueSearchTests(unittest.TestCase):
         self.assertEqual(payload["query"]["eo:cloud_cover"]["lt"], 20)
         self.assertEqual(payload["limit"], 50)
 
+
+    def test_date_windows_cover_long_range_without_gaps(self):
+        windows = MODULE.date_windows("2025-01-15", "2026-12-31", 6)
+        self.assertEqual(windows[0], ("2025-01-15", "2025-06-30"))
+        self.assertEqual(windows[-1], ("2026-07-01", "2026-12-31"))
+        self.assertEqual(len(windows), 4)
+        for index in range(1, len(windows)):
+            from datetime import date, timedelta
+            previous_end = date.fromisoformat(windows[index - 1][1])
+            current_start = date.fromisoformat(windows[index][0])
+            self.assertEqual(current_start, previous_end + timedelta(days=1))
+
     def test_build_outputs_preserves_footprints_and_scene_metadata(self):
         item = {
             "type": "Feature",
