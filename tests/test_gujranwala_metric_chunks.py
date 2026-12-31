@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from pyproj import Transformer
-from shapely.geometry import LineString, Point, Polygon, mapping
+from shapely.geometry import LineString, Point, Polygon, mapping, shape
 from shapely.ops import transform
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +47,17 @@ class GujranwalaMetricChunkTests(unittest.TestCase):
             if f["id"] == "building-1" and f["geometry"]["type"] in {"Polygon", "MultiPolygon"}
         ]
         self.assertTrue(clipped_polygons)
+        self.assertTrue(any(len(shape(f["geometry"]).interiors) > 0 for f in clipped_polygons),
+                        "polygon holes must survive metric clipping")
+        to_metric = Transformer.from_crs("EPSG:4326", "EPSG:32643", always_xy=True).transform
+        for (ix, iy), payload in chunks.items():
+            for feature in payload["features"]:
+                geom = transform(to_metric, shape(feature["geometry"]))
+                min_x, min_y, max_x, max_y = geom.bounds
+                self.assertGreaterEqual(min_x, ix * 1000 - 0.05)
+                self.assertGreaterEqual(min_y, iy * 1000 - 0.05)
+                self.assertLessEqual(max_x, (ix + 1) * 1000 + 0.05)
+                self.assertLessEqual(max_y, (iy + 1) * 1000 + 0.05)
         self.assertEqual(summary["projection_epsg"], 32643)
 
     def test_rejects_invalid_geometry(self):
