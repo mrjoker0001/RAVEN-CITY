@@ -110,12 +110,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _refresh_nearest_door() -> void:
     nearest_door = null
-    var best_distance := 2.25
+    var best_distance := INF
     for candidate in get_tree().get_nodes_in_group("interactable_door"):
         if not is_instance_valid(candidate):
             continue
+        var allowed_distance := float(candidate.get("interaction_distance"))
         var distance := global_position.distance_to(candidate.global_position)
-        if distance <= best_distance:
+        if distance <= allowed_distance and distance < best_distance:
             best_distance = distance
             nearest_door = candidate
 
@@ -123,3 +124,13 @@ func interact_with_nearest_door() -> void:
     if nearest_door != null and is_instance_valid(nearest_door):
         if nearest_door.has_method("interact"):
             nearest_door.interact(self)
+
+func has_nearby_door() -> bool:
+    return nearest_door != null and is_instance_valid(nearest_door)
+
+func get_nearest_door_label() -> String:
+    if not has_nearby_door():
+        return "INTERACT"
+    if nearest_door.has_method("get_interaction_label"):
+        return nearest_door.get_interaction_label()
+    return "INTERACT"
