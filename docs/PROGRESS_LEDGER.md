@@ -12,7 +12,8 @@ This is the single source of truth for work already completed, current state, kn
 ## Current verified state
 
 - Latest development work is on `develop-gujranwala-city`.
-- Branch head before this session was `563aba9a5b2e2eaa6d00dc7dd5c688b0602d90c5`. This session added Pakistan police fleet/uniform research catalogue and documentation; latest commits are recorded in the session log.
+- Verified branch head at the start of the 31 Dec 2026 continuation was `420195ec9176a6b7642e9e6d1c581d8bfc42aa72`; the current head is recorded in the latest session log below.
+- The canonical map-first direction is one connected Pakistan geographic world with Gujranwala as the first detailed city. Existing police, vehicle, player and GIS work is preserved; the former police-only-first sequence is superseded.
 - The previous life catalogue loader commit is `1fa93190884f5e9fc0d6b8dde44b4b6cfd670c25`.
 - Files created/updated in this session were fetched again from GitHub after writing where noted in the prior turn; the new loader and startup integration commits were returned successfully by GitHub.
 - No Godot runtime/compiler is available in this workflow. GDScript syntax, project import, runtime loading, visual quality and phone performance remain unverified until opened/tested in Godot Android Editor on target hardware.
@@ -385,3 +386,15 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 
 
 - Post-write verification: re-fetched the updated builder, source document and ledger from GitHub. Structural checks confirmed polygon clipping, bbox fallback, boundary metadata, Pakistan-world scope and city-versus-district separation are present. Push-triggered Actions run 52994802468 failed at job initialization with `steps: null`, matching the previously observed runner-level failure; this does not validate or invalidate the Python/GIS script. No GeoJSON artifact was produced or claimed. Latest code/runtime checks and full-city data generation remain pending.
+
+
+## Continuation — Pakistan world geography manifest and streaming foundation (31 December 2026)
+
+- Re-fetched the working branch head, canonical ledger, existing map source document, OSM builder, KMZ inspector and Actions workflow before continuing. No existing GIS importer, builder, player system or police feature was recreated.
+- Added `godot/data/pakistan_world_geography_manifest.json`: a structured national layer inventory for country/province/district/local-government boundaries, terrain, rivers/water, coastline/landforms, roads, rail, settlements/buildings and Gujranwala detailed-city coverage. Every layer is explicitly marked pending or prototype-only where geometry has not been acquired.
+- Added `docs/PAKISTAN_WORLD_GEOGRAPHY_AND_STREAMING_2026-12-31.md`: source matrix, licence caveats, boundary rules, national-to-street LOD/streaming model and geographic acceptance gates.
+- Sources recorded: Geofabrik daily Pakistan OSM extract (ODbL); PBS GIS (authoritative hierarchy/change reference); OCHA COD-AB Pakistan (2022 source, reviewed 2024; licence/currency verification required); HydroRIVERS (generalized network and HydroSHEDS licence terms); and PMU-LGCDD Gujranwala planning portal. No source geometry was represented as downloaded or imported in this session.
+- Streaming design preserves WGS84 source coordinates, uses suitable local metric CRS for mesh/distance calculations, maintains chunk-edge continuity, and separates national context, regional context, city detail and street detail. It explicitly forbids geographic scale compression or speed manipulation.
+- GitHub structural verification: manifest JSON parsed successfully with 11 layer definitions and 5 source records; companion document re-fetched (7772 characters). These are source/configuration checks only, not GIS geometry or Godot runtime tests.
+- Latest Actions history still shows the OSM build failing at job initialization with no useful step logs; no successful artifact is confirmed. Avoid repeated blind reruns. Root cause remains unresolved.
+- Remaining major blockers: acquire and legally verify actual Pakistan administrative/terrain/hydrography geometry; obtain and reconcile official MC Gujranwala boundary geometry; build full-city OSM extract; validate and import streamed map; then integrate the live player into that same world. Do not claim full Pakistan/Gu jranwala map completion until these gates pass.
