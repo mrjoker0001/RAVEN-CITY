@@ -4,7 +4,10 @@ extends Node3D
 
 func _ready() -> void:
     _build_environment()
-    if FileAccess.file_exists("res://data/generated/gujranwala_core.geojson"):\n        _build_geographic_city()\n    else:\n        _build_world()
+    if FileAccess.file_exists("res://data/generated/gujranwala_core.geojson"):
+        _build_geographic_city()
+    else:
+        _build_world()
     _build_player()
     var city_catalog := GujranwalaCityData.load_catalog()
     if not city_catalog.is_empty():
