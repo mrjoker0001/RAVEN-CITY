@@ -606,3 +606,13 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - The artifact contains catalogue metadata and scene footprints only. **No Sentinel-2 raster imagery was downloaded.** The query envelope is a regional research extent, not an official MC boundary or playable-city polygon; 10 m imagery is suitable for broad land-cover/urban-edge QA, not detailed buildings or narrow streets.
 - The OSM output in this artifact remains the same tiny central prototype bbox and 961-feature QA slice. The official district KMZ still contains zero placemarks/polygons, so the MC 2019 boundary blocker remains unresolved. Do not expand the OSM extract or claim full-city coverage based on this run.
 - Latest observed checkout SHA in the successful workflow log: `79642091122ca9d6588d2e889f9f1c508ba745ab`. Development remains on `develop-gujranwala-city`; no merge to `main`.
+
+
+## Continuation — Urban Unit HMIS PLGA 2019 boundary source lead (31 December 2026)
+
+- Continued boundary acquisition research against the existing source register and canonical ledger; no existing GIS pipeline or tracker was recreated.
+- Found the Urban Unit's public HMIS v2 spatial metadata explicitly listing **MC boundary — PLGA 2019**, defined as city administrative limits under the Local Government Department's Local Government Act 2019. The HMIS v3 user manual also documents the formal MC (PLGA 2019) administrative overlay in its GIS viewer.
+- Added the evidence and source URLs to `docs/GUJRANWALA_IMAGERY_RESEARCH_2026-12-31.md` and `docs/GUJRANWALA_MAP_SOURCES.md`.
+- This narrows the next acquisition route to the correct municipal boundary class, but it is **not yet the Gujranwala polygon**: no downloadable feature geometry, CRS, accuracy, exact vintage, service endpoint or commercial reuse permission has been verified. The documented KML tool is an upload/input tool, not proof of official layer export.
+- Next: inspect the normal documented HMIS viewer workflow for selecting Gujranwala and any explicit export/download control. If unavailable, request the specific MC PLGA 2019 GIS feature and written reuse terms from the Urban Unit/PMU. Do not scrape undocumented endpoints, use a hand-drawn polygon as official, or expand the OSM extract before boundary review.
+- No code runtime or Android test was run in this research-only continuation; the existing 0.02° prototype bbox remains unchanged.
