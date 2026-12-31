@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "system_id": "gujranwala_police_patrol_dispatch",
+  "evidence_scope": "Gujranwala district operational plan 2024-25 plus Punjab Police 2026 reorganisation/procurement reporting",
+  "provenance": [
+    {
+      "claim": "District plan states 24-hour patrolling, DMO supervision, Dolphin Force, Haider Force, mounted patrol in narrow city streets and foot patrol in congested areas.",
+      "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=13",
+      "confidence": "official_district_plan"
+    },
+    {
+      "claim": "Punjab Police announced Dolphin Force command/control to be placed under local SHOs; modern electric bikes procurement work is underway.",
+      "source": "https://punjabpolice.gov.pk/node/27947",
+      "confidence": "official_statement_2026"
+    },
+    {
+      "claim": "Punjab Police 2024-25 district plan records 60 CB-X 500 motorcycles; this is a dated district inventory, not live serviceability.",
+      "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=13",
+      "confidence": "official_district_inventory"
+    },
+    {
+      "claim": "A 2026 report says 500 150cc motorcycles were approved for procurement, but delivery to Gujranwala is not established.",
+      "source": "https://e.jang.com.pk/detail?id=1152062",
+      "confidence": "reported_approval_delivery_unverified"
+    },
+    {
+      "claim": "Punjab Police Rules describe mounted police uses including suitable patrol, crowd control and traffic assistance; local district deployment quantity is not stated.",
+      "source": "https://www.pakrailwayspolice.gov.pk/SiteImage/Misc/files/Punjab-Police-Rules-I.pdf#page=122",
+      "confidence": "official_rules"
+    }
+  ],
+  "operating_model": {
+    "district_supervisor": "DMO",
+    "patrol_coverage": "24_hours",
+    "emergency_number": "15",
+    "dolphin_force_command_model": "local_SHO_jurisdiction_as_announced_2026",
+    "dispatch_rule": "nearest available unit within jurisdiction that supports the incident class",
+    "route_rule": "prefer road-capable units on roads; mounted/foot patrol for narrow or congested streets",
+    "manual_intervention": "dispatch remains simulated and player-triggered until a verified 15-control-room integration exists"
+  },
+  "unit_types": [
+    {
+      "id": "dolphin_motorcycle",
+      "label": "Dolphin Force Motorcycle Patrol",
+      "mobility": "motorcycle",
+      "jurisdiction_owner": "local_SHO",
+      "supported_incidents": [
+        "street_crime",
+        "emergency_call",
+        "community_assistance"
+      ],
+      "historic_vehicle_reference": "CB-X 500 / Honda CB500X family likely; exact batch unresolved",
+      "future_vehicle_note": "150cc procurement approval and electric-bike work are not proof of delivery or local allocation",
+      "spawn_policy": "manual_registration_only"
+    },
+    {
+      "id": "haider_patrol",
+      "label": "Haider Force Patrol",
+      "mobility": "unverified_vehicle_or_foot",
+      "jurisdiction_owner": "district_patrol_command",
+      "supported_incidents": [
+        "street_crime",
+        "emergency_call",
+        "area_patrol",
+        "search_presence"
+      ],
+      "vehicle_identity": "not identified by district plan; do not assign a model or livery",
+      "spawn_policy": "manual_registration_only"
+    },
+    {
+      "id": "mounted_police",
+      "label": "Mounted Police Patrol",
+      "mobility": "horse",
+      "jurisdiction_owner": "district_patrol_command",
+      "supported_incidents": [
+        "narrow_street_patrol",
+        "crowd_control",
+        "traffic_assistance",
+        "community_assistance"
+      ],
+      "route_constraints": [
+        "narrow_streets",
+        "pedestrian_areas",
+        "open_ground"
+      ],
+      "spawn_policy": "manual_registration_only"
+    },
+    {
+      "id": "foot_patrol",
+      "label": "Foot Patrol",
+      "mobility": "on_foot",
+      "jurisdiction_owner": "local_station",
+      "supported_incidents": [
+        "narrow_street_patrol",
+        "crowd_control",
+        "community_assistance",
+        "area_patrol"
+      ],
+      "route_constraints": [
+        "congested_areas",
+        "pedestrian_areas"
+      ],
+      "spawn_policy": "manual_registration_only"
+    },
+    {
+      "id": "traffic_warden",
+      "label": "Traffic Warden Patrol",
+      "mobility": "on_foot_or_motorcycle",
+      "jurisdiction_owner": "traffic_control",
+      "supported_incidents": [
+        "traffic_assistance",
+        "road_obstruction",
+        "community_assistance"
+      ],
+      "vehicle_identity": "unit-specific and unresolved",
+      "spawn_policy": "manual_registration_only"
+    }
+  ],
+  "incident_types": [
+    {
+      "id": "street_crime",
+      "label": "Street Crime Report",
+      "priority": 2
+    },
+    {
+      "id": "emergency_call",
+      "label": "Emergency Call",
+      "priority": 3
+    },
+    {
+      "id": "area_patrol",
+      "label": "Area Patrol Request",
+      "priority": 1
+    },
+    {
+      "id": "narrow_street_patrol",
+      "label": "Narrow Street Patrol Request",
+      "priority": 1
+    },
+    {
+      "id": "crowd_control",
+      "label": "Public Order Support",
+      "priority": 2
+    },
+    {
+      "id": "traffic_assistance",
+      "label": "Traffic Assistance",
+      "priority": 1
+    },
+    {
+      "id": "road_obstruction",
+      "label": "Road Obstruction",
+      "priority": 1
+    },
+    {
+      "id": "community_assistance",
+      "label": "Community Assistance",
+      "priority": 1
+    }
+  ],
+  "states": [
+    "available",
+    "dispatched",
+    "on_scene",
+    "off_duty"
+  ],
+  "limitations": [
+    "No police unit is auto-spawned from inventory counts; local vehicle appearance and current serviceability are not established.",
+    "Haider Force vehicle make/model, uniform and exact staffing are not verified.",
+    "Mounted patrol is included because the district plan explicitly mentions it for narrow city streets; no Gujranwala horse count or stable location is asserted.",
+    "Dolphin Force historical CB-X 500 inventory is retained separately from 2026 replacement procurement and electric-bike plans.",
+    "This is a gameplay simulation; it does not connect to real emergency services or police systems."
+  ]
+}
