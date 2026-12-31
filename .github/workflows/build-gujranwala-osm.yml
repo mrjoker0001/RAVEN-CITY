@@ -5,27 +5,40 @@ on:
     paths:
       - '.github/workflows/build-gujranwala-osm.yml'
       - 'tools/build_gujranwala_osm.py'
+      - 'tools/validate_gujranwala_geojson.py'
   workflow_dispatch:
   schedule:
     - cron: "30 2 1 * *"
 permissions:
   contents: read
+concurrency:
+  group: gujranwala-osm-build
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout city pipeline
+        uses: actions/checkout@v4
         with:
           ref: develop-gujranwala-city
       - name: Install OSM tooling
-        run: sudo apt-get update && sudo apt-get install -y osmium-tool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y osmium-tool
+          osmium --version
       - name: Build clipped GeoJSON
         run: python3 tools/build_gujranwala_osm.py
-      - name: Upload city data artifact
+      - name: Validate generated city data
+        run: python3 tools/validate_gujranwala_geojson.py
+      - name: Upload city data and QA report
         uses: actions/upload-artifact@v4
         with:
           name: raven-city-gujranwala-osm
-          path: godot/data/generated/
+          path: |
+            godot/data/generated/gujranwala_core.geojson
+            godot/data/generated/source_metadata.json
+            godot/data/generated/validation_report.json
           if-no-files-found: error
           retention-days: 30
