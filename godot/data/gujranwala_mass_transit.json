@@ -443,6 +443,41 @@
       "Do not infer GPS coordinates or completion percentages",
       "Do not replace PMA Annex III-A station register",
       "Do not copy video frames into game assets without permission"
+    ],
+    "additional_reported_works": [
+      "underpasses",
+      "station structures",
+      "drainage systems",
+      "road widening",
+      "excavation",
+      "steel reinforcement",
+      "concrete works"
     ]
-  }
+  },
+  "project_provenance": {
+    "nespak_official_ongoing_project_url": "https://nespak.com.pk/projects/ongoing-projects.html",
+    "nespak_newsletters": [
+      {
+        "period": "April-June 2025",
+        "url": "https://nespak.com.pk/pdf/NRAPR25.pdf",
+        "description": "NESPAK describes advisory and technical role for Gujranwala BRT feasibility/design."
+      },
+      {
+        "period": "October-December 2025",
+        "url": "https://nespak.com.pk/pdf/NROCT25.pdf",
+        "description": "NESPAK states it provides consultancy for a 31-km corridor with 100% electric buses."
+      },
+      {
+        "period": "January-March 2026",
+        "url": "https://nespak.com.pk/pdf/NRJAN26.pdf",
+        "description": "NESPAK records a progress review meeting with Transport Minister, Transport Department, FWO and NESPAK senior management."
+      }
+    ],
+    "confidence": "Official project portfolio/newsletters confirm project identity and consultancy involvement; they do not provide georeferenced route geometry."
+  },
+  "system_separation_rules": [
+    "Keep the 31.5 km Yellow Line GMBS main corridor separate from the two feeder electric bus routes.",
+    "Keep historic Urban Unit proposed bus routes in a separate legacy reference layer.",
+    "Do not treat Package 03 social-media construction observations as station coordinates or as-built geometry."
+  ]
 }
