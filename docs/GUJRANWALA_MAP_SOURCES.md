@@ -116,3 +116,35 @@ Keep source datasets separate from artist-authored assets. Never overwrite sourc
 
 ## Current known blocker (31 December 2026)
 GitHub Actions OSM builder run #3, attempt 2, completed with failure in about seven seconds and exposed no job steps in the returned job record. This does not prove the Python/GIS script itself failed. The generated GeoJSON artifact remains unconfirmed. Investigate runner/workflow failure and obtain a successful artifact before claiming the map has been imported or validated.
+
+
+## Official boundary and structure-plan datasets (verified 31 December 2026)
+- PMU-LGCDD Gujranwala planning portal: https://pmu-lgcdd.gop.pk/gujranwala/
+  - The page exposes a downloadable district Google Earth KMZ named `District Gujranwala.kmz`: https://pmu-lgcdd.gop.pk/Land_Use_Plan/LUP_KML/District_Gujranwala.kmz
+  - It also links Municipal Corporation Gujranwala and other local-government land-use/urban-block maps. Treat the KMZ as a district planning reference; inspect its internal layers and coordinate reference before using any feature as the municipal game-world boundary.
+- PMU-LGCDD, Site Development Zone Structure Plan of MC Gujranwala & MC Ladhewala Warraich (2023–2043): https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/02-MC-Gujranwala.pdf
+  - Map includes MC boundary variants (2013 and 2019), urban growth boundary, existing built-up area, road hierarchy, railway, water bodies, parks, settlements, land-use categories and proposed structure-plan roads. The document indicates MC Gujranwala plan notification dated 29 April 2024.
+  - Important: proposed structure-plan roads and zones are planning proposals, not proof of constructed roads. Keep proposed and existing networks in separate layers.
+- PMU-LGCDD, District Gujranwala Land Use & Zoning Plan report: https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/District-Gujranwala-Land-Use-and-Zoning-Plan-Report.pdf
+  - Includes the MC Gujranwala land-use classification map and district-level zoning/transport context. The MC map legend identifies MC boundary versions 2013 and 2019, EBA boundary, PUSP boundary and tehsil/district boundaries.
+- PMU-LGCDD Planning Support System: https://pmu-lgcdd.gop.pk/portal/
+  - Web GIS layer catalogue includes urban-block and land-use categories, primary/secondary/local roads and bridges/flyovers. Use as a cross-checking/visual inspection source; do not assume all displayed layers can be bulk-exported or reused.
+- Punjab Urban Land Systems Enhancement (PULSE) map: https://lis.pulse.gop.pk/
+  - Indicative property-line visualisation only. Its own disclaimer says it is not for legal boundary use; never treat parcel lines as authoritative game geometry.
+
+### Boundary selection policy
+The game world needs a playable geographic coverage boundary, not a legal cadastral boundary. Keep these concepts separate:
+1. District Gujranwala boundary — broad regional context only.
+2. Municipal Corporation Gujranwala boundary — official local-government reference, with dated 2013/2019 variants in planning maps.
+3. Established Built-up Area (EBA) — built-up footprint, distinct from administrative boundary.
+4. Urban Growth Boundary / Site Development Zone — planning horizon/proposals, not necessarily current construction.
+5. RAVEN CITY playable streaming boundary — a game-production choice that may include road/canal approaches beyond the municipal boundary.
+
+Do not select one of these as the game's definitive extent until the KMZ and structure-plan map layers have been inspected and reconciled with current OSM geometry. Preserve source boundary versions as separate layers and label their dates. Do not silently merge MC 2013, MC 2019, EBA, PUSP or proposed growth boundaries.
+
+### New geographic data acquisition task
+- Download the official district KMZ in the cloud build environment and retain the original file plus a checksum and retrieval timestamp.
+- Inspect all KML folders/layers, names, descriptions, feature counts and coordinate bounds before conversion.
+- Convert only suitable geometry layers to GeoJSON using a documented tool/version (e.g. GDAL/OGR); preserve original KML attributes and source-layer names.
+- Compare the MC boundary variants and EBA against the OSM built-up footprint. Flag disagreements for review rather than auto-correcting.
+- Keep the official planning geometry as a reference overlay; use OSM/current field references for detailed roads/buildings. Planning maps are not a replacement for street-level OSM geometry.
