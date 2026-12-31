@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "dataset_id": "gujranwala_feeder_bus_routes",
+  "city": "Gujranwala",
+  "country": "Pakistan",
+  "last_researched": "2026-12-31",
+  "data_policy": {
+    "purpose": "Represent announced public electric-bus feeder services separately from the Yellow Line mass-transit corridor.",
+    "coordinates": "No stop coordinates are supplied because the published stop list does not provide verified GPS positions.",
+    "status_caution": "The reported launch date is 2026-12-28. Actual day-to-day operation and exact stop pole positions have not been independently field-verified."
+  },
+  "routes": [
+    {
+      "route_id": "GW-E-BUS-03",
+      "route_number": 3,
+      "name": "Chan Da Qila Chowk - Sialkot Bypass Chowk",
+      "service_type": "electric_bus_feeder",
+      "announced_length_km": 20.5,
+      "announced_fleet_buses": 15,
+      "announced_start_date": "2026-12-28",
+      "reported_status": "announced_for_launch",
+      "operational_status_verified": false,
+      "direction": "Chan Da Qila to Sialkot Bypass",
+      "stops": [
+        {"sequence": 1, "name": "Chan Da Qila"},
+        {"sequence": 2, "name": "Tablighi Markaz"},
+        {"sequence": 3, "name": "Canal View"},
+        {"sequence": 4, "name": "Wapda Town"},
+        {"sequence": 5, "name": "Industrial Estate No. 2"},
+        {"sequence": 6, "name": "Coca-Cola Factory"},
+        {"sequence": 7, "name": "Khiali Bypass"},
+        {"sequence": 8, "name": "Sim Nala"},
+        {"sequence": 9, "name": "Malhi Chowk"},
+        {"sequence": 10, "name": "Awan Chowk"},
+        {"sequence": 11, "name": "Gali Wala Peha"},
+        {"sequence": 12, "name": "Alam Chowk"},
+        {"sequence": 13, "name": "Rehmanabad"},
+        {"sequence": 14, "name": "Nawab Chowk"},
+        {"sequence": 15, "name": "PAF Housing Scheme"},
+        {"sequence": 16, "name": "Ali Pur Chowk"},
+        {"sequence": 17, "name": "Punjab University"},
+        {"sequence": 18, "name": "Shalimar Town"},
+        {"sequence": 19, "name": "Kotli Pir Ahmed Shah"},
+        {"sequence": 20, "name": "Samanabad Chungi"},
+        {"sequence": 21, "name": "Pindi Bypass"},
+        {"sequence": 22, "name": "Markaz Mustafa"},
+        {"sequence": 23, "name": "Gift University"},
+        {"sequence": 24, "name": "Punjab College"},
+        {"sequence": 25, "name": "Mafia Wala"},
+        {"sequence": 26, "name": "Sialkot Bypass Chowk"}
+      ],
+      "sources": [
+        {
+          "publisher": "ProPakistani",
+          "published": "2026-12-19",
+          "url": "https://propakistani.pk/2026/12/19/punjab-to-launch-15-electric-buses-on-20-5km-route/",
+          "supports": ["route number", "announced start date", "length", "fleet size", "route endpoints", "stop list"]
+        },
+        {
+          "publisher": "UrduPoint",
+          "published": "2026-12-19",
+          "url": "https://www.urdupoint.com/commercial/news/gujranwala-electric-bus-route-3-starts-28-december-with-15-buses-n1661.html",
+          "supports": ["route map attribution to Punjab Mass Transit Authority", "26-stop sequence"]
+        }
+      ],
+      "confidence": "medium",
+      "confidence_note": "Two media reports reproduce details attributed to a Punjab Mass Transit Authority notification/map. The original notification/map has not yet been downloaded and georeferenced."
+    }
+  ]
+}
