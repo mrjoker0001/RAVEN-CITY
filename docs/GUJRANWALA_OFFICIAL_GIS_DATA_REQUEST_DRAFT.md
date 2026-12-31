@@ -62,3 +62,10 @@ For each supplied layer, please confirm:
 - Do not send this draft without the project owner's explicit approval.
 - Do not claim that a request has been submitted until an email/call is actually made and recorded.
 - Do not use a supplied file until its provenance, CRS, boundary class and reuse terms have been reviewed.
+
+
+## Boundary request scope update — PLGA 2025 current demarcation
+
+Please update the data request to prioritize the **current Gujranwala local-area demarcation under the Punjab Local Government Act 2025**, including the exact Gazette notification, authenticated map, effective date, amendments/corrigenda, native GIS geometry, CRS, accuracy, source/vintage and written commercial-game reuse terms. Also request the earlier PLGA 2019 Metropolitan Corporation Gujranwala geometry/order as a historical comparison layer, and identify any transition/continuity order explaining whether the 2019 limits remain in force. The 2019 layer must not be presumed current solely because it appears in HMIS or the 2025 structure-plan map.
+
+No request has been sent.
