@@ -12,7 +12,7 @@ This is the single source of truth for work already completed, current state, kn
 ## Current verified state
 
 - Latest development work is on `develop-gujranwala-city`.
-- Latest known commit from the current session: `b3229262a8ee1541ed24ffa751a8463a01fe3bb1` (expanded Pakistan car generation research; subsequent documentation and ledger commits follow).
+- Latest known commit before this session: `5bd595311b8cb8d4ca9eb04dec1d6a04c7d25931`; this session adds PakWheels gallery reference indexing and updates this ledger.
 - The previous life catalogue loader commit is `1fa93190884f5e9fc0d6b8dde44b4b6cfd670c25`.
 - Files created/updated in this session were fetched again from GitHub after writing where noted in the prior turn; the new loader and startup integration commits were returned successfully by GitHub.
 - No Godot runtime/compiler is available in this workflow. GDScript syntax, project import, runtime loading, visual quality and phone performance remain unverified until opened/tested in Godot Android Editor on target hardware.
@@ -106,7 +106,8 @@ This is the single source of truth for work already completed, current state, kn
 - Added generation research loader/validation in `godot/scripts/pakistan_car_reference_data.gd`; commit `003fce52c920edd464cae062c90be61b3555307e`.
 - Integrated generation research loading into `godot/scripts/main.gd`; commit `a066d131cc363899370b5cd99bade68d1d425213`.
 - No copied photographs, logos or 3D meshes. No final 3D car has been created yet. Model-year/chassis mappings and some dimensions remain incomplete; null fields are intentionally left null rather than guessed.
-- Next: build generation-complete visual reference sheets from permitted sources, verify exact trims/facelifts and all dimensions, then create original detailed meshes with cabin, wheels, suspension, glass, lights and materials. Prioritize common Gujranwala traffic.
+- Added PakWheels visual gallery reference URLs and publisher-reported image/view coverage for 8 priority generation records in commit `daa8366161a02fd42173ba4dbb25c072e20e59d7`. Includes Mehran, local/JDM Wagon R, Swift RS, Honda City GD pre-facelift/facelift/GM2 and Civic FD. Gallery coverage is incomplete and not permission to ship photos; no images or meshes copied. Documented in `docs/PAKISTAN_CAR_REFERENCE_RESEARCH_2026-12-31.md`.
+- Next: gather independently permitted multi-angle and trim-specific references, resolve remaining generation/year/dimension conflicts, then create original detailed meshes with cabin, wheels, suspension, glass, lights and materials. Prioritize common Gujranwala traffic.
 - JSON structural checks and GitHub fetch verification pending final pass; Godot parser/runtime and Android rendering remain untested.
 
 ## Work still required — prioritized queue
@@ -162,3 +163,5 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: expanded car research with 16 generation-level records for Alto, Cultus, Corolla and Civic; added generation research loader and startup integration. Still reference data only; no car models or in-game vehicles yet.
 
 - 2026-12-31: expanded Pakistan car generation research from 16 to 24 records, prioritizing Mehran, Wagon R local/JDM distinction, Swift, Honda City GD/GM2 and Civic FD. Added source-backed dimensions and documented unresolved chassis/year/facelift mapping. No 3D assets created; runtime remains untested.
+
+- 2026-12-31: indexed PakWheels photo-gallery references for 8 priority generations and recorded their reported view coverage, colour choices, missing angles and rights restrictions. The local Wagon R gallery has only one image, so it is explicitly flagged as insufficient. No photos or meshes downloaded; runtime untested.
