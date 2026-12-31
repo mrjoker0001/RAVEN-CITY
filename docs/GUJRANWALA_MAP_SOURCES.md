@@ -292,3 +292,11 @@ Official references:
 - Older Gujranwala PLGA 2019 demarcation order: https://lgcd.punjab.gov.pk/system/files/Gujranwala_8.pdf
 - Gujranwala 2019 succeeding-local-government chart: https://lgcd.punjab.gov.pk/system/files/Gujranwala_10.pdf
 - 2025 MC structure plan (cartographic cross-check only): https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/02-MC-Gujranwala.pdf
+
+
+### KartaView prototype probe result — run #34 (31 December 2026)
+- Workflow run #34 (ID 53017432588) completed successfully. The metadata-only KartaView probe queried four sample points within the existing tiny prototype bbox [74.17,32.15,74.19,32.17], with no request errors.
+- Result: **0 photo features and 0 unique sequences** returned for those four sample points. This is only a small sample smoke test; it does not prove that KartaView has no coverage elsewhere in Gujranwala or even elsewhere in the prototype bbox.
+- The artifact contains an empty metadata GeoJSON and a coverage report with the request parameters, timestamp, zero counts and limitations. No photo files or image URLs were downloaded.
+- Artifact ID 18350803710; size 13,568,886 bytes; SHA-256 64ba4d7e5434a64ef02e8a8e54ef3713c578d507802a846f89373350d54c30be; expires 30 January 2027.
+- Run URL: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53017432588
