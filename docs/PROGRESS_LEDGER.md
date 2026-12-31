@@ -328,3 +328,5 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: researched Isuzu FTR police support-truck family; separated FTR33 4x2 and FTR33K 6x2 evidence, recorded Gujranwala's generic two-truck inventory, and withheld blockout pending exact chassis/body evidence.
 
 - 2026-12-31: documented Gujranwala district 2024–25 local support fleet counts, Mobile Khidmat Markaz, water bowser, tow-truck/APC shortages and Special Branch rickshaw evidence; no speculative chassis blockouts.
+
+- 2026-12-31: recovered continuation rows 17–20 of Gujranwala's official 2024–25 vehicle table: 345 CG125, 60 CB-X 500, 1 Hyundai Shahzore (1/1), and 1 Foton Tunland D/C. Updated local fleet research, structured catalogue and asset specs. Existing CB500X blockout retained; no duplicate model created. Exact motorcycle manufacturer/batch and pickup generation/trim remain unverified.
