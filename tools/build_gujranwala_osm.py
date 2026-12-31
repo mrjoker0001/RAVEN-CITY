@@ -16,8 +16,8 @@ URL = "https://download.geofabrik.de/asia/pakistan-latest.osm.pbf"
 BBOX = "74.12,32.11,74.25,32.21"
 FILTER = Path("/tmp/gujranwala-filter.txt")
 FILTER.write_text("\n".join([
-    "w/highway", "w/building", "w/leisure", "w/landuse", "w/natural",
-    "w/waterway", "w/railway", "n/amenity", "n/shop", "n/tourism",
+    "w/highway", "a/building", "a/leisure", "a/landuse", "a/natural",
+    "w/waterway", "w/railway", "n/amenity", "nw/shop", "n/tourism",
     "n/historic", "n/leisure"
 ]) + "\n", encoding="utf-8")
 
@@ -30,9 +30,9 @@ print("Clipping the central-city development tile...")
 run("osmium", "extract", "--bbox", BBOX, "--strategy", "complete_ways",
     "-o", "/tmp/gujranwala-tile.osm.pbf", str(PBF), "--overwrite")
 print("Filtering useful city features...")
-run("osmium", "tags-filter", "/tmp/gujranwala-tile.osm.pbf",
+run("osmium", "tags-filter", "--expressions", str(FILTER),
     "-o", "/tmp/gujranwala-features.osm.pbf", "--overwrite",
-    "--expressions", str(FILTER))
+    "/tmp/gujranwala-tile.osm.pbf")
 print("Exporting GeoJSON...")
 geojson = OUT / "gujranwala_core.geojson"
 run("osmium", "export", "/tmp/gujranwala-features.osm.pbf",
