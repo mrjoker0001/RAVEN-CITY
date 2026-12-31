@@ -212,6 +212,40 @@
           "police module is generic placeholder with no assigned insignia or lightbar colours",
           "not a finished realistic mesh or playable vehicle"
         ]
+      },
+      "police_conversion_modules": [
+        "white police patrol conversion prototype: white base paint, blue side identification stripe, POLICE door marking, roof emergency-equipment placeholder and rear cargo-bed steel security cage; exact local livery/cage geometry is photo-informed hypothesis, not universal Punjab Police specification"
+      ],
+      "police_conversion_scene": "godot/scenes/hilux_revo_white_police_dala.tscn",
+      "police_conversion_script": "godot/scripts/hilux_revo_white_police_dala.gd",
+      "police_conversion_evidence": [
+        {
+          "claim": "Punjab Police procurement records include Hilux 4x2 single-cabin pickups and Revo-V/Revo-G 4x4 double-cabin variants.",
+          "source": "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89",
+          "confidence": "high for procurement categories; does not establish exact white Dala livery or local allocation"
+        },
+        {
+          "claim": "A white Hilux police patrol vehicle with a blue side stripe, roof light and rear mesh security enclosure is photographed in Lahore.",
+          "source": "https://www.scmp.com/news/asia/south-asia/article/3251680/pakistan-police-threaten-crackdown-after-khan-party-calls-protests-over-alleged-election-rigging",
+          "confidence": "high for the pictured vehicle only; exact model year/trim and Gujranwala fleet status not established"
+        },
+        {
+          "claim": "121 Toyota Hilux pickups were inducted for Punjab Sadak Suraksha Force patrol duties in 2024.",
+          "source": "https://www.cartoq.com/toyota-hilux-punjab-police-patrolling-ssf-fleet/",
+          "confidence": "reported fleet induction; exact Gujranwala deployment and livery not established"
+        }
+      ],
+      "police_conversion_status": {
+        "scene": "godot/scenes/hilux_revo_white_police_dala.tscn",
+        "script": "godot/scripts/hilux_revo_white_police_dala.gd",
+        "state": "photo_informed_procedural_conversion_created_not_runtime_tested",
+        "limitations": [
+          "base AN120/AN130 Revo 2021-refresh is a provisional modelling hypothesis, not confirmed by the Lahore photo",
+          "rear mesh cage is a visual blockout, not a collision-tested occupant compartment",
+          "blue stripe and POLICE text are generic placeholders, not official exact livery artwork",
+          "lightbar colour/configuration and local Gujranwala accessories need local evidence",
+          "not a finished realistic mesh or playable police vehicle"
+        ]
       }
     }
   ],
