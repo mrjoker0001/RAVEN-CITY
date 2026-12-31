@@ -709,3 +709,9 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - The 14 March version was not located. The structured data now records `corrigendum_replaces_date=2026-03-14` and uses the 25 March substituted text; the unit test checks this sequence marker. The official request draft now asks LG&CD to provide both versions and confirm the sequence.
 - Dataset update commit e10ba8de42cd1d9b7e72b0514bfd1378928977cc; test update f120133279f5f6a05bf0e693283f8f16e8572351; source register e3fafb63644fc09e7ade9e3e0d93c5d946a9112c; boundary audit fa2987d2f8ea45ec37511cd86dd39117d32e1f2f; request update 4a6f032f478560c791fd42ea1eb66a791cb27726.
 - Workflow run #36 (ID 53019282883) was cancelled because the previous run held the workflow concurrency group. Run #37 (ID 53019292904) is queued/pending to validate the updated data/test. Run #35 (ID 53018997684) remains in progress at the KartaView probe at the latest status check; its GIS tests and city extraction/chunk steps have passed. Do not claim run #35 complete until artifact upload and final status are verified.
+
+
+### CI runtime safeguard for KartaView metadata probe (31 December 2026)
+- The KartaView probe is a deliberately slow, rate-limited research step. Updated the workflow so it runs only on scheduled or manually dispatched QA, not every push, and added a 5-minute step timeout. This prevents ordinary GIS/data commits from repeatedly calling the external API and prevents a stalled probe from holding the entire city-build job indefinitely.
+- Workflow change commit: 679d891ffcc079f253e92c8743185d250056cd7d.
+- At the latest check, run #35 (ID 53018997684) was still in progress at the KartaView probe; steps 1–12 including the full GIS unittest suite, OSM build/validation and prototype chunking had passed. Run #37 (ID 53019292904) was pending and was created before this workflow safeguard commit. Check the next run before claiming the safeguard has been exercised.
