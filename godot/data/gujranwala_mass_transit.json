@@ -97,7 +97,25 @@
       "title_block_consultant": "National Engineering Services Pakistan (NESPAK)",
       "document_conflict": "The PDF cover, disclaimer and main narrative identify Faisalabad Mass Transit System; only Figure 1.2(a)'s extracted title block identifies Gujranwala.",
       "confidence": "Candidate source drawing only; page image, coordinate grid, drawing revision and approval status require direct verification",
-      "allowed_use": "Research lead; do not digitize or place route geometry until high-resolution page and source identity are confirmed"
+      "allowed_use": "Research lead; do not digitize or place route geometry until high-resolution page and source identity are confirmed",
+      "printed_page": "1-7",
+      "figure": "Figure 1.2(a): COI Map of the Proposed Project",
+      "document_number": "5005-01",
+      "search_visual_description": {
+        "orientation": "predominantly west-east, bending at eastern end",
+        "visible_map_controls": [
+          "north arrow",
+          "coordinate/grid frame",
+          "scale bar"
+        ],
+        "visible_project_layers": [
+          "proposed alignment",
+          "right-of-way (ROW)",
+          "corridor of impact (COI)"
+        ],
+        "extracted_from": "PDF text/visual index only; original high-resolution drawing not inspected",
+        "prohibited_use": "Do not digitize, georeference, or derive GPS/station positions from this description"
+      }
     }
   },
   "stations": [
@@ -334,5 +352,21 @@
       "to": "Jinnah / Nandipur",
       "status": "Reported launched October 2026; separate feeder/e-bus service"
     }
-  ]
+  ],
+  "legacy_transport_reference": {
+    "title": "Accessibility and Mobility Audit of Gujranwala Public Transport System",
+    "publisher": "Urban Unit, Punjab",
+    "chapter": "Chapter 4 — Proposed Route Network",
+    "figure": "Figure 4-10",
+    "printed_page": 80,
+    "source_url": "https://urbanunit.gov.pk/Download/publications/Files/8/2021/Dilemma%20of%20Accessibility%20And%20Mobility%20In%20Major%20Cities%20Of%20Punjab.pdf",
+    "route_names": [
+      "Ali ji town to Ferozwala",
+      "Merajpura to Chan da Qila",
+      "Noshera Sansi to Mafi wala",
+      "Qilla Sunder Singh to Sialkot Bypass"
+    ],
+    "status": "Historic proposed public transport network; not current operating routes and not the current Yellow Line alignment",
+    "use": "Separate contextual reference layer only; validate roads and present-day status independently"
+  }
 }
