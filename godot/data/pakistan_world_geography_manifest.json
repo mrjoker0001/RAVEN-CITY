@@ -269,6 +269,30 @@
       "Existing and proposed infrastructure are stored separately.",
       "City boundary, district boundary, built-up area and game streaming extent are never conflated.",
       "Godot import and target-device performance must be tested before runtime completion is claimed."
-    ]
+    ],
+    "production_priority": "During Phase 1, detailed city and street LOD production is limited to Gujranwala. Other Pakistani cities remain low-detail geographic context only until Gujranwala has passed founder device testing."
+  },
+  "production_sequence": {
+    "strategy": "single_city_first_then_expand",
+    "active_development_focus": "Gujranwala",
+    "first_release_gate": "Complete and validate the Gujranwala playable city slice, then test it on the founder's Android device before beginning detailed development of any other Pakistani city.",
+    "national_context_scope_during_phase_1": "Only acquire/build the minimum verified Pakistan-scale context needed to preserve Gujranwala's real geographic position and future connected-world compatibility. Do not start detailed street/building production for other cities yet.",
+    "phase_1_scope": [
+      "reconcile Gujranwala MC 2013/2019 planning boundaries and built-up/growth extents",
+      "acquire and validate the full Gujranwala OSM extract and relevant local layers",
+      "build real-scale roads, railway, canals/water, terrain and building footprints",
+      "develop Gujranwala neighbourhood chunks, landmarks, traffic, NPCs, businesses and interiors",
+      "integrate verified police stations, nakas and Safe City assets only at supported real locations",
+      "integrate the live player, camera, controls, vehicles and streaming",
+      "run data validation, Godot import/runtime checks and Android device performance/playability tests"
+    ],
+    "phase_2_entry_conditions": [
+      "Gujranwala city scope is complete to the agreed first playable standard",
+      "major map geometry and distances pass validation",
+      "critical gameplay systems work in Godot",
+      "founder completes Android device test and records issues",
+      "blocking issues are fixed or explicitly accepted"
+    ],
+    "phase_2_scope": "Only after phase_1_entry_conditions are met, begin detailed development of the next Pakistani city while retaining the shared connected-world architecture."
   }
 }
