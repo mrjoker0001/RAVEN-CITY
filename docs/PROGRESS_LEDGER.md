@@ -885,3 +885,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Structural geometry checks passed; no field verification, imagery overlay, runtime import or Android test occurred. Data remains only in a temporary Actions artifact, not committed into game assets.
 - Source register records the result in commit 6437abf730ddebe25c79d457dd22048b5a7bd927, with a subsequent correction to the uncompressed artifact size in commit 6cad7f5836533baa0defd8889f9597f14fdfa75d.
 - Enhanced audit script to report source dataset/licence counts and confidence stats. Follow-up run status must be checked before considering the revised script validated.
+
+
+### Overture locality boundary candidate probe added (1 January 2027)
+- Overture's ODbL `divisions` theme contains `division` points and `division_area` Polygon/MultiPolygon areas for official/unofficial places, including localities and neighborhoods. Its lower-level locality/neighborhood coverage is documented as spotty; it is not a substitute for PLGA 2025 Town Corporation legal geometry.
+- Expanded the Overture prototype acquisition script to request `division` and `division_area` as well as building/segment/connector, and to report names, subtypes, administrative level, parent division and source provenance for returned boundary candidates.
+- Only the existing tiny prototype bbox is queried; no full-city or district-wide extraction. Run 53026520159 (expanded types) was in progress and run 53026532037 (metadata enhancement) was queued at the time of this ledger entry. Await artifact inspection before recording boundary discovery.
+- Source register updated with Overture divisions documentation and strict limitations in commit fe3ea155aa57dee906cbbb927cd59b94708e26a4.
