@@ -852,3 +852,13 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Revisited official LG&CD 2015 Gujranwala UC notification (dated 16 Feb 2017). It is a historic list of urban MC and rural District Council UC names, not geometry, and predates PLGA 2025. Use only for historical name cross-check, never as current boundaries.
 - No new city polygon acquired; full-city OSM extraction remains blocked. No paid data, external contact, main merge, Godot runtime or Android test.
 - Source register updated in commit `b87e3e669bea182ef2b9860479f146542bf82822`.
+
+
+### PBS GIS and PLGA 2025/2026 authenticated-map route researched (1 January 2027)
+- Official PBS GIS page confirms digitized administrative/census layers down to Mauza, Urban Area and Census Block, and says police jurisdiction, UC and ward layers have been digitized on demand for public departments. It does not expose a free public vector download catalogue. PBS's map-product schedule includes priced soft-copy map products; these are excluded under the founder's zero-payment policy.
+- Official Punjab Gazette UC Delimitation Rules 2026 (11 February 2026), rules 6(2)-(3), 8 and 12, establish that the Deputy Commissioner supplies authenticated local-government maps/census block codes to the delimitation committee and that preliminary/final UC delimitation is accompanied by maps. Rule 13 describes a fee for copies from the District Election Commissioner, so fee-based acquisition remains excluded.
+- LG&CD's official 2026 notifications index lists PLGA 2025 local-government demarcation and UC notifications; its division-wise demarcation map index lists Gujranwala Division. No downloadable Gujranwala vector/authenticated map was exposed in this research pass.
+- An unofficial Scribd copy of the March 2026 Gujranwala order surfaced with population totals inconsistent with the corrected Gazette transcription already stored in this project. It is not used to change the canonical PLGA data; official source/corrigendum remains controlling.
+- PakGeoJSON's About page confirms independent operator status and its stated CC BY 4.0 GeoJSON licence, but the direct Gujranwala file URL, geometry and vintage remain unavailable for inspection. Keep it as an unacquired candidate only.
+- Updated docs/GUJRANWALA_MAP_SOURCES.md with the source trail, legal-map route, zero-cost limitations and next steps. Source-register commit: 5506c2577bf527ebe8764db65bd6857df618a7f0.
+- No new geometry acquired; no expansion of the prototype OSM bbox, payment, account creation, external contact, undocumented endpoint probing, Godot runtime test or Android device test.
