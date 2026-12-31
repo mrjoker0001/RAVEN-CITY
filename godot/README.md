@@ -30,3 +30,5 @@ The character is a temporary capsule placeholder, not a final human model. Build
 - The police version is intentionally not assigned official insignia, exact livery or accessories until Gujranwala-specific visual evidence is verified.
 
 - A standalone Toyota Hilux Revo 2021-refresh double-cab blockout is available at `scenes/hilux_revo_2021_blockout.tscn`. It supports a wide-body Revo G/V preview and a standard-width Hilux E preview. Geometry is primitive and provisional; it is not a finished realistic or drivable vehicle. Runtime/device validation remains pending.
+
+- A separate white police Hilux Dala conversion preview is available at `scenes/hilux_revo_white_police_dala.tscn`. It adds a white Revo-based prototype, generic blue POLICE side stripe/marking, blue roof beacon and rear mesh security cage. This is photo-informed, not a verified exact Gujranwala fleet trim/livery; no runtime/device test has been completed.
