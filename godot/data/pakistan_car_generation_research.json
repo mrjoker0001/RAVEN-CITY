@@ -366,7 +366,26 @@
       "specs_source": "https://www.pakwheels.com/new-cars/suzuki/mehran/specifications/",
       "visual_source": "https://www.pakwheels.com/new-cars/suzuki/mehran/",
       "official_spec_source": null,
-      "confidence": "PakWheels specification page for base dimensions; exact year-by-year facelift mapping remains pending"
+      "confidence": "PakWheels specification page for base dimensions; exact year-by-year facelift mapping remains pending",
+      "visual_reference_set": {
+        "source": "PakWheels public model/generation photo gallery",
+        "gallery_url": "https://www.pakwheels.com/new-cars/suzuki/mehran/photos/",
+        "overview_url": "https://www.pakwheels.com/new-cars/suzuki/mehran/",
+        "reported_coverage": "PakWheels gallery reports 5 interior/exterior images and front, rear, side profiles; use as visual observation only.",
+        "reported_colors": [
+          "Graphite Grey",
+          "Pearl Red",
+          "Sand Beige",
+          "Silky Silver",
+          "Solid White"
+        ],
+        "missing_reference_work": [
+          "Need additional high-resolution three-quarter, roof, underbody and cabin detail references.",
+          "Separate VX black bumpers from VXR body-colour bumper/wheel-cover details."
+        ],
+        "rights_status": "Reference discovery only. Do not download/repackage/reuse gallery photos, logos or descriptions in the shipped game without permission. Create original meshes/materials or use properly licensed assets.",
+        "last_checked": "2026-12-31"
+      }
     },
     {
       "make": "Suzuki",
@@ -392,7 +411,29 @@
       "specs_source": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/specifications/",
       "visual_source": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/",
       "official_spec_source": null,
-      "confidence": "PakWheels model specifications; local/JDM exterior differentiation and yearly trims need image verification"
+      "confidence": "PakWheels model specifications; local/JDM exterior differentiation and yearly trims need image verification",
+      "visual_reference_set": {
+        "source": "PakWheels public model/generation photo gallery",
+        "gallery_url": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/photos/",
+        "overview_url": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/",
+        "reported_coverage": "PakWheels gallery reports only 1 image for local 2014-2025 generation; not enough for a complete model.",
+        "reported_colors": [
+          "Graphite Grey",
+          "Pearl Black",
+          "Pearl Red",
+          "Phoenix Red",
+          "Sand Beige",
+          "Silky Silver",
+          "Solid White",
+          "Mineral Grey"
+        ],
+        "missing_reference_work": [
+          "Must collect licensed independent front/rear/side/three-quarter/cabin references before modelling.",
+          "Local Indonesian-derived body is not the Japanese FA/MH34S Wagon R body."
+        ],
+        "rights_status": "Reference discovery only. Do not download/repackage/reuse gallery photos, logos or descriptions in the shipped game without permission. Create original meshes/materials or use properly licensed assets.",
+        "last_checked": "2026-12-31"
+      }
     },
     {
       "make": "Suzuki",
@@ -418,7 +459,33 @@
       "specs_source": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/fa/2012-2017/",
       "visual_source": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/fa/2012-2017/",
       "official_spec_source": null,
-      "confidence": "PakWheels FA model specification page; grade-specific body details require multi-angle confirmation"
+      "confidence": "PakWheels FA model specification page; grade-specific body details require multi-angle confirmation",
+      "visual_reference_set": {
+        "source": "PakWheels public model/generation photo gallery",
+        "gallery_url": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/2012-2017/photos/",
+        "overview_url": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/2012-2017/",
+        "reported_coverage": "PakWheels MH34S gallery reports 3 interior/exterior images and front, rear, side profile coverage; exact FA trim still needs confirmation.",
+        "reported_colors": [
+          "Black",
+          "Active Yellow",
+          "Silver Metallic",
+          "Phoenix Red Pearl",
+          "Blisk Blue Metallic",
+          "Urban Brown Pearl Metallic",
+          "White",
+          "Bluish Black Pearl",
+          "Fiz Blue Pearl Metallic",
+          "Innocent Pink Pearl",
+          "Silky Silver Metallic",
+          "Superior White"
+        ],
+        "missing_reference_work": [
+          "Do not infer every image is FA trim; verify grade and model year.",
+          "Need high-resolution cabin, rear-quarter and wheel details."
+        ],
+        "rights_status": "Reference discovery only. Do not download/repackage/reuse gallery photos, logos or descriptions in the shipped game without permission. Create original meshes/materials or use properly licensed assets.",
+        "last_checked": "2026-12-31"
+      }
     },
     {
       "make": "Suzuki",
@@ -445,7 +512,30 @@
       "specs_source": "https://www.pakwheels.com/new-cars/suzuki/swift/2009-2017/",
       "visual_source": "https://www.pakwheels.com/new-cars/suzuki/swift/2009-2017/",
       "official_spec_source": "https://cache2.pakwheels.com/system/brochures/450/original/Suzuki-Swift-2018-PK.pdf",
-      "confidence": "Pakistan-market 2018 brochure provides 3755 x 1690 x 1525 mm and 2390 mm wheelbase; PakWheels generation overview differs on height, so year/variant-specific dimension reconciliation remains open"
+      "confidence": "Pakistan-market 2018 brochure provides 3755 x 1690 x 1525 mm and 2390 mm wheelbase; PakWheels generation overview differs on height, so year/variant-specific dimension reconciliation remains open",
+      "visual_reference_set": {
+        "source": "PakWheels public model/generation photo gallery",
+        "gallery_url": "https://www.pakwheels.com/new-cars/suzuki/swift/2009-2021/photos/",
+        "overview_url": "https://www.pakwheels.com/new-cars/suzuki/swift/2009-2021/",
+        "reported_coverage": "PakWheels gallery reports 8 interior/exterior images and front, rear, side profiles for the 2009-2021 RS family.",
+        "reported_colors": [
+          "Graphite Grey",
+          "Pearl Red",
+          "Phoenix Red",
+          "Sand Beige",
+          "Silky Silver",
+          "Solid White",
+          "Super Pearl Black",
+          "Urban Blue Pearl",
+          "Royal Blue"
+        ],
+        "missing_reference_work": [
+          "PakWheels also has a separate 2009-2017 JDM gallery; do not assume it is identical to local trim.",
+          "Verify Pakistan-specific grille, bumpers, wheel design and steering/cabin layout."
+        ],
+        "rights_status": "Reference discovery only. Do not download/repackage/reuse gallery photos, logos or descriptions in the shipped game without permission. Create original meshes/materials or use properly licensed assets.",
+        "last_checked": "2026-12-31"
+      }
     },
     {
       "make": "Honda",
@@ -471,7 +561,27 @@
       "specs_source": "https://www.pakwheels.com/new-cars/honda/city/2003-2006/",
       "visual_source": "https://www.pakwheels.com/new-cars/honda/city/2003-2006/",
       "official_spec_source": null,
-      "confidence": "PakWheels generation overview and dimensions; exact local trim-level appearance needs photo check"
+      "confidence": "PakWheels generation overview and dimensions; exact local trim-level appearance needs photo check",
+      "visual_reference_set": {
+        "source": "PakWheels public model/generation photo gallery",
+        "gallery_url": "https://www.pakwheels.com/new-cars/honda/city/2003-2006/photos/",
+        "overview_url": "https://www.pakwheels.com/new-cars/honda/city/2003-2006/",
+        "reported_coverage": "PakWheels gallery reports 3 images and front, rear, side profile coverage for 2003-2006 GD.",
+        "reported_colors": [
+          "Alabaster Silver",
+          "Blue",
+          "Crystal Black",
+          "Habanero Red",
+          "Metallic Grey",
+          "Taffeta White"
+        ],
+        "missing_reference_work": [
+          "Need detail photos of dashboard, instrument pod, wheel covers and rear quarter.",
+          "Keep i-DSI and Vario interior/trim differences as variant metadata where evidenced."
+        ],
+        "rights_status": "Reference discovery only. Do not download/repackage/reuse gallery photos, logos or descriptions in the shipped game without permission. Create original meshes/materials or use properly licensed assets.",
+        "last_checked": "2026-12-31"
+      }
     },
     {
       "make": "Honda",
@@ -498,7 +608,27 @@
       "specs_source": "https://www.pakwheels.com/new-cars/honda/city/2006-2009/",
       "visual_source": "https://www.pakwheels.com/new-cars/honda/city/2006-2009/",
       "official_spec_source": null,
-      "confidence": "PakWheels facelift specifications; detailed trim appearance still needs multi-angle reference validation"
+      "confidence": "PakWheels facelift specifications; detailed trim appearance still needs multi-angle reference validation",
+      "visual_reference_set": {
+        "source": "PakWheels public model/generation photo gallery",
+        "gallery_url": "https://www.pakwheels.com/new-cars/honda/city/2006-2009/photos/",
+        "overview_url": "https://www.pakwheels.com/new-cars/honda/city/2006-2009/",
+        "reported_coverage": "PakWheels gallery reports 5 images and front, rear, side profile coverage for 2006-2009 facelift.",
+        "reported_colors": [
+          "Alabaster Silver",
+          "Blue",
+          "Crystal Black",
+          "Habanero Red",
+          "Metallic Grey",
+          "Taffeta White"
+        ],
+        "missing_reference_work": [
+          "Separate revised parallelogram headlights, two-bar grille, single large bumper intake and revised rear lamps from pre-facelift.",
+          "Need trim-specific Steermatic wheel and interior references."
+        ],
+        "rights_status": "Reference discovery only. Do not download/repackage/reuse gallery photos, logos or descriptions in the shipped game without permission. Create original meshes/materials or use properly licensed assets.",
+        "last_checked": "2026-12-31"
+      }
     },
     {
       "make": "Honda",
@@ -525,7 +655,31 @@
       "specs_source": "https://www.pakwheels.com/new-cars/honda/city/2009-2021/",
       "visual_source": "https://www.pakwheels.com/new-cars/honda/city/2009-2021/",
       "official_spec_source": null,
-      "confidence": "PakWheels generation overview and dimensions; individual facelift mesh details pending"
+      "confidence": "PakWheels generation overview and dimensions; individual facelift mesh details pending",
+      "visual_reference_set": {
+        "source": "PakWheels public model/generation photo gallery",
+        "gallery_url": "https://www.pakwheels.com/new-cars/honda/city/2009-2021/photos/",
+        "overview_url": "https://www.pakwheels.com/new-cars/honda/city/2009-2021/",
+        "reported_coverage": "PakWheels gallery reports 8 images and front, rear, side profile coverage for 2009-2021 GM2.",
+        "reported_colors": [
+          "Crystal Black Pearl",
+          "Lunar Silver Metallic",
+          "Modern Steel Metallic",
+          "Ralley Red",
+          "Sporty Blue Metallic",
+          "Taffeta White",
+          "Urban Titanium",
+          "Alabaster Silver Metallic",
+          "Deep Lapis Blue Metallic",
+          "Habanero Red Pearl"
+        ],
+        "missing_reference_work": [
+          "Need distinct reference sets for 2009 launch, 2014 facelift and 2017 facelift; one shared gallery does not prove each variant's details.",
+          "Verify local 2017 trim differences rather than copying international LED equipment."
+        ],
+        "rights_status": "Reference discovery only. Do not download/repackage/reuse gallery photos, logos or descriptions in the shipped game without permission. Create original meshes/materials or use properly licensed assets.",
+        "last_checked": "2026-12-31"
+      }
     },
     {
       "make": "Honda",
@@ -551,7 +705,29 @@
       "specs_source": "https://www.pakwheels.com/new-cars/honda/civic/2006-2012/",
       "visual_source": "https://www.pakwheels.com/new-cars/honda/civic/2006-2012/",
       "official_spec_source": null,
-      "confidence": "PakWheels generation and variant specification pages; exact trim-specific exterior references pending"
+      "confidence": "PakWheels generation and variant specification pages; exact trim-specific exterior references pending",
+      "visual_reference_set": {
+        "source": "PakWheels public model/generation photo gallery",
+        "gallery_url": "https://www.pakwheels.com/new-cars/honda/civic/2006-2012/photos/",
+        "overview_url": "https://www.pakwheels.com/new-cars/honda/civic/2006-2012/",
+        "reported_coverage": "PakWheels gallery reports 4 images and front, rear, side profile coverage for 2006-2012 FD/Reborn.",
+        "reported_colors": [
+          "Bold Beige Metallic",
+          "Crystal Black",
+          "Habanero Red",
+          "Modern Steel Metallic",
+          "Taffeta White",
+          "Urban Titanium",
+          "Alabaster Silver",
+          "Polished Metal Metallic"
+        ],
+        "missing_reference_work": [
+          "Need high-resolution dashboard, two-tier instrument cluster, wheel and rear three-quarter references.",
+          "Confirm VTi/Oriel trim equipment and facelift year split before creating variant meshes."
+        ],
+        "rights_status": "Reference discovery only. Do not download/repackage/reuse gallery photos, logos or descriptions in the shipped game without permission. Create original meshes/materials or use properly licensed assets.",
+        "last_checked": "2026-12-31"
+      }
     }
   ],
   "required_visual_capture": [
@@ -584,5 +760,7 @@
     "no unlicensed photos, meshes, badges or trademarks shipped"
   ],
   "notes": "Where dimensions are null, research is incomplete. Some year ranges and chassis codes are broad discovery identifiers and require exact local variant verification before final modelling. Do not assume all global variants were sold in Pakistan.",
-  "last_updated": "2026-12-31"
+  "last_updated": "2026-12-31",
+  "visual_reference_status": "PakWheels gallery URLs and reported coverage indexed for selected high-priority Pakistan-market generations; full multi-angle production reference packs still incomplete.",
+  "visual_reference_records": 8
 }
