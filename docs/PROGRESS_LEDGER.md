@@ -334,3 +334,11 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: cross-checked Gujranwala plan vehicle rows against source page; added provisional Pakistan H-100 dimensions for Hyundai Shahzore and official G7 comparison dimensions for Foton Tunland, with explicit confidence boundaries. No model year/generation inferred and no blockouts created.
 
 - 2026-12-31: researched Gujranwala patrol operations from district plan and 2026 Punjab Police statements; added evidence-qualified patrol catalogue and reusable dispatch director (unit registration, incident queue, nearest eligible unit assignment by jurisdiction, arrival/completion state, off-duty and summary APIs), integrated director node into main startup, and documented limits. No unverified NPC/vehicle spawn; Godot runtime/Android validation pending.
+
+
+### Punjab Police Elite Force — specialist support foundation
+- Extended existing police dispatch and existing Elite fleet/uniform catalogue; no duplicate police subsystem created.
+- Added docs/PUNJAB_POLICE_ELITE_FORCE_RESEARCH_2026-12-31.md and godot/data/elite_force_operations.json. Formations: DEU, REU, SOU, Monitoring Branch and Elite Training School. DEU is under CPO/DPO administrative and operational control per Punjab Police annual report.
+- Published standing orders describe black shirt/trousers/socks/cap and black/camel field boots. Provincial procurement lists 60 fabricated Toyota single-cabin pickups and 56 Elite-pattern fabricated single-cabin vehicles; neither is a Gujranwala local allocation.
+- Extended godot/data/pakistan_police_patrol_system.json with elite_force_deu, elite_specialist_support and sensitive_site_security. Added godot/scripts/elite_force_coordinator.gd to register DEU units manually with shared patrol director and request specialist support; main.gd startup integration added.
+- No personnel/vehicles auto-spawn. Gujranwala DEU headcount, exact base, local vehicle chassis/allocation and current deployment remain unverified. Godot parser/runtime and Android validation pending.
