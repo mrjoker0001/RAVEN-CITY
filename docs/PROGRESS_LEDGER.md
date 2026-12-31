@@ -97,6 +97,17 @@ This is the single source of truth for work already completed, current state, kn
 - Next: generation-specific visual research (front/rear/side/interior), verify specs, then create original or properly licensed 3D car assets. The current 94 entries are a curated discovery catalogue, not exhaustive PakWheels inventory and not playable vehicles.
 - Files were fetched from GitHub after commits; JSON parsed successfully and catalogue count confirmed at 94. Godot parser/runtime and Android performance remain untested.
 
+### Generation-specific car research — Pakistan-market silhouettes
+- Added `godot/data/pakistan_car_generation_research.json` with 16 initial generation records for Suzuki Alto, Suzuki Cultus, Toyota Corolla and Honda Civic; commit `582b77165c1c2595ffe66b7c9b3ccdfb16ae8d2f`.
+- Research separates Pakistan-local generations from JDM/import generations where known; includes generation/year discovery notes, broad visual traits, available dimensions, source URLs and missing-data markers.
+- Early verified examples: local Alto dimensions cross-referenced to Suzuki Pakistan specification sheet (3395 x 1475 x 1490 mm; 2460 mm wheelbase); 2008–2014 Corolla (4540 x 1760 x 1480 mm; 2600 mm wheelbase); 2007–2017 Cultus exterior description and dimensions; Mehran specs retained as a future priority reference. Exact variants and facelift differences still need confirmation.
+- Research references include PakWheels generation/spec pages and the official Suzuki Pakistan Alto specification PDF. Source URLs and limitations are embedded in the JSON.
+- Added generation research loader/validation in `godot/scripts/pakistan_car_reference_data.gd`; commit `003fce52c920edd464cae062c90be61b3555307e`.
+- Integrated generation research loading into `godot/scripts/main.gd`; commit `a066d131cc363899370b5cd99bade68d1d425213`.
+- No copied photographs, logos or 3D meshes. No final 3D car has been created yet. Model-year/chassis mappings and some dimensions remain incomplete; null fields are intentionally left null rather than guessed.
+- Next: build generation-complete visual reference sheets from permitted sources, verify exact trims/facelifts and all dimensions, then create original detailed meshes with cabin, wheels, suspension, glass, lights and materials. Prioritize common Gujranwala traffic.
+- JSON structural checks and GitHub fetch verification pending final pass; Godot parser/runtime and Android rendering remain untested.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
@@ -115,7 +126,7 @@ This is the single source of truth for work already completed, current state, kn
 
 ### P2 — people and vehicles on real streets
 1. Build a validated connected road graph from OSM/official data and junctions.
-2. Expand the new 94-model Pakistan car reference catalogue with verified generation/year records and licensed multi-angle visual references before starting original 3D meshes.
+2. Expand the 94-model catalogue into verified generation/year/trim records with licensed multi-angle visual references; initial 16-generation research seed exists. Create original 3D meshes only after visual/spec verification.
 2. Add traffic lane paths, vehicle spawn/parking nodes and traffic rules.
 3. Implement one drivable motorcycle and one car; then passenger rickshaw and other vehicle classes.
 4. Implement pedestrian navigation, crossings, vendor/shopkeeper/customer routines and time-of-day schedules.
@@ -147,3 +158,4 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: added reusable hinged door component, player proximity interaction, mobile INTERACT button, keyboard E action and a temporary fallback-scene doorway test rig. Code is saved and GitHub-verified; runtime test pending.
 - 2026-12-31: refined the door interaction loop so mobile interaction appears only when a door is in range and follows that door’s access/open state; per-door range now drives player targeting. Runtime test pending.
 - 2026-12-31: researched PakWheels new/used car indexes and sitemap; added 94-model Pakistan car reference catalogue, validator/lookup loader and startup integration, plus rights-aware original 3D asset workflow. Structural verification complete; game runtime and assets pending.
+- 2026-12-31: expanded car research with 16 generation-level records for Alto, Cultus, Corolla and Civic; added generation research loader and startup integration. Still reference data only; no car models or in-game vehicles yet.
