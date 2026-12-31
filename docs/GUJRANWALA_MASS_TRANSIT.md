@@ -243,3 +243,32 @@ https://nespak.com.pk/pdf/NROCT25.pdf#page=4
 These are high-confidence project/procurement provenance records. The archive page's linked bidding/evaluation documents have not yet been individually retrieved and inspected in this pass. The existence of geotechnical procurement records does not itself establish the route alignment or geotechnical borehole locations.
 
 Next retrieval priority: obtain the three linked 19 June 2025 documents from the NESPAK archive, especially the Bidding Document and its scope/site plan annexures. Search for a location schedule, chainage, borehole coordinates, route plan, and drawing register. Do not infer alignment from borehole names without source drawings.
+
+
+## New construction-progress cross-check — Package 03 station observations
+
+A publicly indexed post attributed to NESPAK's Infrastructure Engineering & Development Division describes active Yellow Line Package 03 station works. It names the following locations and specific construction activities:
+- Sialkot Bypass Station — barrel wall and second-pour reinforcement/formwork.
+- Theri Sensi / Theri Sani Station — barrel-wall formwork and foundation-bed steel fixing. Spelling differs across public sources; retain both variants until official station register resolves it.
+- Chan Da Qila Station — station leg/barrel/lift reinforcement works.
+- Jalil Town Station — lift concrete works.
+- Attawa / Ataawa Station — lift slab and passageway wall works. Spelling differs across sources; preserve alias pending official register.
+- City Housing Station — lift concrete and reinforcement works.
+- More Eminabad Station — lift shaft footing reinforcement and first concrete pour.
+
+Source: publicly indexed NESPAK IEID post, surfaced through LinkedIn search:
+https://pk.linkedin.com/in/abubakar-shahzad-9564b9375
+
+Confidence and limitations:
+- Useful as evidence of named Package 03 construction locations and broad work stages, but not a signed engineer's progress certificate.
+- Do not infer exact GPS coordinates, completion percentages, station geometry, or the package boundary from the post.
+- Station name variants (Theri Sensi/Theri Sani; Attawa/Ataawa; Eminabad/More Eminabad) need reconciliation against the official PMA Annex III-A register.
+- Treat the post as a dated public observation; obtain original post date and project-issued drawings before using as final status metadata.
+
+### Visual construction reference lead
+
+A publicly indexed NESPAK IEID post/repost includes a construction progress time-lapse described as showing Chan Da Qila, Chakkar Depot, Eminabad Depot, Pindi Bypass Tunnel Exit and Lahore-side Tunnel Entry. These are potential real-world visual reference targets for future field/vlog cross-checks. No footage frames are to be copied into game assets without permission; use only as observational reference and verify locations independently.
+
+### Important distinction: route vs package progress
+
+Station progress observations are not route alignment evidence. The current 25-station chainage register remains the controlling station list for data modelling. Package-level social posts are kept in a separate progress-observation layer, not merged into station coordinates or engineering geometry.
