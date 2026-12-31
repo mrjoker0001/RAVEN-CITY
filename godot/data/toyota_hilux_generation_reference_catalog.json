@@ -1,0 +1,154 @@
+{
+  "project": "RAVEN CITY",
+  "schema_version": 1,
+  "status": "generation_research_only_no_3d_meshes",
+  "market_scope": "Pakistan-market and Pakistan-relevant Hilux generations; imports must remain distinguishable from locally marketed variants.",
+  "generations": [
+    {
+      "id": "hilux_n140_pk_import",
+      "generation": "6th generation N140",
+      "years": "1997-2005",
+      "pakistan_presence": "PakWheels documents used-market presence; not evidence of local CKD manufacture.",
+      "body_styles": [
+        "single_cabin",
+        "double_cabin"
+      ],
+      "dimensions_mm": {
+        "length": 4730,
+        "width": 1690,
+        "height": 1795
+      },
+      "visual_traits": [
+        "late-1990s boxy body",
+        "side-swept trapezoid headlamps",
+        "trapezoid grille with chrome accent",
+        "vertical rectangular rear lamps"
+      ],
+      "interior_traits": [
+        "grey/light-grey plastic trim",
+        "fabric seats"
+      ],
+      "source_refs": [
+        "https://www.pakwheels.com/new-cars/toyota/hilux/1997-2005/"
+      ],
+      "confidence": "medium; dimensions and traits from PakWheels generation page; variant/body-specific dimensions need OEM cross-check"
+    },
+    {
+      "id": "hilux_an10_vigo_pkdm",
+      "generation": "7th generation AN10/AN20/AN30 family",
+      "years": "2005-2016 global generation; Pakistan market introduction recorded in 2013; Vigo Champ era",
+      "pakistan_presence": "PakWheels describes the generation as PKDM and says Vigo Champ introduced in Pakistan in 2013; Indus Motor corporate timeline records Hilux Vigo in 2014.",
+      "body_styles": [
+        "single_cabin",
+        "double_cabin"
+      ],
+      "variants": [
+        "single cabin",
+        "double cabin",
+        "Vigo Champ GX",
+        "Vigo Champ G",
+        "Vigo Champ V"
+      ],
+      "visual_traits": [
+        "distinct pre-Revo Vigo body; do not reuse Revo shell",
+        "Pakistan-market facelift and trim differences need separate photo verification"
+      ],
+      "source_refs": [
+        "https://www.pakwheels.com/new-cars/toyota/hilux/2005-2016/",
+        "https://dps.psx.com.pk/download/document/152024.pdf#page=7"
+      ],
+      "confidence": "high for Pakistan-market generation presence and body-style families; exact facelift-by-year mapping pending"
+    },
+    {
+      "id": "hilux_an120_an130_revo_pkdm",
+      "generation": "8th generation AN120/AN130 family, marketed as Revo",
+      "years": "Pakistan launch November 2016 onward; exact year-specific facelift/trim changes require separate records",
+      "pakistan_presence": "Official Indus Motor annual report records November 2016 launch; PakWheels describes Pakistan-market 8th generation.",
+      "body_styles": [
+        "single_cabin",
+        "double_cabin"
+      ],
+      "double_cabin_variants": [
+        "Hilux E",
+        "Revo G M/T",
+        "Revo G A/T",
+        "Revo V A/T",
+        "Revo Rocco",
+        "Revo GR-S"
+      ],
+      "police_procurement_variants": [
+        "Revo G A/T 4x4 double cabin 2.8L",
+        "Revo V A/T 4x4 double cabin 2.8L"
+      ],
+      "dimensions_mm": {
+        "double_cabin": {
+          "length": 5325,
+          "wheelbase": 3090,
+          "height": 1815,
+          "width_standard": 1800,
+          "width_wide": 1855
+        },
+        "single_cabin_4x2_upspec": {
+          "length": 5335,
+          "wheelbase": 3085,
+          "height": 1690,
+          "width": 1800
+        }
+      },
+      "model_codes": {
+        "double_cabin": {
+          "hilux_e": "GUN126R-DPFLXP",
+          "revo_g_mt": "GUN126R-DPFSXP",
+          "revo_g_at": "GUN126R-DPTSXP",
+          "revo_v_at": "GUN126R-DPTHXP"
+        },
+        "single_cabin_4x2_upspec": "GUN122R-BPMLXP"
+      },
+      "visual_traits": [
+        "Revo has a distinct larger/wider front fascia and body compared with Vigo Champ",
+        "variant-specific grille, headlamp, bumper, wheel, side-step, sports-bar and trim details must be modelled as separate front/rear packages"
+      ],
+      "interior_traits": [
+        "Hilux E and G/V/Rocco/GR-S equipment differ; cabin is not one universal trim",
+        "Revo GR-S has distinctive steering/wheel/trim details; G trims differ from V/Rocco/GR-S"
+      ],
+      "source_refs": [
+        "https://toyota-indus.com/wp-content/uploads/2025/07/Rocco-Brochure.pdf#page=21",
+        "https://toyota-indus.com/hilux-single-cabin/",
+        "https://www.psx.com.pk/psx/files-attachment/?file=INDU-ANNUAL-2017.pdf#page=47",
+        "https://www.pakwheels.com/blog/hands-on-experience-with-the-all-new-toyota-revo/"
+      ],
+      "confidence": "high for listed current official specs and local launch; historical facelift/variant appearance still needs image-by-image validation"
+    }
+  ],
+  "police_visual_evidence": [
+    {
+      "unit": "National Highways & Motorway Police",
+      "vehicle": "Toyota Hilux patrol vehicle",
+      "location": "Murree motorway, Pakistan",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Pakistan_Motorway_Police_Vehicle.jpg",
+      "license": "Creative Commons Attribution-ShareAlike (CC BY-SA), as stated on file page",
+      "author": "Xtreme o7",
+      "date": "2022-01-05",
+      "what_it_confirms": "A Toyota Hilux is used as a Pakistan Motorway Police patrol vehicle in this photographed context.",
+      "what_it_does_not_confirm": "Exact generation, trim, drivetrain, livery specification for all units, or relevance to Gujranwala district police.",
+      "asset_use": "Do not include image in game unless complying with CC BY-SA attribution/share-alike obligations; use as visual observation or create original asset."
+    }
+  ],
+  "modelling_split": [
+    "Separate N140, Vigo AN10 and Revo AN120/AN130 base body meshes; do not morph one generic pickup into all generations.",
+    "For every generation create single-cabin and double-cabin cab/bed geometry as distinct body variants.",
+    "For Revo double cabin create standard-width Hilux E (1800 mm) and wide-body G/V/Rocco/GR-S (1855 mm) geometry; do not merely change wheel offsets.",
+    "Keep police livery, roof lightbar, antenna, radio, grille equipment and accessories as modular unit-specific variants; no universal police conversion.",
+    "Create front/rear facelift packages only when photo evidence verifies the change and exact year range.",
+    "Interior trim, seat layout, steering wheel, dashboard and infotainment equipment must follow exact trim rather than one generic cockpit."
+  ],
+  "not_created": [
+    "3D meshes",
+    "materials",
+    "rigged wheels/suspension",
+    "collision assets",
+    "drivable vehicle scenes",
+    "police conversion meshes"
+  ]
+}
