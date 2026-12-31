@@ -27,6 +27,21 @@
       "claim": "Punjab Police Rules describe mounted police uses including suitable patrol, crowd control and traffic assistance; local district deployment quantity is not stated.",
       "source": "https://www.pakrailwayspolice.gov.pk/SiteImage/Misc/files/Punjab-Police-Rules-I.pdf#page=122",
       "confidence": "official_rules"
+    },
+    {
+      "claim": "Annual procurement lists fabricated single-cabin pickups for Elite; provincial quantities do not establish Gujranwala allocation.",
+      "source": "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+      "confidence": "official_provincial_procurement"
+    },
+    {
+      "claim": "Standing orders specify Elite black uniform articles and black/camel field boots.",
+      "source": "https://punjabpolice.gov.pk/system/files/Standing%20Orders%20Volume%201%20Complete.pdf#page=149",
+      "confidence": "official_standing_order"
+    },
+    {
+      "claim": "Annual report identifies DEU, REU, SOU, Monitoring Branch and Training School; DEU is under CPO/DPO administrative and operational control.",
+      "source": "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Book%202022-23.pdf#page=199",
+      "confidence": "official_annual_report"
     }
   ],
   "operating_model": {
@@ -114,6 +129,20 @@
       ],
       "vehicle_identity": "unit-specific and unresolved",
       "spawn_policy": "manual_registration_only"
+    },
+    {
+      "id": "elite_force_deu",
+      "label": "Punjab Police Elite Force — District Elite Unit",
+      "mobility": "specialist_response_vehicle_or_foot",
+      "jurisdiction_owner": "district_CPO_DPO_operational_control",
+      "supported_incidents": [
+        "elite_specialist_support",
+        "emergency_call",
+        "sensitive_site_security"
+      ],
+      "vehicle_identity": "Provincial procurement records fabricated single-cabin pickups for Elite; exact Gujranwala chassis, batch, allocation and livery are unverified.",
+      "uniform_reference": "Black Elite field uniform in published standing orders; current kit and insignia remain configurable.",
+      "spawn_policy": "manual_registration_only"
     }
   ],
   "incident_types": [
@@ -156,6 +185,16 @@
       "id": "community_assistance",
       "label": "Community Assistance",
       "priority": 1
+    },
+    {
+      "id": "elite_specialist_support",
+      "label": "Elite Specialist Support Request",
+      "priority": 3
+    },
+    {
+      "id": "sensitive_site_security",
+      "label": "Sensitive Site Security Support",
+      "priority": 2
     }
   ],
   "states": [
@@ -169,6 +208,9 @@
     "Haider Force vehicle make/model, uniform and exact staffing are not verified.",
     "Mounted patrol is included because the district plan explicitly mentions it for narrow city streets; no Gujranwala horse count or stable location is asserted.",
     "Dolphin Force historical CB-X 500 inventory is retained separately from 2026 replacement procurement and electric-bike plans.",
-    "This is a gameplay simulation; it does not connect to real emergency services or police systems."
+    "This is a gameplay simulation; it does not connect to real emergency services or police systems.",
+    "Elite Force is a separate specialist formation, not routine district patrol; tasking authority is simplified for gameplay.",
+    "Provincial procurement quantities are not Gujranwala unit counts and must not auto-spawn vehicles.",
+    "No weapon-specific tactics, real operational routes, staffing numbers or live police integrations are represented."
   ]
 }
