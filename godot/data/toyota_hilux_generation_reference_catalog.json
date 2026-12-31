@@ -98,10 +98,11 @@
       "dimensions_mm": {
         "double_cabin": {
           "length": 5325,
-          "wheelbase": 3090,
+          "wheelbase": 3085,
           "height": 1815,
           "width_standard": 1800,
-          "width_wide": 1855
+          "width_wide": 1855,
+          "wheelbase_note": "Toyota Indus Revo brochure lists 3085 mm for Hilux E and Revo G/V double-cabin variants. An earlier research source/catalogue recorded 3090 mm; retain this as a source/variant discrepancy pending exact model-code/year cross-check rather than applying 3090 universally."
         },
         "single_cabin_4x2_upspec": {
           "length": 5335,
@@ -131,7 +132,8 @@
         "https://toyota-indus.com/wp-content/uploads/2025/07/Rocco-Brochure.pdf#page=21",
         "https://toyota-indus.com/hilux-single-cabin/",
         "https://www.psx.com.pk/psx/files-attachment/?file=INDU-ANNUAL-2017.pdf#page=47",
-        "https://www.pakwheels.com/blog/hands-on-experience-with-the-all-new-toyota-revo/"
+        "https://www.pakwheels.com/blog/hands-on-experience-with-the-all-new-toyota-revo/",
+        "https://toyota-indus.com/wp-content/uploads/2022/10/Revo-Brochure.pdf#page=21"
       ],
       "confidence": "high for listed current official specs and local launch; historical facelift/variant appearance still needs image-by-image validation",
       "facelift_evidence": {
@@ -148,7 +150,19 @@
           "https://toyota-indus.com/wp-content/uploads/2022/08/Annual-Report-2021-IMC.pdf#page=61"
         ],
         "confidence": "high for Pakistan refresh timing and listed design changes in Indus Motor report; individual trim fitment and exact production-month cutover need brochure/VIN validation"
-      }
+      },
+      "dimension_discrepancies": [
+        {
+          "field": "double_cabin_wheelbase_mm",
+          "value_a": 3085,
+          "source_a": "Toyota Indus Revo brochure; Hilux E, Revo G M/T, Revo G A/T and Revo V A/T",
+          "source_a_url": "https://toyota-indus.com/wp-content/uploads/2022/10/Revo-Brochure.pdf#page=21",
+          "value_b": 3090,
+          "source_b": "Earlier Toyota Indus Revo Rocco brochure / previous catalogue transcription",
+          "source_b_url": "https://toyota-indus.com/wp-content/uploads/2025/07/Rocco-Brochure.pdf#page=21",
+          "resolution": "Use 3085 mm for the 2022 brochure's named E/G/V variants. Do not force this value onto Rocco/GR-S or all years until their exact model-code sheets are compared."
+        }
+      ]
     }
   ],
   "police_visual_evidence": [
