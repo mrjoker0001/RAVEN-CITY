@@ -8,16 +8,18 @@ class_name GujranwalaGeoJSONWorld
 @export var origin_longitude := 74.18
 @export var road_y := 0.035
 @export var default_building_height := 8.0
-@export var max_features := 12000
+@export var max_features := 4000
 
 var road_material: StandardMaterial3D
 var building_material: StandardMaterial3D
 var park_material: StandardMaterial3D
+var water_material: StandardMaterial3D
 
 func _ready() -> void:
 	road_material = _make_material(Color(0.105, 0.115, 0.12), 0.92)
 	building_material = _make_material(Color(0.66, 0.61, 0.53), 0.88)
 	park_material = _make_material(Color(0.19, 0.34, 0.17), 0.95)
+	water_material = _make_material(Color(0.12, 0.31, 0.39), 0.32)
 	if not FileAccess.file_exists(geojson_path):
 		push_warning("Gujranwala GeoJSON missing. Build/download the GitHub Actions artifact first.")
 		return
@@ -42,6 +44,8 @@ func _ready() -> void:
 			_build_roads(kind, geometry.get("coordinates", []), str(tags.get("highway", "residential")))
 		elif tags.has("building"):
 			_build_buildings(kind, geometry.get("coordinates", []), tags)
+		elif tags.get("natural", "") == "water" or tags.get("landuse", "") == "reservoir":
+			_build_areas(kind, geometry.get("coordinates", []), water_material)
 		elif tags.get("leisure", "") == "park" or tags.get("landuse", "") == "grass":
 			_build_areas(kind, geometry.get("coordinates", []), park_material)
 		processed += 1
@@ -100,12 +104,14 @@ func _build_roads(kind: String, coords: Variant, road_type: String) -> void:
 			b1.y = road_y
 			b2.y = road_y
 			_add_quad(st, a1, b1, b2, a2)
+		st.generate_normals()
 		var mesh := st.commit()
 		if mesh != null:
 			var instance := MeshInstance3D.new()
 			instance.mesh = mesh
 			instance.material_override = road_material
 			add_child(instance)
+			instance.create_trimesh_collision()
 
 func _build_buildings(kind: String, coords: Variant, tags: Dictionary) -> void:
 	var polygons: Array = []
@@ -159,6 +165,7 @@ func _build_buildings(kind: String, coords: Variant, tags: Dictionary) -> void:
 			instance.mesh = mesh
 			instance.material_override = building_material
 			add_child(instance)
+			instance.create_trimesh_collision()
 
 func _build_areas(kind: String, coords: Variant, material: Material) -> void:
 	var polygons: Array = []
