@@ -14,9 +14,13 @@ func _ready() -> void:
     name = "Player"
     _create_character()
     _create_follow_camera()
-    print("RAVEN CITY: player and third-person camera ready")
+    print("RAVEN CITY: independent third-person camera ready")
 
 func _physics_process(delta: float) -> void:
+    # Camera pivot is a sibling of Player, so player turning cannot rotate the camera.
+    if camera_pivot != null:
+        camera_pivot.global_position = global_position + Vector3(0.0, 1.45, 0.0)
+
     var input_vector := joystick_input
     if input_vector.length() < 0.08:
         input_vector = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -34,6 +38,7 @@ func _physics_process(delta: float) -> void:
     else:
         velocity.y = 0.0
 
+    # Turn only the character toward travel direction. Camera yaw remains independent.
     if direction.length() > 0.1:
         rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), 10.0 * delta)
     move_and_slide()
@@ -71,11 +76,12 @@ func _create_character() -> void:
     add_child(head)
 
 func _create_follow_camera() -> void:
+    # Keep camera pivot outside Player's transform hierarchy.
     camera_pivot = Node3D.new()
     camera_pivot.name = "FollowCameraPivot"
-    camera_pivot.position = Vector3(0.0, 1.45, 0.0)
+    get_parent().add_child(camera_pivot)
+    camera_pivot.global_position = global_position + Vector3(0.0, 1.45, 0.0)
     camera_pivot.rotation = Vector3(camera_pitch, camera_yaw, 0.0)
-    add_child(camera_pivot)
 
     follow_camera = Camera3D.new()
     follow_camera.name = "FollowCamera"
