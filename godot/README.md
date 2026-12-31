@@ -62,3 +62,5 @@ The character is a temporary capsule placeholder, not a final human model. Build
 
 
 - Gujranwala Police 2024–25 local support fleet inventory research: `docs/GUJRANWALA_POLICE_LOCAL_SUPPORT_FLEET_RESEARCH_2026-12-31.md`. The district plan lists counts for buses, ambulances, mobile Khidmat Markaz, trucks, lab vehicles, water bowser, tow truck, APC and CD70 motorcycles. Exact chassis/body identities are mostly unknown; no speculative blockouts added.
+
+- Follow-up extraction of Gujranwala Annual Policing Plan 2024–25 vehicle-table continuation adds 345 CG125, 60 CB-X 500, 1 Hyundai Shahzore and 1 Foton Tunland D/C to the local fleet catalogue. Exact batch/year/trim remains unresolved; see local support fleet research addendum.
