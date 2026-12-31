@@ -226,6 +226,13 @@ This is the single source of truth for work already completed, current state, kn
 - Local police livery/equipment and district deployment remain unverified. Primitive blockout only; no steering/drivetrain/suspension/physics, collision rig, LOD, gameplay integration or Godot/Android runtime validation.
 - Script/scene commits: `f4d8f7957a253001327d8a0e3de4c26be1664188`, `255e7b25753a8a220b5340d432ab51945c8c47c1`.
 
+
+### Punjab Police prison van research — Gujranwala
+- Added `docs/PUNJAB_POLICE_PRISON_VAN_GUJRANWALA_RESEARCH_2026-12-31.md` and structured catalogue/spec records. Official Gujranwala Annual Policing Plan 2024–25 records 16 prison vans available and 16 required; make/model/chassis/year are not stated: https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12 .
+- Provincial 2021 reporting records approval for 72 new prison vans and comfort/ventilation retrofits for 300 existing vans; 2024 reporting describes a GPS/tracking upgrade pilot. Neither accessible report identifies the chassis for Gujranwala: https://propakistani.pk/2021/09/24/cm-buzdar-inspects-punjab-polices-new-prison-vans/ ; https://www.thenews.com.pk/print/1240883-igp-inspects-prison-van-equipped-with-modern-facilities .
+- Historical 2010 Sargodha photo metadata identifies an Isuzu NPR Euro I, but it is not evidence of the current Gujranwala fleet. No 3D model was created to avoid inventing the base chassis. Research-only state; need current multi-angle local reference or official technical tender before blockout.
+- Provincial procurement separately identifies Toyota Hiace high-roof 3000cc dual-AC van (Dolphin Lahore) and Hiace high-roof ambulance (SPU); not Gujranwala allocation: https://punjabpolice.gov.pk/system/files/APP.pdf#page=11 .
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
