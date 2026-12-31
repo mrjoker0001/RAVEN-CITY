@@ -32,6 +32,7 @@ def inspect_geojson(path, bbox_values):
     counts, source_datasets, source_licenses = Counter(), Counter(), Counter()
     invalid, bounds, confidence = [], [], []
     empty = centroids_outside_bbox = 0
+    named_division_candidates = []
     bbox = box(*bbox_values)
     for index, feature in enumerate(data.get("features", [])):
         geometry = feature.get("geometry")
