@@ -6,12 +6,15 @@ extends CharacterBody3D
 
 var joystick_input: Vector2 = Vector2.ZERO
 var camera_yaw: float = 0.0
-var camera_pitch: float = -0.18
+var camera_pitch: float = -0.12
 var camera_pivot: Node3D
+var follow_camera: Camera3D
 
 func _ready() -> void:
+    name = "Player"
     _create_character()
     _create_follow_camera()
+    print("RAVEN CITY: player and third-person camera ready")
 
 func _physics_process(delta: float) -> void:
     var input_vector := joystick_input
@@ -19,14 +22,13 @@ func _physics_process(delta: float) -> void:
         input_vector = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 
     var direction := Vector3.ZERO
-    if camera_pivot:
+    if camera_pivot != null:
         direction = camera_pivot.global_basis * Vector3(input_vector.x, 0.0, input_vector.y)
     direction.y = 0.0
     direction = direction.normalized()
 
     velocity.x = move_toward(velocity.x, direction.x * move_speed, acceleration * delta)
     velocity.z = move_toward(velocity.z, direction.z * move_speed, acceleration * delta)
-
     if not is_on_floor():
         velocity.y -= gravity_strength * delta
     else:
@@ -34,7 +36,6 @@ func _physics_process(delta: float) -> void:
 
     if direction.length() > 0.1:
         rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), 10.0 * delta)
-
     move_and_slide()
 
 func _create_character() -> void:
@@ -72,24 +73,21 @@ func _create_character() -> void:
 func _create_follow_camera() -> void:
     camera_pivot = Node3D.new()
     camera_pivot.name = "FollowCameraPivot"
-    camera_pivot.position = Vector3(0.0, 1.55, 0.0)
+    camera_pivot.position = Vector3(0.0, 1.45, 0.0)
     camera_pivot.rotation = Vector3(camera_pitch, camera_yaw, 0.0)
     add_child(camera_pivot)
 
-    var spring_arm := SpringArm3D.new()
-    spring_arm.name = "CameraSpringArm"
-    spring_arm.spring_length = 5.2
-    spring_arm.margin = 0.2
-    camera_pivot.add_child(spring_arm)
-
-    var camera := Camera3D.new()
-    camera.name = "FollowCamera"
-    camera.current = true
-    camera.fov = 72.0
-    spring_arm.add_child(camera)
+    follow_camera = Camera3D.new()
+    follow_camera.name = "FollowCamera"
+    follow_camera.position = Vector3(0.0, 2.1, 6.2)
+    follow_camera.rotation.x = -0.30
+    follow_camera.fov = 72.0
+    camera_pivot.add_child(follow_camera)
+    follow_camera.current = true
+    get_viewport().set_camera_3d(follow_camera)
 
 func rotate_camera(delta_pixels: Vector2) -> void:
     camera_yaw -= delta_pixels.x * 0.006
-    camera_pitch = clamp(camera_pitch - delta_pixels.y * 0.004, -0.85, 0.15)
-    if camera_pivot:
+    camera_pitch = clamp(camera_pitch - delta_pixels.y * 0.004, -0.55, 0.20)
+    if camera_pivot != null:
         camera_pivot.rotation = Vector3(camera_pitch, camera_yaw, 0.0)
