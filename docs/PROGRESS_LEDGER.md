@@ -626,3 +626,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - **Scope warning:** the chunker consumes the existing tiny central-city prototype GeoJSON. Its output is explicitly labelled `prototype_extent_chunked_not_full_city`; this is a streaming/geometry pipeline test, not a full Gujranwala map or an official city boundary. The source bbox remains unchanged.
 - Initial CI verification is pending. No Godot runtime, visual rendering or Android device test is claimed. If CI reveals geometry/topology issues, fix them before integrating chunk loading into the game.
 - Commits: chunker `4ef221bbc3cc87d0bd7ff7ef4dac4e6f0f77ee43`; tests `8dc973b82af29496197ed1f7851ed9252cbd9981`; workflow `6198806fc49e57197840049a9ffec7c7c1600779`.
+
+
+### Chunker integration follow-up — workflow and test corrections (31 December 2026)
+
+- Corrected the existing workflow file to actually include the chunker/test paths, install `shapely` and `pyproj`, execute chunk generation after GeoJSON validation, and upload the generated chunk directory. The earlier workflow edit commit did not change the file contents; the effective workflow integration is commit `4aea5aabf9fb72402d54fee1184bc329d3b3c538`.
+- Strengthened the clipping regression test to assert that polygon holes survive clipping and that every output geometry stays within its own 1 km metric tile after round-trip projection. The hole assertion handles both Polygon and MultiPolygon outputs. Test correction commit: `363c46479e77551960eb4dd649f33ae7285ced2b`.
+- Current branch head should be checked from GitHub before the next task. CI has not yet been observed for these commits, so the full workflow result remains **pending**; do not claim the new tests or artifact generation have passed.
