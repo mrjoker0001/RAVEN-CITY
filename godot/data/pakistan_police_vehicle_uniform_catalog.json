@@ -470,6 +470,46 @@
         "source": "https://sharazicars.pk/buses/hino-gb-price-in-pakistan/",
         "confidence": "third_party discovery lead only; not evidence of police fleet identity"
       }
+    },
+    "isuzu_ftr": {
+      "police_procurement": {
+        "vehicle_class": "Isuzu FTR truck",
+        "allocation": "Anti-Riot / Support Fleet",
+        "source": "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+        "confidence": "high for listed vehicle class; exact FTR variant, body configuration and quantity require source schedule inspection"
+      },
+      "gujranwala_district_inventory_2024_2025": {
+        "trucks_available": 2,
+        "trucks_required": 2,
+        "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+        "note": "District plan says Truck only; does not identify make/model, axle configuration, body builder or local FTR assignment."
+      },
+      "pakistan_market_reference": {
+        "ftr33_4x2": {
+          "engine": "6HH1-S",
+          "displacement_cc": 8226,
+          "output_hp": 200,
+          "source": "https://all.biz/pk-en/isuzu-ftr33-heavy-duty-truck-gvw-18-000-kg-4x2-forward-control-g4909"
+        },
+        "ftr33k_6x2_10_wheeler": {
+          "wheelbase_mm": 4650,
+          "reported_dimensions_mm": {
+            "width": 2400,
+            "height": 2565
+          },
+          "source": "https://all.biz/pk-en/isuzu-ftr33k-6x2-10-wheeler-truck-g85399",
+          "note": "Published overall-length field appears malformed (1400 mm); do not use dimensions for modelling without OEM confirmation."
+        },
+        "manufacturer_family_context": "Pakistan FTR33 4x2 is listed in a sector report as an 8.2L medium/heavy truck family.",
+        "family_context_source": "https://docs.vis.com.pk/docs/TrucksandBusesSector201910.pdf#page=5"
+      },
+      "modelling_decision": "research_only_no_blockout_until_police_purchase_variant_and_body_builder_are_confirmed",
+      "unresolved": [
+        "4x2 rigid vs 6x2 ten-wheeler variant",
+        "police-specific body and equipment fit-out",
+        "Gujranwala truck chassis and body identity",
+        "official OEM dimension sheet for exact year/variant"
+      ]
     }
   }
 }
