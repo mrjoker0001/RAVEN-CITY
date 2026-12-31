@@ -6,6 +6,9 @@ func _ready() -> void:
     _build_environment()
     _build_world()
     _build_player()
+    var city_catalog := GujranwalaCityData.load_catalog()
+    if not city_catalog.is_empty():
+        print(GujranwalaCityData.get_summary(city_catalog))
     print("RAVEN CITY playable character prototype initialized.")
 
 func _material(color: Color, roughness_value: float = 1.0) -> StandardMaterial3D:
