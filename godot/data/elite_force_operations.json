@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "system_id": "punjab_police_elite_force_gameplay",
+  "evidence_scope": "Punjab Police public role descriptions, annual report 2022-23, standing orders and provincial procurement schedule; no verified Gujranwala Elite roster or vehicle allocation",
+  "provenance": [
+    {
+      "claim": "Elite assists district police in specialist high-risk searches, raids and rescue operations.",
+      "source": "https://www.punjabpolice.gov.pk/elitepolice",
+      "confidence": "official_force_description"
+    },
+    {
+      "claim": "DEU, REU, SOU, Monitoring Branch and Elite Training School are listed formations; DEU is under CPO/DPO administrative and operational control.",
+      "source": "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Book%202022-23.pdf#page=199",
+      "confidence": "official_annual_report"
+    },
+    {
+      "claim": "Provincial procurement lists 60 fabricated Toyota single-cabin pickups for Elite and 56 Elite-pattern fabricated single-cabin vehicles.",
+      "source": "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+      "confidence": "official_provincial_procurement"
+    },
+    {
+      "claim": "Standing orders specify black shirt, trousers, socks and cap; field boots black or camel.",
+      "source": "https://punjabpolice.gov.pk/system/files/Standing%20Orders%20Volume%201%20Complete.pdf#page=149",
+      "confidence": "official_standing_order"
+    },
+    {
+      "claim": "2026 reporting describes uniform accessory standardisation while retaining existing unit colours.",
+      "source": "https://propakistani.pk/2026/08/07/punjab-police-to-buy-253000-uniforms-under-new-policy/",
+      "confidence": "reported_policy"
+    }
+  ],
+  "formations": [
+    {
+      "id": "district_elite_unit",
+      "label": "District Elite Unit (DEU)",
+      "scope": "district",
+      "command": "CPO_DPO_administrative_and_operational_control",
+      "gameplay_role": [
+        "specialist_support",
+        "sensitive_site_security",
+        "district_operation_support"
+      ]
+    },
+    {
+      "id": "regional_elite_unit",
+      "label": "Regional Elite Unit (REU)",
+      "scope": "region",
+      "command": "regional_elite_command",
+      "gameplay_role": [
+        "regional_specialist_support"
+      ]
+    },
+    {
+      "id": "special_operations_unit",
+      "label": "Special Operations Unit (SOU)",
+      "scope": "province",
+      "command": "provincial_elite_headquarters",
+      "gameplay_role": [
+        "province_level_specialist_operations"
+      ]
+    },
+    {
+      "id": "monitoring_branch",
+      "label": "Elite Monitoring Branch",
+      "scope": "province",
+      "command": "elite_headquarters",
+      "gameplay_role": [
+        "formation_monitoring",
+        "readiness_reporting"
+      ]
+    },
+    {
+      "id": "elite_training_school",
+      "label": "Elite Police Training School",
+      "scope": "training",
+      "command": "elite_headquarters",
+      "gameplay_role": [
+        "training",
+        "qualification",
+        "refresher_training"
+      ]
+    }
+  ],
+  "operational_model": {
+    "game_dispatch": "District Elite Unit can be requested as specialist support through shared patrol director.",
+    "tasking": "Specialist support is separate from ordinary beat patrol.",
+    "unit_registration": "manual_only",
+    "automatic_spawning": false
+  },
+  "visual_reference": {
+    "uniform_base": "black_shirt_black_trousers_black_socks_black_cap",
+    "field_boot_options": [
+      "black",
+      "camel"
+    ],
+    "badges": "Approved Elite insignia as a separate configurable asset; use original/licensed artwork only.",
+    "protective_kit": "Modular, evidence-led and configurable; no invented universal loadout.",
+    "vehicles": [
+      {
+        "type": "fabricated_single_cabin_pickup",
+        "evidence": "official provincial Elite procurement",
+        "local_assignment": "unverified"
+      },
+      {
+        "type": "double_cabin_pickup",
+        "evidence": "broader police fleet research only",
+        "local_assignment": "unverified"
+      },
+      {
+        "type": "armoured_security_vehicle",
+        "evidence": "general specialist category; exact chassis unverified",
+        "local_assignment": "unverified"
+      }
+    ]
+  },
+  "limitations": [
+    "Provincial procurement quantities are not Gujranwala allocation or runtime spawn counts.",
+    "Current Gujranwala DEU headcount, exact base, daily deployment and current fleet serviceability are not established.",
+    "Uniform references reflect published standing orders; current issued items need visual verification.",
+    "Fictional gameplay only; no real police communications integration."
+  ]
+}
