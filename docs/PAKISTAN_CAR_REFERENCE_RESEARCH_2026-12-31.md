@@ -65,3 +65,24 @@ Expanded `godot/data/pakistan_car_generation_research.json` from 16 to 24 record
 - The Wagon R local and JDM FA body records must never share one exterior mesh. The same principle applies to pre-facelift/facelift Honda City and trim-specific light/wheel differences.
 - Dimensions are useful scale constraints, not sufficient to reconstruct a car. Each production mesh still needs permitted front/rear/left/right/three-quarter/cabin references and silhouette review. No photos or 3D meshes were copied into the game.
 - Structural data only: no Godot runtime, visual mesh or Android performance test was performed in this research pass.
+
+
+## PakWheels visual gallery index — 31 December 2026
+
+Commit `daa8366161a02fd42173ba4dbb25c072e20e59d7` adds `visual_reference_set` records to 8 high-priority generation entries in `godot/data/pakistan_car_generation_research.json`. Each record stores a PakWheels generation overview URL, photo-gallery URL, the gallery's reported view coverage, reported paint colours, missing-angle work and an explicit rights warning.
+
+Indexed galleries and their reported coverage:
+- Mehran 2012-2019: 5 interior/exterior images; front/rear/side profiles — https://www.pakwheels.com/new-cars/suzuki/mehran/photos/
+- Pakistan-local Wagon R 2014-2025: only 1 gallery image; insufficient alone for production modelling — https://www.pakwheels.com/new-cars/suzuki/wagon-r/photos/
+- JDM Wagon R MH34S 2012-2017: 3 images; front/rear/side profiles — https://www.pakwheels.com/new-cars/suzuki/wagon-r/2012-2017/photos/
+- Pakistan Swift RS family 2009-2021: 8 images; front/rear/side profiles — https://www.pakwheels.com/new-cars/suzuki/swift/2009-2021/photos/
+- Honda City GD 2003-2006: 3 images; front/rear/side profiles — https://www.pakwheels.com/new-cars/honda/city/2003-2006/photos/
+- Honda City GD facelift 2006-2009: 5 images; front/rear/side profiles — https://www.pakwheels.com/new-cars/honda/city/2006-2009/photos/
+- Honda City GM2 2009-2021: 8 images; front/rear/side profiles — https://www.pakwheels.com/new-cars/honda/city/2009-2021/photos/
+- Honda Civic FD/Reborn 2006-2012: 4 images; front/rear/side profiles — https://www.pakwheels.com/new-cars/honda/civic/2006-2012/photos/
+
+Gallery page counts/coverage are publisher-reported, not a guarantee of high-resolution or all-angle production references. The GM2 gallery spans several facelift years and cannot alone validate each facelift. Local Wagon R gallery is especially sparse. A separate FA Wagon R image/spec catalogue exists, but the MH34S gallery is not proof every image is the FA trim. Continue with permitted independent references and exact year/trim cross-checks.
+
+**Use policy:** URLs are recorded for research navigation only. Do not copy or package PakWheels photographs, logos or text into the game without permission. Build original meshes from independently permitted references or use commercially licensed assets. No image files or 3D meshes were downloaded or added in this pass.
+
+No playable vehicle was created. No Godot parser/runtime or Android rendering/performance test was performed.
