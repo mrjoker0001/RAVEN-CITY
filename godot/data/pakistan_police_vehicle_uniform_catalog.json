@@ -329,5 +329,20 @@
       "status": "procedural_conversion_blockout_created_runtime_unverified",
       "base_generation": "AN120/AN130 Revo 2021 refresh is a provisional prototype base only; exact photo vehicle year/trim unconfirmed"
     }
+  },
+  "white_single_cab_hilux_dala": {
+    "display_name": "White Police Hilux Dala — single-cab utility pickup",
+    "body_variant": "single_cabin",
+    "scene": "godot/scenes/hilux_single_cab_white_police_dala.tscn",
+    "script": "godot/scripts/hilux_single_cab_white_police_dala.gd",
+    "status": "procedural_single_cab_blockout_created_runtime_unverified",
+    "dimensional_basis_mm": {
+      "length": 5335,
+      "width": 1800,
+      "height": 1690,
+      "wheelbase": 3085
+    },
+    "source": "https://toyota-indus.com/hilux-single-cabin/",
+    "notes": "White single-cab body, open rear utility bed, generic blue police marking, blue beacon and steel cage blockout. Exact police fleet year/trim and Gujranwala configuration remain unverified."
   }
 }
