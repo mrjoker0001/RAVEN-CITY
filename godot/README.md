@@ -53,3 +53,6 @@ The character is a temporary capsule placeholder, not a final human model. Build
 - Punjab Police prison van research: `docs/PUNJAB_POLICE_PRISON_VAN_GUJRANWALA_RESEARCH_2026-12-31.md`. Gujranwala's 2024–25 plan lists 16 available/16 required, but chassis and body generation are unidentified; no inaccurate 3D proxy has been created. See research doc for 2021 procurement, 2024 upgrade and historical Isuzu NPR evidence.
 
 - Toyota Hiace H200 high-roof 3.0L reference blockout: `scenes/toyota_hiace_h200_high_roof_blockout.tscn`, built by `scripts/toyota_hiace_h200_high_roof_blockout.gd`. H200 KDH222R is a dimensioned candidate, not a confirmed Punjab Police procurement chassis or Gujranwala allocation. Scene offers plain van, ambulance and generic police-support preview configurations. Primitive geometry; runtime/Android validation pending.
+
+
+- Punjab Police Hino support-fleet research: `docs/PUNJAB_POLICE_HINO_BUS_COASTER_RESEARCH_2026-12-31.md`. The provincial purchase schedule lists one 17-seat Hino bus and forty 27-seat Hino mini-buses for Anti-Riot Unit; the 2023–24 inventory lists five Hino buses and four Hino Coasters. Chassis/body-builder identities and Gujranwala allocation are not established, so no speculative Hino model has been created.
