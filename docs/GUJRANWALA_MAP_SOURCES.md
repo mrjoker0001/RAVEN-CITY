@@ -267,3 +267,10 @@ The public HMIS metadata now confirms several useful dated layers:
 - Public metadata references: https://ict.urbanunit.gov.pk/web_hmis_v3/MetaData.php and https://ict.urbanunit.gov.pk/web_hmis_v3/metadata.php
 - Important limitation: the metadata proves the layer descriptions and listed coverage, not that vector downloads or commercial reuse are publicly available. The GIS viewer's KML panel is an upload/input tool, not verified source-layer export. Do not scrape undocumented/private endpoints or use the indicator Download column as proof of GIS geometry download.
 - Source research register: docs/GUJRANWALA_IMAGERY_RESEARCH_2026-12-31.md
+
+
+### Urban Unit HMIS MC boundary layer — PLGA 2019 (additional evidence, 31 December 2026)
+- Public HMIS v2 spatial metadata explicitly lists **MC boundary — PLGA 2019** and defines it as city administrative limits under the Local Government Department's Local Government Act 2019: https://ict.urbanunit.gov.pk/web_hmis_v2/public/metadata .
+- HMIS v3 user manual documents the GIS viewer's formal administrative-boundary overlays, including MC (PLGA 2019), plus DHA/Cantonment/WADA special jurisdictions: https://ict.urbanunit.gov.pk/web_hmis_v3/Assets/manuals/user_manual_hmis.pdf (sections 11.2–11.3).
+- This is a stronger source lead for the correct boundary class than built-up extents or City Tehsil geometry. However, metadata/manual documentation does not prove that Gujranwala's polygon is downloadable, identify the actual feature geometry/CRS/accuracy, or grant redistribution rights. The viewer's KML tool is documented as upload of user geometry, not export of the official MC layer.
+- Next: test the documented HMIS viewer's normal UI for selecting Gujranwala and any explicit official-layer download/export control. If none exists, request the Gujranwala MC PLGA 2019 feature, CRS, vintage, accuracy and written commercial-game reuse terms from The Urban Unit/PMU. Do not reverse-engineer private endpoints or draw a substitute boundary and label it official.
