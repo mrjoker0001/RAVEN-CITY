@@ -193,6 +193,14 @@ This is the single source of truth for work already completed, current state, kn
 - All script envelope, wheelbase, wheel radius and track values are provisional visual placeholders; no OEM-dimension claim. Primitive blockout only; no drivetrain, physics, collision rig, LOD, main-game integration or runtime/Android test.
 - Script/scene commits: `56a0f6ddd73b2018e002ce616de5d3eeb3fb7c5b`, `1985586287f1e62d3fb0dd052f6eebc3dff64576`.
 
+
+### Toyota Corolla Altis E170 patrol sedan blockout
+- Added `godot/scripts/corolla_altis_e170_patrol_blockout.gd` and `godot/scenes/corolla_altis_e170_patrol_blockout.tscn`.
+- Pakistan-market brochure dimensions for 1.6L Altis family: 4620 × 1775 × 1475 mm, wheelbase 2700 mm. Source: https://cache3.pakwheels.com/system/brochures/95/original/Corolla_Brochure.pdf?1670851794=#page=25 .
+- 2014 NHMP induction report describes Corolla Altis 1.6 patrol cars with navy-painted body panels, reflective markings, roof lightbar, siren/speaker and fire-extinguisher mounts. Source: https://www.pakwheels.com/blog/inside-motorway-police-toyota-corolla-altis-1-6/ . The blockout includes a schematic NHMP visual module; this is not evidence that Punjab District Police in Gujranwala used the same livery.
+- Punjab Police annual report separately records Corolla Altis 1.6 M/T procurement; this establishes a procurement category, not a matching exterior livery or exact local deployment. Source: https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89 .
+- Script/scene commits: `7fbfa3f6ce267e20c4ff2dc123cd0d99c8e37546`, `7b17ac08d37b083103bb30121eb9ec6a43731e4c`. Primitive blockout only; no vehicle physics, collision rig, LOD, main-game integration, Godot runtime or Android validation.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
