@@ -3,6 +3,7 @@ extends CharacterBody3D
 @export var move_speed: float = 5.0
 @export var acceleration: float = 14.0
 @export var gravity_strength: float = 18.0
+@export var camera_follow_smoothing: float = 8.0
 
 var joystick_input: Vector2 = Vector2.ZERO
 var camera_yaw: float = 0.0
@@ -14,13 +15,16 @@ func _ready() -> void:
     name = "Player"
     _create_character()
     _create_follow_camera()
-    print("RAVEN CITY: independent third-person camera ready")
+    print("RAVEN CITY: smooth third-person follow camera ready")
+
+func _process(delta: float) -> void:
+    # Smoothly follow the player position without inheriting player rotation.
+    if camera_pivot != null:
+        var follow_target := global_position + Vector3(0.0, 1.45, 0.0)
+        var follow_weight := 1.0 - exp(-camera_follow_smoothing * delta)
+        camera_pivot.global_position = camera_pivot.global_position.lerp(follow_target, follow_weight)
 
 func _physics_process(delta: float) -> void:
-    # Camera pivot is a sibling of Player, so player turning cannot rotate the camera.
-    if camera_pivot != null:
-        camera_pivot.global_position = global_position + Vector3(0.0, 1.45, 0.0)
-
     var input_vector := joystick_input
     if input_vector.length() < 0.08:
         input_vector = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -85,8 +89,8 @@ func _create_follow_camera() -> void:
 
     follow_camera = Camera3D.new()
     follow_camera.name = "FollowCamera"
-    follow_camera.position = Vector3(0.0, 2.1, 6.2)
-    follow_camera.rotation.x = -0.30
+    follow_camera.position = Vector3(0.0, 1.7, 5.2)
+    follow_camera.rotation.x = -0.20
     follow_camera.fov = 72.0
     camera_pivot.add_child(follow_camera)
     follow_camera.make_current()
