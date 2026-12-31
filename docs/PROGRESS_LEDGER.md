@@ -209,6 +209,15 @@ This is the single source of truth for work already completed, current state, kn
 - Gujranwala district 2024-25 inventory lists one Toyota Fortuner, but gives no year, trim or livery. Source: https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12 . Keep the local trim unknown; optional lightbar is only a generic preview, not evidence of equipment.
 - Script/scene commits: `3b42269a1208028afa00b9193a49e715b4620ef1`, `0d5e73ac36c7bd7e06105187f615ce98821fab1f`. Primitive blockout only; no vehicle physics, collision rig, LOD, main-game integration, Godot runtime or Android validation.
 
+
+### Suzuki Cultus / Wagon R police fleet blockouts
+- Added shared generator `godot/scripts/suzuki_cultus_wagonr_police_blockout.gd` with separate PKDM Cultus 2017+ VXR and PKDM Wagon R body profiles; added preview scenes `godot/scenes/suzuki_cultus_police_blockout.tscn` and `godot/scenes/suzuki_wagonr_police_blockout.tscn`.
+- Punjab Police 2023-24 annual report records 17 + 21 Suzuki Cultus VXR 998cc procurement entries; the same report's transport inventory (30 June 2024) lists 43 Cultus and 2 Wagon-R. Wagon-R units are in the oldest age band in the table, so this is legacy fleet evidence, not proof of current procurement/serviceability. Sources: https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89 and #page=169.
+- Cultus dimensions: 3600 × 1600 × 1540 mm; wheelbase 2425 mm; front/rear tread 1420/1410 mm; 145 mm ground clearance. Official Suzuki Pakistan sheet: https://suzukipakistan.com/api/media/file/Cultus%20Specification%20Sheet-2.pdf#page=1 .
+- PKDM Wagon R dimensions used: 3600 × 1475 × 1670 mm; wheelbase 2400 mm; front/rear tread 1295/1290 mm; 165 mm ground clearance. Reference: https://fcache1.pakwheels.com/original/4X/4/a/1/4a1e76ad6b696d8434dcf5535be29e1208da2b90.pdf#page=159 and https://www.pakwheels.com/new-cars/suzuki/wagon-r/specifications/ . Japanese-market FA/FX/FZ Wagon R dimensions/body are not substituted.
+- Police livery and fitted emergency equipment for Gujranwala remain unverified; optional lightbar is generic preview only. Primitive geometry, not final sculpted models; no physics/rig/LOD/gameplay integration or Godot/Android runtime test.
+- Script/scene commits: `e636afbee4b50c8f1a9e776de9930b8c4778aab7`, `1499dc89310138eba40b2e4e4e863eb10d08bc4b`, `3825629c5729f48b347ebf49b583d2d6567ae656`.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
