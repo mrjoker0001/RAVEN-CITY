@@ -185,6 +185,14 @@ This is the single source of truth for work already completed, current state, kn
 - Updated asset specification, Hilux generation catalogue and README. Script/scene commits: `7049bd3272fa4b840ab670df4ff664a19b708cd3`, `2f34028f9b4aa627b9707eb6b30d54ac1d504b08`.
 - Static source and JSON structure verification pending after metadata write; Godot import/runtime/Android tests remain pending. Not a final realistic mesh or playable vehicle.
 
+
+### Toyota Hilux Vigo pre-Champ independent blockout
+- Added `godot/scripts/hilux_vigo_pre_champ_blockout.gd` and `godot/scenes/hilux_vigo_pre_champ_blockout.tscn`; independent early Vigo fascia/body package, not a Champ/Revo reskin.
+- Selectable single/double cab, early-Vigo horizontal grille bars, separate headlamp/indicator blocks, bumper, bed/cab and optional generic police preview.
+- Research cross-check: PakWheels generation history describes the 2012 Champ as a front redesign from the A-pillar forward, while a Pakistan parts catalogue separates early 2005–2007 Vigo grille/headlamp parts from later Champ parts. This supports separate fascia packages, but exact Pakistan year/trim mapping remains photo/VIN dependent. Sources: https://www.pakwheels.com/blog/toyota-hilux-through-the-years/ ; https://mrparts.pk/toyota/hilux/2005-2014-vigo-champ/ .
+- All script envelope, wheelbase, wheel radius and track values are provisional visual placeholders; no OEM-dimension claim. Primitive blockout only; no drivetrain, physics, collision rig, LOD, main-game integration or runtime/Android test.
+- Script/scene commits: `56a0f6ddd73b2018e002ce616de5d3eeb3fb7c5b`, `1985586287f1e62d3fb0dd052f6eebc3dff64576`.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
