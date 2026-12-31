@@ -810,3 +810,11 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Attempts to download the UWM-linked HDX GeoJSON ZIP and geoBoundaries API/LFS objects failed in this environment. No actual candidate geometry has been downloaded, hashed or validated.
 - Keep both sources as free acquisition leads only. Neither defines the 2026 PLGA three-Town-Corporation union. Do not expand the tiny OSM prototype bbox or begin full-city extraction.
 - No payment, external contact, main merge, Godot runtime or Android test.
+
+
+### COD-AB direct free GeoJSON route and audit automation (1 January 2027)
+- Identified EduSpatia's direct public ZIP link for Pakistan ADM3 tehsil GeoJSON. Its data page attributes the source to WFP/OCHA COD-AB v01, valid from 9 September 2022, reviewed 27 September 2024; 577 tehsils, EPSG:4326 and CC BY-IGO. This is a historical tehsil reference, not a current PLGA 2025 Town Corporation boundary or legal city extent. Credit WFP/OCHA and state modifications; source page provides the recommended citation.
+- Direct local container download failed, so no source geometry or checksum has yet been inspected locally.
+- Added `tools/audit_pakistan_codab.py` (commit `364db55412c0ec82615bd0048d3f0295e04fe81b`) and `.github/workflows/audit-pakistan-codab.yml` (commit `9f89ea903f2805b73117b08e379d651c7fff9887`). The workflow runs on push, manual dispatch or monthly schedule; downloads the source, hashes and CRC-checks it, validates geometry with Shapely, extracts only Gujranwala parent-district tehsil candidates, and uploads source/report/subset as a 30-day artifact. It does not commit downloaded data.
+- Await workflow result before claiming acquisition success. The candidate remains historical context only; compare its tehsil records against PLGA Gazette and do not use it as the current three-Town-Corporation union or full playable city boundary.
+- No full-city OSM extraction, payment, external contact, main merge, Godot runtime test or Android device test.
