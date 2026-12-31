@@ -55,7 +55,7 @@ func _mesh(node_name: String, mesh_value: Mesh, material: Material, parent: Node
     parent.add_child(instance)
     return instance
 
-func _box(node_name: String, size: Vector3, at: Vector3, material: Material, parent: Node3D = self) -> MeshInstance3D:
+func _box(node_name: String, size: Vector3, at: Vector3, material: Material, parent: Node3D = null) -> MeshInstance3D:
     if parent == null:
         parent = self
     var mesh := BoxMesh.new()
@@ -64,7 +64,7 @@ func _box(node_name: String, size: Vector3, at: Vector3, material: Material, par
     instance.position = at
     return instance
 
-func _sphere(node_name: String, radius: float, at: Vector3, scale_value: Vector3, material: Material, parent: Node3D = self) -> MeshInstance3D:
+func _sphere(node_name: String, radius: float, at: Vector3, scale_value: Vector3, material: Material, parent: Node3D = null) -> MeshInstance3D:
     if parent == null:
         parent = self
     var mesh := SphereMesh.new()
@@ -75,7 +75,7 @@ func _sphere(node_name: String, radius: float, at: Vector3, scale_value: Vector3
     instance.scale = scale_value
     return instance
 
-func _cylinder(node_name: String, radius: float, height: float, at: Vector3, material: Material, parent: Node3D = self, rotate_for_axle: bool = false) -> MeshInstance3D:
+func _cylinder(node_name: String, radius: float, height: float, at: Vector3, material: Material, parent: Node3D = null, rotate_for_axle: bool = false) -> MeshInstance3D:
     if parent == null:
         parent = self
     var mesh := CylinderMesh.new()
@@ -89,7 +89,7 @@ func _cylinder(node_name: String, radius: float, height: float, at: Vector3, mat
         instance.rotation.z = PI * 0.5
     return instance
 
-func _beam(node_name: String, a: Vector3, b: Vector3, radius: float, material: Material, parent: Node3D = self) -> MeshInstance3D:
+func _beam(node_name: String, a: Vector3, b: Vector3, radius: float, material: Material, parent: Node3D = null) -> MeshInstance3D:
     if parent == null:
         parent = self
     var direction := b - a
@@ -154,7 +154,7 @@ func _build_bodywork() -> void:
     _box("SeatPillion", Vector3(0.39, 0.13, 0.34), Vector3(0.0, 1.25, 0.78), dark_mat)
     _box("RearSidePanelLeft", Vector3(0.09, 0.24, 0.46), Vector3(-0.24, 1.08, 0.77), body_mat)
     _box("RearSidePanelRight", Vector3(0.09, 0.24, 0.46), Vector3(0.24, 1.08, 0.77), body_mat)
-    _box("RearMudguard", Vector3(0.34, 0.08, 0.60), Vector3(0.0, 0.82, 0.91), dark_mat)
+    _box("RearMudguard", Vector3(0.34, 0.08, 0.60), Vector3(0.0, 0.82, 0.84), dark_mat)
 
 func _build_controls_and_lights() -> void:
     _beam("Handlebar", Vector3(-0.40, 1.43, -0.49), Vector3(0.40, 1.43, -0.49), 0.022, metal_mat)
