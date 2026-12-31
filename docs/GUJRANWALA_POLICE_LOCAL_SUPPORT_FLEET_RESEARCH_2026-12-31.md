@@ -62,3 +62,17 @@ A full-text extraction of the official district plan exposes the continuation of
 Source: https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12
 
 These are district-specific annual-plan records, not live 2026 counts. The document writes "CB-X 500"; existing Honda CB500X research makes that the likely family, but the exact batch/year remains unverified. The source identifies Hyundai Shahzore and Foton Tunland families but not exact year, generation, trim, engine or police fit-out. CG125 row does not name the manufacturer. No new blockouts were created in this update; existing CB500X work is retained and not duplicated.
+
+
+## Addendum — chassis-generation confidence and dimension references
+### Hyundai Shahzore
+The district table explicitly records one Hyundai Shahzore available and one required. Pakistan-market H-100 specification listings give a reference envelope of 4,750 × 1,690 × 1,930 mm and 2,430 mm wheelbase, with 2.6 L diesel and single-cabin body. Source: https://www.pakwheels.com/new-loaders/hyundai/shehzore/specifications/
+A second listing distinguishes flat-bed and deck/side-wall configurations, but the district record does not tell us which rear body is fitted. These are third-party market specifications, not a verified technical sheet for the actual police vehicle. Exact model year, rear deck, load body and police accessories remain unknown. No blockout created.
+
+### Foton Tunland Double Cabin
+The district table says only "Foton Tunland D/C" (one available). It does not name generation, trim, engine, transmission or model year.
+Official Foton G7 product page lists 5,340 × 1,940 × 1,870 mm and 3,110 mm wheelbase: https://www.fotonmotor.com/product/tunland-g7.html
+Those dimensions are strictly a G7 comparison reference and are NOT assigned to the Gujranwala police vehicle. Tunland has multiple visually distinct generations/series; no local photo or registration evidence currently selects G7, G9 or an older Tunland. No blockout created.
+
+### Decision
+Keep both vehicles as separate district fleet records. Shahzore has a provisional Pakistan H-100 dimensional reference only; Tunland generation remains fully unresolved. Do not promote either to a final 3D model until local front/side/rear references or procurement/registration data identify the actual body.
