@@ -4,7 +4,7 @@
 This is a historical administrative reference only. It must never be promoted
 to the current PLGA 2025 Town Corporation or playable-city boundary.
 """
-import argparse
+import argparse  # audit v2: includes per-feature WGS84 geodesic area and bounds
 import hashlib
 import json
 import re
