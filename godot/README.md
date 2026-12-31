@@ -69,3 +69,9 @@ The character is a temporary capsule placeholder, not a final human model. Build
 
 
 - Police patrol dispatch foundation: `data/pakistan_police_patrol_system.json` and `scripts/police_patrol_director.gd`. Data-driven Dolphin, Haider, Mounted, Foot and Traffic patrol classes; nearest eligible registered-unit dispatch and incident state tracking. No unverified units are auto-spawned. See `docs/GUJRANWALA_POLICE_PATROL_SYSTEM_RESEARCH_2026-12-31.md`. Godot runtime/Android validation pending.
+
+
+## Elite Force specialist support
+- Elite is a separate specialist formation, not routine beat patrol. data/elite_force_operations.json records DEU, REU, SOU, Monitoring Branch and Training School with evidence and uncertainty notes.
+- scripts/elite_force_coordinator.gd bridges manually registered DEU units into the shared PolicePatrolDirector and supports specialist-support requests. No personnel or vehicles auto-spawn; no Gujranwala roster/base/chassis is guessed.
+- Uniform reference follows published Punjab Police standing orders (black base uniform; black/camel field boots). Provincial vehicle evidence includes fabricated single-cabin pickups for Elite only. See docs/PUNJAB_POLICE_ELITE_FORCE_RESEARCH_2026-12-31.md. Godot runtime/Android validation pending.
