@@ -624,13 +624,26 @@
         "vehicle": "Hyundai Shahzore",
         "available": 1,
         "required": 1,
-        "source_note": "Explicit make/model family in district plan; exact model year/body conversion unknown."
+        "source_note": "Explicit make/model family in district plan; exact model year/body conversion unknown.",
+        "dimensions_mm": {
+          "length": 4750,
+          "width": 1690,
+          "height": 1930,
+          "wheelbase": 2430
+        },
+        "dimension_source": "PakWheels Pakistan-market H-100 specification listing; third-party reference, not verified against district police vehicle",
+        "model_year": "unknown",
+        "body_configuration": "single-cabin base; police rear-body/deck conversion unknown"
       },
       {
         "vehicle": "Foton Tunland Double Cabin",
         "available": 1,
         "required": null,
-        "source_note": "Explicit make/model family in district plan; exact generation/trim/engine unknown."
+        "source_note": "Explicit make/model family in district plan; exact generation/trim/engine unknown.",
+        "dimensions_mm": null,
+        "model_year": "unknown",
+        "generation": "unknown; do not assume G7/G9",
+        "note": "Current official G7 dimensions are reference only, not assigned to Gujranwala police unit."
       }
     ],
     "notes": [
@@ -640,7 +653,9 @@
       "The plan lists Toyota Hilux D/C and Vigo D/C separately; retain as separate fleet records.",
       "Continuation rows 17–20 on the same official table add CG125 motorcycles (345), CB-X 500 motorcycles (60), one Hyundai Shahzore and one Foton Tunland Double Cabin.",
       "CB-X 500 is recorded exactly as written in the plan; likely Honda CB500X family based on existing police motorcycle research, but do not claim exact year/batch.",
-      "Hyundai Shahzore and Foton Tunland are now district-specific evidence; exact generation, trim and body fit-out still need visual verification."
+      "Hyundai Shahzore and Foton Tunland are now district-specific evidence; exact generation, trim and body fit-out still need visual verification.",
+      "Hyundai Shahzore H-100 Pakistan-market reference dimensions: 4750×1690×1930 mm, wheelbase 2430 mm (PakWheels third-party listing); not proof of the exact district vehicle year or rear-body configuration.",
+      "Foton Tunland G7 official dimensions 5340×1940×1870 mm, wheelbase 3110 mm, are retained only as a generation comparison reference. District record does not identify G7/G9/older Tunland."
     ]
   }
 }
