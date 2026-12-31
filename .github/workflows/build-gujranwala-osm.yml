@@ -11,6 +11,8 @@ on:
       - 'tools/extract_gujranwala_boundary_candidates.py'
       - 'tools/probe_gujranwala_kartaview.py'
       - 'tools/search_gujranwala_sentinel2.py'
+      - 'tools/chunk_gujranwala_geojson.py'
+      - 'tests/test_gujranwala_metric_chunks.py'
       - 'tests/test_gujranwala_boundary_candidates.py'
       - 'tests/test_gujranwala_kartaview_probe.py'
       - 'tests/test_gujranwala_sentinel2_search.py'
@@ -39,6 +41,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y osmium-tool
           osmium --version
+      - name: Install metric geometry dependencies
+        run: python3 -m pip install --disable-pip-version-check shapely pyproj
       - name: Validate Pakistan world geography manifest
         run: python3 tools/validate_pakistan_world_manifest.py
       - name: Test GIS utilities
@@ -66,6 +70,14 @@ jobs:
         run: python3 tools/build_gujranwala_osm.py
       - name: Validate generated city data
         run: python3 tools/validate_gujranwala_geojson.py
+      - name: Build metric city chunks (prototype extent only)
+        run: >-
+          python3 tools/chunk_gujranwala_geojson.py
+          --input godot/data/generated/gujranwala_core.geojson
+          --metadata godot/data/generated/source_metadata.json
+          --out-dir godot/data/generated/gujranwala_chunks
+          --tile-size-m 1000
+          --epsg 32643
       - name: Upload city data and QA report
         if: always()
         uses: actions/upload-artifact@v4
@@ -75,6 +87,7 @@ jobs:
             godot/data/generated/gujranwala_core.geojson
             godot/data/generated/source_metadata.json
             godot/data/generated/validation_report.json
+            godot/data/generated/gujranwala_chunks/
             godot/data/planning_reference/
             godot/data/research/
           if-no-files-found: warn
