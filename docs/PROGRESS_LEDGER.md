@@ -775,3 +775,12 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Updated `docs/GUJRANWALA_MAP_SOURCES.md` with the PakGeoJSON lead, CC BY 4.0 attribution requirement, validation gates and PBS access caveat. Source-register commit: `b5ff21811f7e80e47b4eba926f8179711749895d`.
 - Zero-budget policy: no paid map products, subscriptions, APIs or external assets; no purchase or external contact made. Next step is to obtain and inspect the free UC GeoJSON, isolate Gujranwala candidates, compare names/counts to the 2025 Gazette and preserve its source licence/attribution.
 - No full-city polygon, full-city OSM extract, Godot runtime test or Android device test is complete. Existing 0.02-degree OSM bbox and 34 chunks remain prototype-only.
+
+
+### Gujranwala-specific free GeoJSON candidate pages (1 January 2027)
+- Follow-up search located PakGeoJSON pages for **Gujranwala City Tehsil** (https://pakgeojson.online/tehsils/gujranwala-city-tehsil) and **Gujranwala District** (https://pakgeojson.online/districts/gujranwala-district). Provider describes downloadable GeoJSON down to UC level and CC BY 4.0 licensing; it is independent, not PBS/Government.
+- These are distinct administrative records and may help identify the city-tehsil/UC hierarchy, but neither page establishes current PLGA 2025 Town Corporation boundaries or the complete playable city extent.
+- Actual GeoJSON download endpoint and feature geometry remain inaccessible/uninspected in this retrieval pass. No file/hash/CRS/topology/feature count is available. Do not treat the page URL as acquired geometry or expand the full-city OSM build.
+- OCHA legacy Pakistan UC archive is explicitly listed as “No License Provided” on its CKAN record; exclude from commercial game data pending explicit licence clarification.
+- Updated `docs/GUJRANWALA_MAP_SOURCES.md` with exact Gujranwala page URLs, separation rules and next validation checks. Commit: `7d1487bc399f6bcd15e4b795e1a86d4ea576f23d`.
+- Zero-budget policy unchanged: no payments, subscriptions, paid APIs, or external contact. No purchase or contact made. No Godot/Android runtime test; existing 34 chunks remain prototype-only.
