@@ -179,3 +179,11 @@ Sources:
 - https://lgcd.punjab.gov.pk/system/files/Gujranwala_8.pdf (2019 Gujranwala demarcation order)
 - https://lgcd.punjab.gov.pk/system/files/Gujranwala_10.pdf (2019 succeeding-local-government chart)
 - https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/02-MC-Gujranwala.pdf (2025 SDZ map; historical/cartographic cross-check only)
+
+
+### KartaView metadata probe — completed with zero sampled results (31 December 2026)
+- GitHub Actions run #34 (ID 53017432588) completed successfully, including the KartaView step and artifact upload.
+- Four points were queried inside only the original 0.02° prototype bbox [74.17,32.15,74.19,32.17]. The report records zero photo features, zero unique sequences and no request errors.
+- Interpretation: no KartaView imagery was returned at those four sample points. This is not a full coverage query and does not establish that imagery is absent from the rest of Gujranwala or all of the prototype bbox.
+- The artifact contains only metadata GeoJSON/report; no images or photo URLs were downloaded. Artifact ID 18350803710, size 13,568,886 bytes, SHA-256 64ba4d7e5434a64ef02e8a8e54ef3713c578d507802a846f89373350d54c30be, expires 30 January 2027.
+- Run: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53017432588
