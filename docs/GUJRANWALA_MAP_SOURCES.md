@@ -248,3 +248,9 @@ Use this catalogue to create a layer-by-layer comparison checklist. The page's p
 5. Game boundary: after the municipal evidence is reconciled, define a separate playable streaming buffer that includes necessary road/canal/rail approaches without changing real-world scale.
 
 No official MC 2019 vector, candidate polygon, audited .poly, full-city OSM extract or Godot Android test has been produced by this evidence update.
+
+### Official data-request contacts (verified 31 December 2026)
+- **Metropolitan Corporation Gujranwala:** the Punjab LG&CD Gujranwala Division directory lists phone **055-9230096** and email **mcg.gujranwala@gmail.com**: https://lgcd.punjab.gov.pk/Gujranwala_Division . This is the most direct municipal contact for requesting the MC 2019 boundary GIS/KML/Shapefile and its metadata/reuse conditions.
+- **PMU-LGCDD / Punjab Spatial Planning Authority:** official contact page lists **(042)-99202313-14**, Shaheen Complex, Egerton Road, Office 605, Lahore, and an email link at https://pmu-lgcdd.gop.pk/contact-us/ . Ask for the GIS/data custodian for the Gujranwala MC 2019 layer in the PSS and the downloadable planning datasets.
+- **LG&CD Department Public Information Officer:** official contact page lists **042-99214320** and **lgcd.dept@gmail.com**: https://lgcd.punjab.gov.pk/contact_us . Use this as an information-request route if the municipal/PMU route does not respond; request the data or a written explanation of access procedure and any fee/licence.
+- These contacts have been recorded for a future request only. No email or phone call has been sent by RAVEN CITY in this session.
