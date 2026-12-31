@@ -130,3 +130,11 @@ This note expands the existing Gujranwala GIS pipeline with independent imagery 
 - Workflow regression suite passed 18/18 tests, including date windows covering the full requested interval without gaps.
 - Artifact: workflow run #31 uploaded `raven-city-gujranwala-osm.zip`, 13,477,358 bytes, GitHub SHA-256 digest `3b307a1456210973b0f6a3a6c43b653ca92d4e18411db787264683f55f1b3eba`.
 - This is a catalogue inventory plus footprints, not raster imagery. The research bbox is not a municipal/playable boundary. Do not infer detailed building or road geometry from 10 m Sentinel-2 pixels.
+
+
+## Additional Urban Unit HMIS boundary evidence — 31 December 2026
+
+- The public HMIS v2 spatial metadata explicitly lists **MC boundary — PLGA 2019**, defining these as city administrative limits under the Local Government Department's Local Government Act 2019: https://ict.urbanunit.gov.pk/web_hmis_v2/public/metadata . The older HMIS public metadata also exposes this same layer description: https://ict.urbanunit.gov.pk/web_hmis/public/metadata .
+- The Urban Unit's HMIS v3 user manual describes the GIS viewer's administrative-boundary overlays, including **MC (PLGA 2019)**, and documents layer controls for province/division, district/tehsil, MC, DHA, Cantonment and WADA. It describes the KML tool as uploading user-supplied geometry, not exporting the official MC layer: https://ict.urbanunit.gov.pk/web_hmis_v3/Assets/manuals/user_manual_hmis.pdf (see sections 11.2–11.3).
+- The v2 metadata confirms that a layer of the correct legal-boundary class exists in the HMIS catalogue. It does **not** establish that Gujranwala's feature can be downloaded, that the layer is current for the exact MC jurisdiction required, or that commercial game redistribution is permitted. No feature geometry, service endpoint, CRS, positional accuracy or reuse permission was obtained in this research pass.
+- Follow-up: use the documented viewer controls to determine whether Gujranwala can be selected and whether an explicit download/export control exists for the selected official MC layer. If not, ask The Urban Unit/PMU for the Gujranwala MC PLGA 2019 geometry, metadata and written game/commercial reuse terms. Do not scrape undocumented endpoints or substitute a drawn KML polygon.
