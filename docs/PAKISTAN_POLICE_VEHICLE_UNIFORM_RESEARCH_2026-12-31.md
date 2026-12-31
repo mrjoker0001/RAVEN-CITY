@@ -49,3 +49,8 @@ It records departments, fleet types, Hilux variants/specification values, motorc
 - Sources: https://lahorepolice.punjab.gov.pk/index.php/force-units ; https://www.pakwheels.com/blog/dolphin-force-will-be-launched-in-rawalpindi-multan-faisalabad-and-gujranwala-as-well/ ; https://www.thenews.com.pk/tns/detail/565726-force-reckon ; https://www.youtube.com/watch?v=VWrVDiCyNvk
 - Modelling decision: use a Honda CB500X 500cc base reference for the Dolphin heavy patrol bike, then verify model year, local trim, livery, emergency equipment and current Gujranwala operational status from local images. Do not infer that every historical bike remains in service or assign an unverified current fleet count.
 - The Anti-Riot 125cc motorcycle make/model remains unknown; no guess added.
+
+### Honda CB500X year-specific modelling references
+- Honda's own history distinguishes the original 2013 model, a 2016 update (LED lighting, taller screen, revised tank/bodywork), a major 2019 redesign (19-inch front wheel, longer travel suspension and new fairing/handlebar), and a 2022 update (Showa USD fork and dual front discs).
+- Sources: https://global.honda/en/newsroom/news/2018/2181106eng.html ; https://hondanews.com/en-US/releases/release-eba6d7f219a846f5a64c1e396d17f50a-2016-cb500x-spec-sheet ; https://hondanews.eu/eu/en/motorcycles/media/pressreleases/155720/2019-honda-cb500x ; https://hondanews.eu/eu/en/motorcycles/media/pressreleases/341954/22ym-honda-cb500x
+- 2016 reporting and the 2018 Pakistan Auto Show video support CB500X as the Dolphin bike, but do not conclusively establish the exact production year/trim of every police unit. Use a 2016-era visual hypothesis for the initial reference only; do not merge 2019/2022 parts into it.
