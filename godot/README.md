@@ -59,3 +59,6 @@ The character is a temporary capsule placeholder, not a final human model. Build
 
 
 - Punjab Police Isuzu FTR support-truck research: `docs/PUNJAB_POLICE_ISUZU_FTR_SUPPORT_TRUCK_RESEARCH_2026-12-31.md`. Provincial Anti-Riot procurement lists Isuzu FTR; Gujranwala 2024–25 plan records two trucks without model identity. FTR33 4x2 and FTR33K 6x2 are kept separate; no speculative police truck blockout has been made.
+
+
+- Gujranwala Police 2024–25 local support fleet inventory research: `docs/GUJRANWALA_POLICE_LOCAL_SUPPORT_FLEET_RESEARCH_2026-12-31.md`. The district plan lists counts for buses, ambulances, mobile Khidmat Markaz, trucks, lab vehicles, water bowser, tow truck, APC and CD70 motorcycles. Exact chassis/body identities are mostly unknown; no speculative blockouts added.
