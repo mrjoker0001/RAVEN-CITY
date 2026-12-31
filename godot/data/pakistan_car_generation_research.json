@@ -1,0 +1,376 @@
+{
+  "project": "RAVEN CITY",
+  "schema_version": 1,
+  "status": "generation_research_seed_not_final_vehicle_specs",
+  "research_date": "2026-12-31",
+  "priority": "Gujranwala high-frequency cars first",
+  "source_policy": "PakWheels for Pakistan-market model/generation discovery and visual observation; manufacturer brochures/spec sheets for dimensions and mechanical data; independent multi-angle references for shape verification.",
+  "model_generation_records": [
+    {
+      "make": "Suzuki",
+      "model": "Alto",
+      "generation": "9th generation JDM",
+      "code": "HA37/HA97 family",
+      "years": "2021-present (JDM generation; verify each Pakistan import year/variant)",
+      "market": "Imported/JDM examples in Pakistan",
+      "dimensions_mm": null,
+      "visual_notes": [
+        "Tall narrow kei hatchback proportions",
+        "Short bonnet and upright cabin",
+        "Generation-specific front fascia and lamp shapes must be modelled from multi-angle references"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/alto/2014-2021/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/alto/",
+      "official_spec_source": null,
+      "confidence": "generation family reference; exact sub-code/trim mapping pending"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Alto",
+      "generation": "8th generation JDM",
+      "code": "HA36",
+      "years": "2014-2021",
+      "market": "Common imported/JDM generation",
+      "dimensions_mm": {
+        "length": 3395,
+        "width": 1475,
+        "height": 1500
+      },
+      "wheelbase_mm": null,
+      "engine_options_cc": [
+        658,
+        660
+      ],
+      "visual_notes": [
+        "Angular compact kei hatch silhouette",
+        "Distinctive headlamp/grille and tailgate design from 8th gen",
+        "Do not merge with Pakistan-assembled 9th-gen shape"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/alto/2014-2021/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/alto/2014-2021/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation page; dimension and trims require exact subvariant check"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Alto",
+      "generation": "7th generation JDM",
+      "code": "HA25S",
+      "years": "2009-2014",
+      "market": "Imported/JDM examples",
+      "dimensions_mm": {
+        "length": 3395,
+        "width": 1475,
+        "height": 1535
+      },
+      "engine_options_cc": [
+        658
+      ],
+      "visual_notes": [
+        "Older rounded upright kei hatch form",
+        "Different front/rear lamp graphics from HA36"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/alto/2009-2014/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/alto/2009-2014/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation page"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Alto",
+      "generation": "6th generation JDM",
+      "code": "HA24S",
+      "years": "2004-2009",
+      "market": "Imported/JDM examples",
+      "dimensions_mm": {
+        "length": 3395,
+        "width": 1475,
+        "height": 1500
+      },
+      "engine_options_cc": [
+        658
+      ],
+      "visual_notes": [
+        "Compact rounded early-2000s kei body",
+        "Distinct headlight, grille and rear lamp layout"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/alto/2004-2009/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/alto/2004-2009/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation page"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Alto",
+      "generation": "Pakistan local 660cc generation",
+      "code": "R06A local-market configuration",
+      "years": "2019 onward (verify current year/trim)",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": {
+        "length": 3395,
+        "width": 1475,
+        "height": 1490
+      },
+      "wheelbase_mm": 2460,
+      "engine_options_cc": [
+        658
+      ],
+      "visual_notes": [
+        "Pakistan-local market front/rear fascia and trim",
+        "Model using official local brochure dimensions",
+        "Do not substitute JDM HA36 exterior"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/alto/specifications/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/alto/",
+      "official_spec_source": "https://suzukipakistan.com/api/media/file/Alto%20Specification%20Sheet.pdf",
+      "confidence": "official Suzuki Pakistan dimension sheet + PakWheels local model page"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Cultus",
+      "generation": "1st Pakistan generation",
+      "code": "Pakistan 2000-2007",
+      "years": "2000-2007",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": {
+        "length": 3845,
+        "width": 1590,
+        "height": 1380
+      },
+      "visual_notes": [
+        "Low rounded hatchback roofline",
+        "Curved side-swept headlamps and small trapezoid grille",
+        "Long rectangular rear lamps",
+        "Variant-specific black/body-colour bumpers and wheel covers"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/cultus/2000-2007/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/cultus/2000-2007/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation page"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Cultus",
+      "generation": "2nd Pakistan generation",
+      "code": "Pakistan 2007-2017",
+      "years": "2007-2017; facelift 2013",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": {
+        "length": 3845,
+        "width": 1590,
+        "height": 1380
+      },
+      "visual_notes": [
+        "Same basic shell across 2007-2017 per PakWheels; facelift details separate",
+        "Curved swept headlights, narrow trapezoid grille with chrome strip",
+        "Long rectangular tail lamps with rectangular inserts",
+        "Dark cabin plastics; facelift and Euro-II trim details"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/cultus/2007-2017/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/cultus/2007-2017/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation page and review"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Cultus",
+      "generation": "3rd Pakistan generation",
+      "code": "Celerio-based local model",
+      "years": "2017 onward",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": {
+        "length": 3600,
+        "width": 1600,
+        "height": 1540
+      },
+      "engine_options_cc": [
+        998
+      ],
+      "visual_notes": [
+        "Taller modern hatchback silhouette; separate body from older 2000-2017 Cultus",
+        "Generation-specific grille, lamps, glasshouse, rear hatch and dashboard"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/cultus/specifications/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/cultus/",
+      "official_spec_source": null,
+      "confidence": "PakWheels current specification page"
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "generation": "7th Pakistan generation",
+      "code": "E100 family",
+      "years": "1993-early 2000s",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": null,
+      "visual_notes": [
+        "Pakistan-market 7th generation; do not replace with global-market E110/E120 silhouette",
+        "Need exact local trim and facelift visual capture"
+      ],
+      "specs_source": "https://www.pakwheels.com/blog/toyota-corolla-turns-60-the-family-sedan-that-outlived-trends/",
+      "visual_source": "https://www.pakwheels.com/new-cars/toyota/corolla/",
+      "official_spec_source": null,
+      "confidence": "PakWheels history source for local generation timeline"
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "generation": "9th Pakistan generation",
+      "code": "E120/E130 local-market family",
+      "years": "2002-2008",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": null,
+      "visual_notes": [
+        "Distinct Pakistan-market body and facelift trims; verify local body against global E120 variants"
+      ],
+      "specs_source": "https://www.pakwheels.com/blog/toyota-corolla-turns-60-the-family-sedan-that-outlived-trends/",
+      "visual_source": "https://www.pakwheels.com/new-cars/toyota/corolla/",
+      "official_spec_source": null,
+      "confidence": "PakWheels local generation timeline"
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "generation": "10th Pakistan generation",
+      "code": "E140",
+      "years": "2008-2014",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": {
+        "length": 4540,
+        "width": 1760,
+        "height": 1480
+      },
+      "wheelbase_mm": 2600,
+      "visual_notes": [
+        "Narrow swept headlamps",
+        "Large rectangular grille and lower intake",
+        "Trapezium swept tail lamps",
+        "Light brown cabin trim; distinguish facelift 2011/2012-era appearance by exact year"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/toyota/corolla/2008-2014/",
+      "visual_source": "https://www.pakwheels.com/new-cars/toyota/corolla/2008-2014/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation page and variant spec page"
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "generation": "11th Pakistan generation",
+      "code": "E170 local market family",
+      "years": "2014 onward (Pakistani production timeline)",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": {
+        "length": 4620,
+        "width": 1775,
+        "height": 1460
+      },
+      "visual_notes": [
+        "Pakistan-market 11th-gen shell, not global 12th-gen Corolla",
+        "Separate pre-facelift and 2017 facelift exterior assets",
+        "Altis/Grande appearance details and wheel options are variant-specific"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/toyota/corolla/specifications/",
+      "visual_source": "https://www.pakwheels.com/new-cars/toyota/corolla/",
+      "official_spec_source": null,
+      "confidence": "PakWheels current local model page and local production timeline"
+    },
+    {
+      "make": "Honda",
+      "model": "Civic",
+      "generation": "8th Pakistan generation",
+      "code": "FD",
+      "years": "2006-2012",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": null,
+      "visual_notes": [
+        "Distinctive 8th-gen low wedge silhouette",
+        "Need local Oriel/VTi and facelift details verified"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/honda/civic/",
+      "visual_source": "https://www.pakwheels.com/new-cars/honda/civic/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation index"
+    },
+    {
+      "make": "Honda",
+      "model": "Civic",
+      "generation": "9th Pakistan generation",
+      "code": "FB",
+      "years": "2012-2016",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": null,
+      "visual_notes": [
+        "Separate exterior generation from FD and FC",
+        "Need exact local trim front/rear reference set"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/honda/civic/",
+      "visual_source": "https://www.pakwheels.com/new-cars/honda/civic/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation index"
+    },
+    {
+      "make": "Honda",
+      "model": "Civic",
+      "generation": "10th Pakistan generation",
+      "code": "FC",
+      "years": "2016-2022",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": null,
+      "visual_notes": [
+        "Long low sedan profile",
+        "Distinctive FC front fascia, rear lamps and cabin; facelift trim must be separated"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/honda/civic/",
+      "visual_source": "https://www.pakwheels.com/new-cars/honda/civic/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation index"
+    },
+    {
+      "make": "Honda",
+      "model": "Civic",
+      "generation": "11th Pakistan generation",
+      "code": "FE",
+      "years": "2022 onward",
+      "market": "Locally assembled Pakistan model",
+      "dimensions_mm": null,
+      "visual_notes": [
+        "Current Pakistan generation launched 2022",
+        "Standard/Oriel/RS share main body but differ in trim and exterior details"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/honda/civic/",
+      "visual_source": "https://www.pakwheels.com/new-cars/honda/civic/",
+      "official_spec_source": null,
+      "confidence": "PakWheels current local page"
+    }
+  ],
+  "required_visual_capture": [
+    "front_orthographic",
+    "rear_orthographic",
+    "left_side_orthographic",
+    "right_side_orthographic",
+    "front_left_three_quarter",
+    "front_right_three_quarter",
+    "rear_left_three_quarter",
+    "rear_right_three_quarter",
+    "roof_and_glasshouse",
+    "dashboard",
+    "front_seats",
+    "rear_seats",
+    "engine_bay_if_relevant",
+    "wheel_and_tyre_closeup",
+    "headlamp_and_tail_lamp_closeup"
+  ],
+  "modelling_quality_gate": [
+    "correct generation and Pakistan-market facelift",
+    "verified overall dimensions and wheelbase",
+    "accurate wheelbase/track/wheel diameter proportions",
+    "silhouette matches all four orthographic views",
+    "headlights, tail lamps, grille, bumpers, mirrors, glass and door seams are distinct geometry/material features",
+    "interior dashboard, seats, steering wheel and trim are modelled, not empty black windows",
+    "PBR materials with realistic roughness/clearcoat/glass and dirt variation",
+    "working wheels, steering, suspension, doors, lights, brake lights and indicators",
+    "LOD/collision/performance budgets and mobile testing",
+    "no unlicensed photos, meshes, badges or trademarks shipped"
+  ],
+  "notes": "Where dimensions are null, research is incomplete. Some year ranges and chassis codes are broad discovery identifiers and require exact local variant verification before final modelling. Do not assume all global variants were sold in Pakistan."
+}
