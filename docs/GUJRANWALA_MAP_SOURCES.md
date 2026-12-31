@@ -254,3 +254,16 @@ No official MC 2019 vector, candidate polygon, audited .poly, full-city OSM extr
 - **PMU-LGCDD / Punjab Spatial Planning Authority:** official contact page lists **(042)-99202313-14**, Shaheen Complex, Egerton Road, Office 605, Lahore, and an email link at https://pmu-lgcdd.gop.pk/contact-us/ . Ask for the GIS/data custodian for the Gujranwala MC 2019 layer in the PSS and the downloadable planning datasets.
 - **LG&CD Department Public Information Officer:** official contact page lists **042-99214320** and **lgcd.dept@gmail.com**: https://lgcd.punjab.gov.pk/contact_us . Use this as an information-request route if the municipal/PMU route does not respond; request the data or a written explanation of access procedure and any fee/licence.
 - These contacts have been recorded for a future request only. No email or phone call has been sent by RAVEN CITY in this session.
+
+
+## Urban Unit HMIS — additional Gujranwala infrastructure layers (31 December 2026)
+
+The public HMIS metadata now confirms several useful dated layers:
+- Built-up 2023-24: satellite-derived urban and rural settlement extents across the province.
+- Urban Expansion: Gujranwala included for 1995, 2005, 2015, 2022 and 2023; described as contiguous built-up extents derived from multi-date high-resolution satellite imagery and manually refined.
+- Water supply lines: Gujranwala included in the 2016-24 layer.
+- Sewerage lines: Gujranwala included in the 2016-24 layer.
+- Railway track (2014-16) and railway station (2015-16) layers are listed in the metadata. Treat these as historical references requiring current-status cross-check, not guaranteed current infrastructure.
+- Public metadata references: https://ict.urbanunit.gov.pk/web_hmis_v3/MetaData.php and https://ict.urbanunit.gov.pk/web_hmis_v3/metadata.php
+- Important limitation: the metadata proves the layer descriptions and listed coverage, not that vector downloads or commercial reuse are publicly available. The GIS viewer's KML panel is an upload/input tool, not verified source-layer export. Do not scrape undocumented/private endpoints or use the indicator Download column as proof of GIS geometry download.
+- Source research register: docs/GUJRANWALA_IMAGERY_RESEARCH_2026-12-31.md
