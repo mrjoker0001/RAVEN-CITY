@@ -56,7 +56,7 @@ func _create_character() -> void:
     body_material.roughness = 0.85
     body_mesh.material_override = body_material
     body_mesh.position.y = 0.9
-    add_child(body_mesh
+    add_child(body_mesh)
 
     var head := MeshInstance3D.new()
     var head_mesh := SphereMesh.new()
