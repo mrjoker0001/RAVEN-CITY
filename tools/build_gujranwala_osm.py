@@ -14,12 +14,11 @@ PBF = Path("/tmp/pakistan-latest.osm.pbf")
 URL = "https://download.geofabrik.de/asia/pakistan-latest.osm.pbf"
 # west,south,east,north: first playable central-city development tile
 BBOX = "74.17,32.15,74.19,32.17"
-FILTER = Path("/tmp/gujranwala-filter.txt")
-FILTER.write_text("\n".join([
-    "w/highway", "a/building", "a/leisure", "a/landuse", "a/natural",
-    "w/waterway", "w/railway", "n/amenity", "nw/shop", "n/tourism",
-    "n/historic", "n/leisure"
-]) + "\n", encoding="utf-8")
+FILTER_EXPRESSIONS = [
+    "nwr/highway", "nwr/building", "nwr/leisure", "nwr/landuse",
+    "nwr/natural", "nwr/waterway", "nwr/railway", "n/amenity",
+    "nw/shop", "n/tourism", "n/historic"
+]
 
 def run(*args):
     subprocess.run(args, check=True)
@@ -30,9 +29,8 @@ print("Clipping the central-city development tile...")
 run("osmium", "extract", "--bbox", BBOX, "--strategy", "complete_ways",
     "-o", "/tmp/gujranwala-tile.osm.pbf", str(PBF), "--overwrite")
 print("Filtering useful city features...")
-run("osmium", "tags-filter", "--expressions", str(FILTER),
-    "-o", "/tmp/gujranwala-features.osm.pbf", "--overwrite",
-    "/tmp/gujranwala-tile.osm.pbf")
+run("osmium", "tags-filter", "-o", "/tmp/gujranwala-features.osm.pbf",
+    "--overwrite", "/tmp/gujranwala-tile.osm.pbf", *FILTER_EXPRESSIONS)
 print("Exporting GeoJSON...")
 geojson = OUT / "gujranwala_core.geojson"
 run("osmium", "export", "/tmp/gujranwala-features.osm.pbf",
@@ -46,5 +44,9 @@ meta = {
     "source_url": "https://www.openstreetmap.org/copyright"
 }
 (OUT / "source_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-count = sum(1 for _ in open(geojson, encoding="utf-8"))
-print(f"GeoJSON ready: {geojson} ({count} lines)")
+with geojson.open(encoding="utf-8") as stream:
+    data = json.load(stream)
+feature_count = len(data.get("features", []))
+if feature_count == 0:
+    raise RuntimeError("OSM export produced zero GeoJSON features; refusing empty artifact.")
+print(f"GeoJSON ready: {geojson} ({feature_count} features)")
