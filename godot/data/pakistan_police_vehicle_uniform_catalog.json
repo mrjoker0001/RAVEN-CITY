@@ -35,13 +35,27 @@
         "https://tribune.com.pk/story/2622719/police-uniform-accessories-standardised"
       ],
       "confidence": "high for recorded types; local allocation and livery unverified",
-      "vehicle_note": "Punjab Police procurement separately records Corolla Altis 1.6 M/T, but no source here establishes that its livery matches the 2014 NHMP Corolla. Keep district-police appearance separate until Gujranwala-specific evidence is found. Gujranwala district 2024-25 inventory records one Toyota Fortuner, but does not specify model year, GR-S/Sigma4 trim, livery or assignment; Punjab-wide 2023-24 procurement separately lists Fortuner GR-S 2.8L diesel and Fortuner Sigma4 2.8L diesel. Do not assume the local unit is either specific trim without field evidence.",
+      "vehicle_note": "Punjab Police procurement separately records Corolla Altis 1.6 M/T, but no source here establishes that its livery matches the 2014 NHMP Corolla. Keep district-police appearance separate until Gujranwala-specific evidence is found. Gujranwala district 2024-25 inventory records one Toyota Fortuner, but does not specify model year, GR-S/Sigma4 trim, livery or assignment; Punjab-wide 2023-24 procurement separately lists Fortuner GR-S 2.8L diesel and Fortuner Sigma4 2.8L diesel. Do not assume the local unit is either specific trim without field evidence. Punjab Police 2023-24 annual report records 17 + 21 Suzuki Cultus VXR 998cc procurements; fleet inventory as of 30 June 2024 lists 43 Cultus and 2 Wagon-R. The Wagon-R units appear in the oldest age band in the table, so treat it as legacy inventory, not a new current procurement. Neither entry confirms current Gujranwala deployment or exact livery.",
       "fortuner_blockout_status": {
         "state": "dimensioned_primitive_visual_blockout_created_not_runtime_tested",
         "script": "godot/scripts/fortuner_grs_sigma4_police_blockout.gd",
         "scene": "godot/scenes/fortuner_grs_sigma4_police_blockout.tscn",
         "local_evidence": "Gujranwala district 2024-25 inventory: one Toyota Fortuner; exact trim/year unknown.",
         "variants": "Punjab Police procurement records GR-S 2.8L diesel and Sigma4 2.8L diesel. Preview provides both schematic fascia options, not a local deployment claim."
+      },
+      "small_car_blockout_status": {
+        "cultus": {
+          "state": "dimensioned_primitive_blockout_created_runtime_unverified",
+          "script": "godot/scripts/suzuki_cultus_wagonr_police_blockout.gd",
+          "scene": "godot/scenes/suzuki_cultus_police_blockout.tscn",
+          "source": "Punjab Police 2023-24 procurement + transport inventory; local district allocation and livery unverified."
+        },
+        "wagon_r": {
+          "state": "dimensioned_primitive_blockout_created_runtime_unverified",
+          "script": "godot/scripts/suzuki_cultus_wagonr_police_blockout.gd",
+          "scene": "godot/scenes/suzuki_wagonr_police_blockout.tscn",
+          "source": "Punjab Police transport inventory as at 30 June 2024: 2 vehicles, both in oldest age band. Treat as legacy fleet; current serviceability unknown."
+        }
       }
     },
     {
