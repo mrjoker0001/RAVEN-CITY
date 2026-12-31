@@ -47,3 +47,72 @@ For every target district, collect multiple views: street-level forward view, bo
 
 ## First playable area
 Prioritize a connected slice around GT Road / Civil Lines / Old Town, then connect Model Town and Satellite Town. Add Gulshan-e-Iqbal Park, railway station, Clock Tower and the old-city gates as recognizable anchors. Extend toward Peoples Colony, DC Colony, Rahwali, Chan Da Qila and Eminabad in later chunks.
+
+ 
+## Expanded research watchlist (31 December 2026)
+
+### Official / planning / geographic references
+- Punjab Local Government & Community Development PMU, Gujranwala land-use and zoning plan portal: https://pmu-lgcdd.gop.pk/gujranwala/
+  - Use district land-use classification maps and urban-block maps to cross-check residential, commercial, industrial and settlement patterns. Confirm map coverage/date before treating any boundary as current.
+- The Urban Unit, Gujranwala Regional Development Plan project page: https://www.urbanunit.gov.pk/projects/Index/1
+  - Covers regional connectivity, agriculture, industry, water/sewerage, solid waste, environment and socio-economic planning.
+- The Urban Unit, Gujranwala Regional Development Plan (2021): https://urbanunit.gov.pk/Download/publications/Files/13/2021/Regional%20Developmenet%20Plan%20of%20Gujranwala.pdf
+  - Useful maps include regional road hierarchy, railways, land-use/industry distribution and settlements. Planning context only, not a substitute for current street geometry.
+- The Urban Unit, Gujranwala City Biodiversity Action Plan (2025): https://urbanunit.gov.pk/Download/publications/Files/27/2025/Gujranwala-CBAP-KA20082025.pdf
+  - Useful for municipal boundary context, road labels, canal plantation corridors, green belts, parks and water bodies.
+- GWMC, Integrated Solid Waste Management Master Plan: https://gwmc.com.pk/media/downloads/iswm-master-plan-in-gujranwala-volume-01.pdf
+  - Useful for city/peri-urban context, settlements, roads, railway, canals and distributaries. Treat its map date and scale as historical planning evidence.
+- Geofabrik Pakistan OpenStreetMap extract: https://download.geofabrik.de/asia/pakistan/
+  - Record the actual extract timestamp used for every build; do not assume today's data is present in an older artifact.
+- OpenStreetMap copyright and attribution: https://www.openstreetmap.org/copyright
+  - Preserve attribution and assess ODbL obligations for distributed derived databases.
+
+### Street-level / creator research references
+These are observational references for layout, street furniture, shopfronts, vehicles and atmosphere. They are NOT reusable game textures/assets unless the rights holder grants permission.
+- Jahangir Vlogs — Peoples Colony → GT Road → Satellite Town Market rainy bike ride: https://www.youtube.com/watch?v=50-DeCti_ZQ
+- Jahangir Vlogs — Palm City via Eminabad Road drive and related route videos: https://place.tube/channel/UCPAJ8Cf7YvNjl4mUOkPvpLQ
+- Roaming Around City — Wapda Town to Khiali city drive (handle shown as @RoamingAroundCity): https://natokhd.com/video/wapda-town-to-khiali-gujranwala-live-city-drive-%D9%88%D8%A7%D9%BE%DA%88%D8%A7-%D9%B9%D8%A7%D8%A4%D9%86-%D8%B3%DB%92-%DA%A9%DA%BE%DB%8C%D8%A7%D9%84%DB%8C-%D8%AA%DA%A9/Z99hs0Vbb8I
+- Avenue Walker — Kacha Fatomand, main chowk, vegetable/fish/dry-fruit markets and sweet shops (28 Nov 2026): https://place.tube/video/lULIhZ-mYeI
+- Avenue Walker — Sialkoti Gate, Phatak Gate, Old Gujranwala, traditional bazaars and bike market (recorded 10 June 2026): https://www.youtube.com/watch?v=GgDFMtaMAhg
+- Avenue Walker — Tehsil Road bike-repair market and old streets (recorded 26 Sep 2026): https://www.youtube.com/watch?v=A3hceV64rN4
+- Avenue Walker — Fareed Town and Chicher Wala neighbourhood walk (12 Dec 2026): https://place.tube/video/C_TD2bK0U0k
+- Avenue Walker — Deep Inside Gujranwala Old Town (5 Dec 2026): https://place.tube/video/nonoIv2SFwU
+- Explore pk — Gujranwala aerial/drone tour and named modern landmarks: https://www.youtube.com/watch?v=HNt7QHD-QII
+- MR.WALKER — Faisal Road 4K walking tour: https://flybyfeed.com/video/aSHdTnu0Q4
+- Existing local reference — Satellite Town Market / Dhullay Chowk: https://www.youtube.com/watch?v=UBJfevBwJiY
+- Existing local reference — Gujranwala city tour / mass-transit construction: https://www.youtube.com/watch?v=mThrXmUoRC8
+
+### Research interpretation rules
+1. A vlog is a time-stamped sample of one route and camera path, not a complete or authoritative city map. Cross-check locations against OSM and official planning sources.
+2. Record creator, exact URL, recording date (if stated), route/places, camera type, weather/time and observed details. If recording date is unknown, mark it unknown; do not substitute upload date.
+3. Use drone footage for broad block/landmark relationships; walking footage for facade/shopfront/signage/sidewalk details; driving footage for road widths, medians, junctions and traffic flow.
+4. Never infer exact dimensions, hidden street connections, building interiors or current construction status from a single video. Mark uncertain items for verification.
+5. Do not model private homes as identifiable replicas. Use aggregated facade patterns or permissioned references; avoid retaining identifiable bystanders, vehicle plates or private details.
+6. Recreate assets from observations; do not rip video frames, music, logos, textures or creator footage into the game without permission/licensing.
+
+## Data confidence and change control
+Every mapped feature or asset should carry provenance metadata in the source dataset or companion manifest:
+- `source_id`, `source_name`, `source_url`, `source_license`
+- `observed_or_updated_at` (date/time where known)
+- `confidence`: verified / corroborated / provisional / fictional
+- `geometry_status`: source geometry / manually corrected / artist-authored
+- `notes` and `review_required`
+
+Confidence meanings:
+- **Verified:** supported by current authoritative data or multiple independent, consistent references.
+- **Corroborated:** supported by two or more credible sources, but not directly field-verified.
+- **Provisional:** plausible evidence exists, but location/shape/date needs checking.
+- **Fictional:** intentionally invented for gameplay; never present it as a real-world feature.
+
+Keep source datasets separate from artist-authored assets. Never overwrite source geometry silently. Store edits as explicit corrections with reason/date. Keep a dated source manifest for every generated city build so it can be reproduced.
+
+## Production focus and acceptance gates
+1. **Geographic truth first:** obtain a current OSM extract, expand beyond the tiny prototype rectangle only after confirming a sensible Gujranwala urban boundary, and include surrounding context for road/canal/rail links.
+2. **Map validation:** verify coordinate reference, scale, north orientation, road connectivity, railway/canal alignment, building-footprint placement and named POIs against planning maps and independent references.
+3. **Playable central slice:** prioritize a connected GT Road / Civil Lines / Old Town area. Do not call the city map complete while only a 0.02° x 0.02° prototype tile is imported.
+4. **Visual dressing:** use original Pakistani building kits and locally grounded street props after base geometry is correct. OSM footprints do not provide photorealistic facades.
+5. **Mobile performance:** split into district chunks; use LODs, instancing/batching, simplified collision and distance-based NPC/traffic simulation. Measure on the target Android device before raising density.
+6. **Quality reporting:** every milestone reports geographic coverage, source dates, feature counts, known gaps, import/build status, device-test status and next blocker. Never report an untested build as working.
+
+## Current known blocker (31 December 2026)
+GitHub Actions OSM builder run #3, attempt 2, completed with failure in about seven seconds and exposed no job steps in the returned job record. This does not prove the Python/GIS script itself failed. The generated GeoJSON artifact remains unconfirmed. Investigate runner/workflow failure and obtain a successful artifact before claiming the map has been imported or validated.
