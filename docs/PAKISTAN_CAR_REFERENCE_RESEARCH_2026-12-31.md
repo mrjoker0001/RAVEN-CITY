@@ -48,3 +48,20 @@ Prioritize common local traffic before rare luxury imports: Suzuki Alto/Mehran/C
 - Exact generations, trims, body dimensions and visual references are pending.
 - No car photographs, 3D meshes, brands or badges have been copied into the game.
 - Godot parsing/runtime and Android performance are untested.
+
+
+## Generation research expansion — 31 December 2026
+
+Expanded `godot/data/pakistan_car_generation_research.json` from 16 to 24 records (commit `b3229262a8ee1541ed24ffa751a8463a01fe3bb1`). New records:
+- Suzuki Mehran Pakistan-local model (800cc; 3300 x 1405 x 1410 mm; 2175 mm wheelbase) — PakWheels specification source.
+- Suzuki Wagon R Pakistan-local 1000cc body and separate Japanese FA-series 660cc import body. These are deliberately separate silhouettes; local dimensions 3600 x 1475 x 1670 mm / 2400 mm wheelbase, JDM reference 3395 x 1475 x 1640 mm / 2425 mm wheelbase.
+- Suzuki Swift Pakistan-local RS413/M13A-based generation seed (2010-era local body) with brochure dimensions 3755 x 1690 x 1525 mm and 2390 mm wheelbase; year/trim mapping still needs reconciliation.
+- Honda City GD pre-facelift (2003-2006), GD facelift (2006-2009), and GM2 local-market generation (2009-2021) with source-specific dimensions.
+- Honda Civic FD/Reborn (2006-2012), including 4540 x 1755 x 1435 mm and 2700 mm wheelbase.
+
+### Evidence and modelling caveats
+- Primary discovery/spec references are PakWheels generation/specification pages; Suzuki Swift 2018 brochure provides a separate dimensions reference.
+- PakWheels pages sometimes label a global/JDM generation differently from the Pakistan-local assembly timeline. The JSON records therefore preserve market context and confidence notes rather than asserting all chassis/year mappings as final.
+- The Wagon R local and JDM FA body records must never share one exterior mesh. The same principle applies to pre-facelift/facelift Honda City and trim-specific light/wheel differences.
+- Dimensions are useful scale constraints, not sufficient to reconstruct a car. Each production mesh still needs permitted front/rear/left/right/three-quarter/cabin references and silhouette review. No photos or 3D meshes were copied into the game.
+- Structural data only: no Godot runtime, visual mesh or Android performance test was performed in this research pass.
