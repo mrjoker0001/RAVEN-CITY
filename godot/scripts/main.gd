@@ -22,6 +22,7 @@ func _ready() -> void:
     if not car_generation_research.is_empty():
         print(PakistanCarReferenceData.get_generation_summary(car_generation_research))
     _build_police_patrol_director()
+    _build_elite_force_coordinator()
     print("RAVEN CITY playable character prototype initialized.")
 
 func _material(color: Color, roughness_value: float = 1.0) -> StandardMaterial3D:
@@ -222,3 +223,10 @@ func _build_police_patrol_director() -> void:
     director.set_script(load("res://scripts/police_patrol_director.gd"))
     add_child(director)
     print("RAVEN CITY: district police patrol dispatch foundation attached.")
+
+func _build_elite_force_coordinator() -> void:
+    var coordinator := Node.new()
+    coordinator.name = "EliteForceCoordinator"
+    coordinator.set_script(load("res://scripts/elite_force_coordinator.gd"))
+    add_child(coordinator)
+    print("RAVEN CITY: Elite Force specialist support coordinator attached.")
