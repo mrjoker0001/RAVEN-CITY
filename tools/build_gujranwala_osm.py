@@ -26,6 +26,14 @@ FILTER_EXPRESSIONS = [
     "nwr/shop", "nwr/tourism", "nwr/historic", "nwr/public_transport"
 ]
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def run(*args):
     subprocess.run(args, check=True)
 
@@ -53,7 +61,7 @@ def polygon_bounds(poly_path):
 
 print("Downloading Geofabrik Pakistan OSM extract...")
 urllib.request.urlretrieve(URL, PBF)
-pbf_sha256 = hashlib.sha256(PBF.read_bytes()).hexdigest()
+pbf_sha256 = sha256_file(PBF)
 pbf_bytes = PBF.stat().st_size
 retrieved_at = datetime.now(timezone.utc).isoformat()
 print("Clipping the selected Gujranwala extent...")
@@ -108,7 +116,7 @@ meta = {
     "tag_filter_expressions": FILTER_EXPRESSIONS,
     "retrieved_at_utc": retrieved_at,
     "source_snapshot": {"file": PBF.name, "bytes": pbf_bytes, "sha256": pbf_sha256},
-    "generated_geojson": {"file": geojson.name, "sha256": hashlib.sha256(geojson.read_bytes()).hexdigest()}
+    "generated_geojson": {"file": geojson.name, "sha256": sha256_file(geojson)}
 }
 (OUT / "source_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 with geojson.open(encoding="utf-8") as stream:
