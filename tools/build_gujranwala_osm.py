@@ -4,15 +4,22 @@
 The rectangle is a development tile around the central city, NOT an official
 municipal boundary. OSM data is ODbL; retain attribution in game credits.
 """
-import hashlib, json, os, subprocess, urllib.request
+import hashlib, json, os, subprocess
 from datetime import datetime, timezone
 from pathlib import Path
+from osm_extract_download import download_osm_pbf
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "godot" / "data" / "generated"
 OUT.mkdir(parents=True, exist_ok=True)
 PBF = Path("/tmp/pakistan-latest.osm.pbf")
 URL = "https://download.geofabrik.de/asia/pakistan-latest.osm.pbf"
+BBBIKE_URL = "https://data.bbbike.org/osm/pbf/region/asia/pakistan.osm.pbf"
+SOURCE_URLS = [
+    value.strip() for value in os.environ.get(
+        "GUJRANWALA_OSM_PBF_URLS", f"{URL};{BBBIKE_URL}"
+    ).split(";") if value.strip()
+]
 # The default remains the original tiny test tile until a reviewed boundary
 # polygon is supplied. Never silently treat this rectangle as the full city.
 BBOX = os.environ.get("GUJRANWALA_OSM_BBOX", "74.17,32.15,74.19,32.17")
@@ -59,8 +66,8 @@ def polygon_bounds(poly_path):
     ]
 
 
-print("Downloading Geofabrik Pakistan OSM extract...")
-urllib.request.urlretrieve(URL, PBF)
+print("Downloading Pakistan OSM extract (Geofabrik first, BBBike fallback)...")
+download_info = download_osm_pbf(SOURCE_URLS, PBF)
 pbf_sha256 = sha256_file(PBF)
 pbf_bytes = PBF.stat().st_size
 retrieved_at = datetime.now(timezone.utc).isoformat()
@@ -112,10 +119,11 @@ meta = {
     "source": "© OpenStreetMap contributors",
     "license": "Open Database License (ODbL) 1.0",
     "source_url": "https://www.openstreetmap.org/copyright",
-    "extract_source_url": URL,
+    "extract_source_url": download_info["source_url"],
+    "source_provider": download_info["provider"],
     "tag_filter_expressions": FILTER_EXPRESSIONS,
     "retrieved_at_utc": retrieved_at,
-    "source_snapshot": {"file": PBF.name, "bytes": pbf_bytes, "sha256": pbf_sha256},
+    "source_snapshot": {"file": PBF.name, "bytes": pbf_bytes, "sha256": pbf_sha256, "provider": download_info["provider"]},
     "generated_geojson": {"file": geojson.name, "sha256": sha256_file(geojson)}
 }
 (OUT / "source_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
