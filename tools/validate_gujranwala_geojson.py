@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate the generated Gujranwala OSM GeoJSON before it becomes an artifact."""
+import hashlib
 import json
 import math
 import sys
@@ -26,6 +27,13 @@ try:
     metadata = json.loads(METADATA.read_text(encoding="utf-8"))
 except (OSError, json.JSONDecodeError) as exc:
     fail(f"Could not read generated data: {exc}")
+
+expected_digest = (metadata.get("generated_geojson") or {}).get("sha256")
+if not isinstance(expected_digest, str) or len(expected_digest) != 64:
+    fail("source_metadata.json must contain generated_geojson.sha256.")
+actual_digest = hashlib.sha256(GEOJSON.read_bytes()).hexdigest()
+if actual_digest != expected_digest:
+    fail("GeoJSON SHA-256 does not match source_metadata.json; artifact may be stale or modified.")
 
 if data.get("type") != "FeatureCollection":
     fail("GeoJSON root must be a FeatureCollection.")
@@ -109,7 +117,10 @@ report = {
     "source": metadata.get("source"),
     "license": metadata.get("license"),
     "source_url": metadata.get("source_url"),
-    "validation_note": "Structural GeoJSON validation only; does not prove geographic accuracy or complete city coverage."
+    "geojson_sha256": actual_digest,
+    "source_snapshot_sha256": (metadata.get("source_snapshot") or {}).get("sha256"),
+    "retrieved_at_utc": metadata.get("retrieved_at_utc"),
+    "validation_note": "Structural and artifact-integrity validation only; does not prove geographic accuracy or complete city coverage."
 }
 REPORT.write_text(json.dumps(report, indent=2), encoding="utf-8")
 print(json.dumps(report, indent=2))
