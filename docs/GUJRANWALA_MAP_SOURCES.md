@@ -431,8 +431,27 @@ The Gazette identifies three distinct urban local areas:
 ### Pakistan COD-AB direct GeoJSON acquisition route and automated audit (1 January 2027)
 - Found a direct public GeoJSON ZIP download on EduSpatia's Pakistan administrative-boundaries data page: https://eduspatia.com/media/datalibrary/PAK_admin_boundaries/download/PAK_ADM3_tehsils_geojson.zip . The page identifies the dataset as WFP/OCHA COD-AB v01, valid from 9 September 2022 and reviewed 27 September 2024; it lists 577 ADM3 tehsils, WGS 84 / EPSG:4326, and CC BY-IGO. It provides a source credit: World Food Programme (WFP) and OCHA, Pakistan - Subnational Administrative Boundaries (COD-AB), version v01, valid from 9 September 2022, HDX dataset cod-ab-pak. Sources: https://eduspatia.com/knowledge-centre/data-library/administrative-boundaries/pakistan/ and https://data.humdata.org/dataset/cod-ab-pak .
 - This is a public third-party mirror/download route for the WFP/OCHA source, not a current PLGA municipal boundary and not a legal description of the city. The source date means later-created tehsils or boundary changes may not be present.
-- Local container download attempt from this environment failed; therefore no file, hash, feature count, Gujranwala subset or topology has yet been inspected locally.
+- Initial local container download failed, but a GitHub Actions runner later acquired and audited the same public ZIP successfully; see the audit result below.
 - Added `tools/audit_pakistan_codab.py` to validate ZIP CRC, inspect GeoJSON FeatureCollections, count geometry types, record bounds/invalid geometries/property keys, and extract features whose parent district is Gujranwala. It fails closed if no GeoJSON layer or no Gujranwala parent-district match is found. The script explicitly labels output as historical tehsil reference only.
 - Added `.github/workflows/audit-pakistan-codab.yml`, triggered by changes to the acquisition workflow/script, manual dispatch or monthly schedule. It downloads the free archive, records SHA-256, installs Shapely, runs the audit and uploads the original archive plus report/subset as a 30-day GitHub Actions artifact; no source data is committed automatically.
 - Source attribution/conditions: credit WFP and OCHA, link the CC BY-IGO licence, state any changes (e.g. district-only extraction), and do not imply endorsement. Keep original source archive unchanged in the artifact.
 - Next gate: inspect successful workflow artifact and confirm the Gujranwala tehsil names, P-codes, polygon validity, bounds and CRS. Compare as historical tehsil context only against Gazette's three 2026 Town Corporations. Still require current revenue-estate/Town Corporation geometry before defining the city playable extent.
+
+
+### COD-AB tehsil archive acquired and audited successfully (1 January 2027)
+- GitHub Actions run: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53024172268 — completed success. Source ZIP downloaded from EduSpatia and audited; artifact ID 18353843631. A labelled district-only extract and metadata were committed to this branch.
+- Original ZIP: 3,902,350 bytes; SHA-256 `ecbea7cdd6a4775c3f22d6948446c3120c58cd16c03347b403abe691c88263fc`. ZIP CRC test passed.
+- Source layer `PAK_ADM3_tehsils.geojson`: 577 features; 568 Polygon + 9 MultiPolygon; zero empty geometries and zero invalid geometries under Shapely validity checks. WGS84 GeoJSON bounds: [60.8785974, 23.6946831, 77.8339671, 37.0894239]. Properties include ADM0–ADM3 names/P-codes, source area, centres and validity metadata.
+- Gujranwala parent-district selection returned four ADM3 features:
+  - Gujranwala — PK60901; source/geodesic area 862.88730752 / 862.887308 km²; bounds [73.9519402, 31.9751593, 74.4225752, 32.3297634].
+  - Kamoke — PK60902; 675.7256635 / 675.725647 km²; bounds [74.0841687, 31.8206082, 74.5588012, 32.1700821].
+  - Nowshera Virkan — PK60903; 876.24412359 / 876.244150 km²; bounds [73.7937725, 31.8209199, 74.1765383, 32.1806365].
+  - Wazirabad — PK60904; 1204.97576009 / 1204.975755 km²; bounds [73.6764192, 32.1386083, 74.2341640, 32.5562575].
+- All four selected geometries passed Shapely validity checks; geodesic areas computed with WGS84 ellipsoid agree with source area_sqkm to rounding precision.
+- Committed files:
+  - `godot/data/reference/historical/gujranwala_codab_tehsil_context.geojson` — four historical tehsil polygons only.
+  - `godot/data/reference/historical/gujranwala_codab_tehsil_context_metadata.json` — source hash, source vintage, licence, geometry QA, four P-codes, areas and bounds.
+  - `godot/data/reference/historical/README.md` — WFP/OCHA attribution and strict use limitations.
+- This layer is historical COD-AB v01 (valid from 2022-09-09; reviewed 2024-09-27), not current PLGA 2025 Khiali/Aroop/Peoples Town Corporation geometry, not a legal city boundary and not the full playable city footprint. Keep it as low-detail historical administrative context only.
+- Workflow utility/script and workflow now include geodesic area/bounds reporting and automatic commit of the labelled extract to the working branch. The workflow's source ZIP and report remain in a 30-day artifact.
+- Next: compare the historical Gujranwala tehsil polygon and P-codes with the 2026 Gazette's 115 UC / 66 revenue-estate records only as a cross-check. Continue seeking authenticated current Town Corporation/revenue-estate vectors. Do not use this layer to expand full-city OSM extraction.
