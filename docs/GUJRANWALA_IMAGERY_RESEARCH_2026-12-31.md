@@ -16,10 +16,11 @@ This note expands the existing Gujranwala GIS pipeline with independent imagery 
 ### The Urban Unit — HMIS spatial layers and urban expansion
 - Public HMIS metadata: https://ict.urbanunit.gov.pk/web_hmis_v3/MetaData.php
 - Public GIS viewer: https://ict.urbanunit.gov.pk/web_hmis_v3/gis.php
-- The Urban Unit metadata describes multi-date high-resolution satellite-image-derived urban expansion for Gujranwala, including historical years and a 2023 layer in its wider Punjab city set. It says urban extents were algorithmically mapped and manually refined.
-- This is a particularly useful independent cross-check for built-up growth and urban edge. It is **not** a substitute for MC 2019 legal boundary, street centerlines or building footprints.
-- The viewer's visible KML function is described in the user manual as KML upload for a user's own boundary/site; do not mistake it for a bulk export of the Urban Unit's official layers.
-- No downloadable Gujranwala vector/raster layer, API endpoint, or commercial redistribution permission has been verified in this research pass. Next acquisition route: inspect the public viewer's documented downloads/API and request the exact Gujranwala urban-expansion layer, metadata, CRS, vintage, resolution and reuse terms from The Urban Unit if no documented download is offered.
+- The public metadata confirms a 2023-24 satellite-derived built-up layer (urban and rural settlements); multi-date urban-expansion layers for Gujranwala for 1995, 2005, 2015, 2022 and 2023; water-supply networks covering Gujranwala (2016-24); sewerage layers covering Gujranwala (2016-24); and railway track/station layers (2014-16 / 2015-16). These vintages differ and must be displayed as historical/dated infrastructure, not assumed current.
+- Urban expansion is described as contiguous built-up extent extracted from multi-date high-resolution satellite images and manually refined. It is an urban-growth evidence layer, **not** the MC 2019 legal boundary, street centerlines or individual building footprints.
+- The GIS viewer lists Satellite, Streets, Highways, Open Street and Open Topo basemaps. Its Spatial Explorer KML widget explicitly asks the user to upload a WGS84 KML input; do not mistake that tool for an export of the viewer's official layers.
+- The HMIS indicator page has a Download column for tabular indicators, but that does not prove that GIS layer geometry is available for bulk download. No public vector download URL, WMS/WMTS/FeatureServer endpoint, direct Gujranwala layer file or commercial redistribution permission has been verified in this research pass.
+- Next acquisition route: inspect only documented viewer download controls and public metadata; request the specific Gujranwala built-up, urban-expansion, water-supply and sewerage datasets, CRS, vintage, accuracy, metadata and commercial-game reuse terms from The Urban Unit if no documented GIS download is offered.
 
 ### OpenAerialMap
 - Platform/browser entry: https://openaerialmap.org/
@@ -28,22 +29,26 @@ This note expands the existing Gujranwala GIS pipeline with independent imagery 
 
 ## 2. Street-level imagery candidates
 
+### KartaView
+- Platform: https://kartaview.org/
+- Photo API documentation: https://kartaview.org/doc/photos
+- Sequence documentation: https://kartaview.org/doc/sequences
+- FAQ / API access and rate limits: https://kartaview.org/doc/faq
+- Public photo lookup accepts WGS84 latitude/longitude and zoom level and returns photo/sequence metadata including capture date, heading, sequence ID and photo location. KartaView documentation says public endpoints generally do not require authentication; its FAQ documents a 100 requests/hour unauthenticated limit (higher limits require a token).
+- KartaView states contributed imagery is made available under CC BY-SA 4.0. Verify current platform terms and per-item attribution before any reuse.
+- Actual Gujranwala sequence coverage, recency and density have **not** been verified. A direct API request from the current research environment was inaccessible, so no zero-coverage or positive-coverage conclusion is justified.
+- Added `tools/probe_gujranwala_kartaview.py`: an explicit-bbox, conservative rate-limited metadata probe. It samples a bounded grid (default max 8 requests, 36.5 seconds between requests), deduplicates photo metadata into GeoJSON points, and writes a provenance/report JSON. It deliberately does not download photo files or copy image URLs into the output.
+- Added `tests/test_gujranwala_kartaview_probe.py` for bbox validation, request-budget sampling, coordinate validation and metadata-only output. Tests are committed but not yet executed in a functioning CI runner.
+- Do not run against a speculative district-wide bbox. First supply a reviewed city/playable-area extent, then probe a small set of samples and expand only within the documented API request budget.
+
 ### Mapillary
-- Platform and overview: https://www.mapillary.com/
+- Platform: https://www.mapillary.com/
 - Official introduction: https://help.mapillary.com/hc/en-us/articles/115001770269-An-Introduction-to-Mapillary
 - Official CC-BY-SA explanation: https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data
 - Mapillary documents crowdsourced, geotagged street-level imagery and derived map-feature data; images are shared under CC-BY-SA, with attribution requirements. It offers API/GIS workflows and face/plate blurring.
 - The OpenStreetMap Gujranwala locality page links to Mapillary as a possible local imagery source: https://wiki.openstreetmap.org/wiki/Gujranwala
 - Actual Gujranwala image/sequence coverage, recency and density were **not** verified in this pass. Check coverage at city scale before relying on it. Keep image metadata (image ID, contributor, capture date, GPS/heading, licence and attribution) if any images are used.
 - Derived feature metadata may have separate reuse conditions; do not assume that all Mapillary website tiles, logos, videos or interface graphics are included in the image licence.
-
-### KartaView
-- Platform: https://kartaview.org/
-- API/photo documentation: https://kartaview.org/doc/photos
-- Open imagery and licence notes: https://kartaview.org/landing/open-imagery
-- KartaView describes a public street-level imagery platform with nearby-photo/sequence discovery and CC-BY-SA licensing for contributed imagery.
-- The public Gujranwala OSM locality page also links to KartaView. However, actual Gujranwala coverage was not confirmed: a nearby-photo API lookup could not be retrieved in this research environment. Do not infer coverage from the platform's global availability.
-- Next: query the official map/API by Gujranwala coordinates in a functioning GIS/network environment, then record only sequences that actually exist, their timestamps, direction and licence.
 
 ## 3. Aerial/drone observation sources
 
@@ -80,6 +85,7 @@ This note expands the existing Gujranwala GIS pipeline with independent imagery 
 8. Every accepted imagery layer must have a reproducible source manifest and checksum where the source file can lawfully be retained.
 
 ## 6. Research status and next technical actions
-- Confirmed sources: Sentinel-2 open data terms; Urban Unit's Gujranwala urban-expansion metadata; two named Explore PK aerial tours; three Gujranwala Pexels aerial assets; Mapillary and KartaView platform/licence documentation.
+- Confirmed metadata/source descriptions: Sentinel-2 open data terms; Urban Unit 2023-24 built-up layer, Gujranwala urban expansion (1995/2005/2015/2022/2023), water supply and sewerage networks, historical railway layers; KartaView public API schema/rate-limit and CC BY-SA 4.0 platform documentation; two named Explore PK aerial tours; three Gujranwala Pexels aerial assets.
 - Not confirmed: actual Gujranwala Mapillary/KartaView sequence coverage; OpenAerialMap Gujranwala imagery footprint; direct downloadable Urban Unit imagery/vector; rights to reuse any YouTube video frames; Survey of Pakistan clearance/registration requirements for this particular game's map workflow.
-- Next: build a source-coverage matrix for Gujranwala; verify street-imagery sequences by coordinate; inspect Urban Unit download/API options without scraping private endpoints; acquire Sentinel-2 scenes with metadata; then fuse observations with the existing OSM importer and official boundary evidence. Do not change the existing tiny prototype bbox until a reviewed city-scale polygon is acquired and audited.
+- The KartaView probe script and tests are committed, but no API coverage report has been generated because the current web environment cannot retrieve the API and no reviewed city-scale bbox has been acquired.
+- Next: obtain/verify the MC or game playable-area polygon; run the bounded KartaView metadata probe over that reviewed extent; inspect Urban Unit's documented layer-download/API route and reuse terms; acquire cloud-filtered Sentinel-2 scenes with metadata; then fuse permitted observations with the existing OSM importer. Do not change the existing tiny prototype bbox until a reviewed city-scale polygon is audited.
