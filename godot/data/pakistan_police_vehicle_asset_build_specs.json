@@ -256,6 +256,46 @@
     "No hybrid assembly of different facelift years.",
     "Vehicle has working wheel steering, suspension travel, collision and stable centre of mass.",
     "LOD transitions preserve silhouette at Android target distances.",
-    "Godot import and Android runtime test recorded before marking playable."
-  ]
+    "Godot import and Android runtime test recorded before marking playable.",
+    "Validate both single-cab and double-cab police Hilux body variants against local fleet photographs before assigning exact Gujranwala livery."
+  ],
+  "white_single_cab_police_dala": {
+    "id": "hilux_single_cab_white_police_dala",
+    "display_name": "White single-cab police Hilux Dala",
+    "status": "procedural_single_cab_blockout_created_runtime_unverified",
+    "dimensions_mm": {
+      "length": 5335,
+      "width": 1800,
+      "height": 1690,
+      "wheelbase": 3085
+    },
+    "source_basis": "Toyota Indus Hilux single-cabin 4x2 UPSPEC published dimensions; model code GUN122R-BPMLXP. These are civilian dimensional references, not proof of exact police trim.",
+    "files": {
+      "script": "godot/scripts/hilux_single_cab_white_police_dala.gd",
+      "scene": "godot/scenes/hilux_single_cab_white_police_dala.tscn"
+    },
+    "features": [
+      "single-cab cabin geometry",
+      "open utility cargo bed",
+      "white body",
+      "generic blue POLICE side stripe and door text",
+      "blue roof beacon placeholder",
+      "rear steel security cage blockout"
+    ],
+    "provisional_fields": [
+      "wheel radius",
+      "wheel track",
+      "front fascia trim",
+      "exact police cage geometry",
+      "local livery and beacon fitment"
+    ],
+    "limitations": [
+      "primitive geometry only; no production body sculpt or detailed interior",
+      "rear cage is visual bars only, not collision-tested or occupant-ready",
+      "exact Gujranwala fleet generation/trim/livery remains unverified",
+      "no drivetrain, suspension, steering, vehicle physics or LODs",
+      "not wired into main gameplay scene",
+      "Godot import/runtime and Android tests not performed"
+    ]
+  }
 }
