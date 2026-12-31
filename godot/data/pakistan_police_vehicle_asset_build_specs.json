@@ -629,6 +629,24 @@
       "implementation_status": {
         "state": "research_only_no_3d_asset_created"
       }
+    },
+    {
+      "id": "gujranwala_police_local_support_fleet_research",
+      "display_name": "Gujranwala Police local support fleet — water bowser, ambulance, bus, mobile khidmat markaz, tow truck, APC and laboratory vehicles",
+      "status": "district_inventory_categories_verified_chassis_and_body_unverified",
+      "evidence": "Gujranwala Annual Policing Plan 2024-25 provides available/required counts for the listed vehicle classes. Most chassis/body identities are not stated.",
+      "dimensions_mm": null,
+      "modelling_rules": [
+        "Keep water bowser separate from water-cannon vehicle.",
+        "Do not infer ambulance/bus/lab-van chassis from vehicle class alone.",
+        "Tow truck and APC appear as required but unavailable in the dated plan; treat as planned/needed categories, not confirmed active fleet.",
+        "Mobile Khidmat Markaz base van and fit-out require local photographs or technical tender.",
+        "Do not use this 2024-25 snapshot as live 2026 allocation."
+      ],
+      "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+      "implementation_status": {
+        "state": "research_only_no_new_3d_assets_created"
+      }
     }
   ],
   "validation_gates": [
