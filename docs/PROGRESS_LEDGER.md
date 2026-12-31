@@ -469,3 +469,17 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Re-fetched both new files from GitHub. Structural presence checks passed for parser, ring closure, hole containment, bounds reporting and CLI; documentation includes the official-source leads.
 - Important limitation: the new tool is a structural sanity check, not legal/current boundary certification or a full topology validator. It does not detect all self-intersections/overlaps. No candidate polygon has been run through it, and no full-city OSM extract has been built. Existing prototype bbox remains unchanged.
 - Next: obtain an actual vector MC boundary or officially supplied KML/KMZ layer; verify exact layer name, version/date, reuse terms and SHA-256; reconcile it against the planning references; only then create and audit the .poly and run the existing OSM builder.
+
+
+## Continuation — official Gujranwala KMZ polygon candidate extraction (31 December 2026)
+
+- Re-fetched current branch head, canonical ledger, existing KMZ inspector and GIS workflow before continuing. Branch head at start: `cbff528f0aa100f912da983e24b5096f90e827d7`.
+- Public-source review clarified that PMU-LGCDD publishes a distinct MC Gujranwala SDZ PDF and a District Gujranwala KMZ. The MC SDZ plan legend distinguishes MC Boundary 2013, MC Boundary 2019, PUSP Boundary and Urban Growth Boundary; it records the MC Gujranwala plan notification date as 29 April 2024. Punjab LG&CD's administrative map separately depicts existing Municipal Corporation and proposed Metropolitan Corporation extents. These concepts must not be conflated.
+- Added `tools/extract_gujranwala_boundary_candidates.py`: standard-library KMZ/KML utility extracting every polygon placemark, preserving folder hierarchy, names, description excerpt, holes and multipolygons. It writes a GeoJSON candidate inventory plus a provenance manifest with source archive SHA-256. Every feature is explicitly marked unreviewed; no candidate is selected automatically.
+- Added `tests/test_gujranwala_boundary_candidates.py` with two tests covering extraction of named/foldered polygon with a hole and rejection of an unclosed ring.
+- Added `docs/GUJRANWALA_KMZ_POLYGON_CANDIDATES_2026-12-31.md` with direct official source links, boundary distinctions and review gates.
+- Updated `.github/workflows/build-gujranwala-osm.yml` path triggers and added the candidate extractor unit-test step before KMZ acquisition.
+- GitHub commits: extractor `c9328a83edb75e930cc41f71b5ae68959354f5a6`; documentation `01b004c1c28400d1e301a6a5590fc8844234baf7`; tests `9e8498b52141ed05e2e7781422a55137adf33a64`; workflow `537abe40aeba5c55934e51dbdf7dfdc9d3e5ae79`.
+- Re-fetched extractor, test, documentation and workflow from GitHub. Structural checks confirmed polygon/multipolygon and hole handling, no-auto-selection marker, source hash, two test cases and workflow test step.
+- Not yet runtime executed: CI runner has previously failed at job initialization; no successful unit-test run is claimed. The official KMZ download also failed in the current development environment, so no real candidate polygons have been extracted or selected. Current prototype bbox remains unchanged; no full-city GeoJSON is claimed.
+- Next: get a functioning CI/download path, run the new extractor and existing inspector against the official district KMZ, inspect exact named candidates and extents, reconcile MC 2019 against the notified SDZ plan, then audit only the reviewed candidate polygon before full-city OSM extraction.
