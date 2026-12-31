@@ -88,6 +88,7 @@ func _build_world() -> void:
 
     _add_buildings()
     _add_trees()
+    _add_demo_doorway()
 
 func _add_buildings() -> void:
     var building_colors: Array[Color] = [
@@ -171,3 +172,38 @@ func _build_geographic_city() -> void:
     city.name = "GujranwalaGeoJSONCity"
     city.set_script(city_script)
     add_child(city)
+
+func _add_demo_doorway() -> void:
+    # Temporary interaction test rig in the fallback prototype scene only.
+    # Real mapped buildings will receive door anchors from the frontage system.
+    var doorway := Node3D.new()
+    doorway.name = "DoorInteractionTestRig"
+    doorway.position = Vector3(-3.0, 0.0, 8.0)
+    add_child(doorway)
+
+    var frame_material := _material(Color(0.70, 0.63, 0.51), 0.9)
+    for side in [-1.0, 1.0]:
+        var post := MeshInstance3D.new()
+        var post_mesh := BoxMesh.new()
+        post_mesh.size = Vector3(0.22, 2.5, 0.28)
+        post.mesh = post_mesh
+        post.material_override = frame_material
+        post.position = Vector3(side * 0.62, 1.25, 0.0)
+        doorway.add_child(post)
+
+    var lintel := MeshInstance3D.new()
+    var lintel_mesh := BoxMesh.new()
+    lintel_mesh.size = Vector3(1.46, 0.24, 0.3)
+    lintel.mesh = lintel_mesh
+    lintel.material_override = frame_material
+    lintel.position = Vector3(0.0, 2.52, 0.0)
+    doorway.add_child(lintel)
+
+    var door := Node3D.new()
+    door.name = "DemoFrontDoor"
+    door.set_script(load("res://scripts/door_interactable.gd"))
+    door.set("building_id", "prototype_house_001")
+    door.set("door_id", "front_door_001")
+    door.set("prompt_text", "TAP TO OPEN")
+    doorway.add_child(door)
+    print("RAVEN CITY: temporary door interaction test rig created.")
