@@ -300,3 +300,35 @@ Official references:
 - The artifact contains an empty metadata GeoJSON and a coverage report with the request parameters, timestamp, zero counts and limitations. No photo files or image URLs were downloaded.
 - Artifact ID 18350803710; size 13,568,886 bytes; SHA-256 64ba4d7e5434a64ef02e8a8e54ef3713c578d507802a846f89373350d54c30be; expires 30 January 2027.
 - Run URL: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53017432588
+
+
+## Current PLGA 2025 Gujranwala demarcation — Gazette and corrigendum (31 December 2026)
+
+### Legal source discovered
+- LG&CD's official **Demarcation Notifications Under PLGA 2025** index lists Gujranwala: https://lgcd.punjab.gov.pk/node/889 .
+- The Gujranwala order is **SOR(LG)5-1/2026(Gujranwala)** dated **2 March 2026**, published as **Punjab Gazette Notification 35 of 2026** on **4 March 2026**, under sections 6(1) and 8 of the Punjab Local Government Act 2025.
+- A Gazette-formatted copy with the Punjab Gazette masthead, notification number and full order text was retrieved from this mirror: https://therealtimeofficial.com/wp-content/uploads/2026/07/Demarcation-Notification-under-PLGA-2025-GUJRAWALA_Revised.pdf . This is a mirror, not an official LG&CD-hosted PDF. The official index confirms Gujranwala is listed, but its direct linked file could not be independently resolved in this pass. Obtain an authenticated official copy before legal reliance.
+- A corrigendum dated **25 March 2026**, published in the Punjab Gazette on **30 March 2026**, corrects selected revenue-estate populations and the totals for Khiali Town, Aroop Town and Peoples Town. The mirrored PDF includes the corrigendum on its final pages. The machine-readable transcription uses corrected values, not the original March 4 figures.
+- Machine-readable research transcription: `godot/data/gujranwala_plga_2025_demarcation.json`. Tests: `tests/test_gujranwala_plga_2025.py`. The dataset is a Gazette text transcription only; it contains no coordinates, CRS or boundary polygons.
+
+### Three Town Corporations for Gujranwala city
+The Gazette identifies three distinct urban local areas:
+- **Town Corporation Khiali Town** — 19 revenue estates, 42 Union Councils, corrected Gazette population total 1,039,575.
+- **Town Corporation Aroop Town** — 25 revenue estates, 38 Union Councils, corrected Gazette population total 945,186.
+- **Town Corporation Peoples Town** — 22 revenue estates, 35 Union Councils, corrected Gazette population total 918,911.
+- Combined Gazette totals: 66 revenue-estate entries, 115 Union Councils and 2,903,672 population. Do not assign a population reference year unless confirmed from the authenticated notification/data source.
+- The same District Gujranwala order separately names Municipal Corporation Kamoke, Municipal Committees Qila Dedar Singh, Nowshera Virkan, Tatlay Aali, Sadhoki, Nokhar and Wahndo, plus Tehsil Councils Nowshera Virkan, Gujranwala Sadar and Kamoke. These are district-level local-government units, not all part of Gujranwala's continuous urban city footprint.
+
+### Important mapping interpretation
+- The current legal framework is not one single "Metropolitan Corporation Gujranwala" polygon by default. The three Town Corporation revenue-estate groupings are separate local areas under the PLGA 2025 order.
+- For RAVEN CITY, keep each Town Corporation as a separate legal administrative layer. A combined playable city/urban agglomeration may be derived only after the actual estate and Town Corporation geometries are obtained and checked for contiguity, gaps, enclaves and special jurisdictions.
+- Do not assume the three local areas are one contiguous polygon, and do not use their population sum as a city-area or boundary substitute.
+- Cantonment / special jurisdictions, historical MC 2019 boundary, established built-up area, 2015 JICA city/peri-urban outlines and game streaming buffer must remain separate layers.
+- The 2015 JICA/GWMC location map remains useful historic context for GT Road/N-5, railway, Upper Chenab Canal, Lohianwala Distributary and surrounding settlements, but is not a current legal boundary: https://gwmc.com.pk/media/downloads/iswm-master-plan-in-gujranwala-volume-01.pdf .
+
+### Geometry acquisition status
+- The Gazette lists complete revenue estates and populations but does not supply a polygon, map geometry, CRS, coordinate accuracy or GIS download link.
+- The official LG&CD division-wise demarcation maps index is available at https://lgcd.punjab.gov.pk/node/605 . A Gujranwala-specific 2025 map/vector has not yet been acquired or verified from that page.
+- Next: request the authenticated 2026 Gazette notification and official revenue-estate/Town Corporation boundaries (SHP/GeoPackage/GeoJSON/KML), including source cadastral identifiers, CRS, accuracy, version and commercial redistribution terms. Request 2019 MC geometry separately as historical comparison.
+- Until geometry is obtained, keep the current OSM bbox prototype unchanged; do not expand to the 3-Town-Corporation footprint based only on estate names.
+
