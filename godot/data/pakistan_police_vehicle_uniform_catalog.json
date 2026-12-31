@@ -62,6 +62,26 @@
         "script": "godot/scripts/suzuki_mehran_police_blockout.gd",
         "scene": "godot/scenes/suzuki_mehran_police_blockout.tscn",
         "source": "Punjab Police 2023-24 transport inventory: 4 Mehran cars at 30 June 2024; local district assignment and livery unverified."
+      },
+      "gujranwala_prison_van_evidence": {
+        "available": 16,
+        "required": 16,
+        "shortage": 0,
+        "reference_year": "2024-2025",
+        "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+        "confidence": "high for district-reported category count; no make/model/year/body-builder information",
+        "model_identity": "unknown",
+        "note": "Do not infer Isuzu NPR or another chassis from historic province-wide photos."
+      },
+      "prison_van_modernisation": {
+        "provincial_2021_procurement": "72 new prison vans approved; amenities retrofit for 300 existing vans reported.",
+        "reported_features": [
+          "separate ventilation/exhaust fans for detainees and police staff",
+          "improved seating"
+        ],
+        "source": "https://propakistani.pk/2021/09/24/cm-buzdar-inspects-punjab-polices-new-prison-vans/",
+        "provincial_2024_upgrade": "Pilot upgrade with GPS/tracking and modern technology described; district rollout status and chassis identity not confirmed.",
+        "source_2024": "https://www.thenews.com.pk/print/1240883-igp-inspects-prison-van-equipped-with-modern-facilities"
       }
     },
     {
@@ -379,5 +399,20 @@
     },
     "source": "https://toyota-indus.com/hilux-single-cabin/",
     "notes": "White single-cab body, open rear utility bed, generic blue police marking, blue beacon and steel cage blockout. Exact police fleet year/trim and Gujranwala configuration remain unverified."
+  },
+  "support_vehicle_research": {
+    "hiace": {
+      "provincial_records": [
+        "Toyota Hiace hi-Roof van, Japan-made, 3000cc, dual AC (Dolphin Lahore allocation: 2)",
+        "Toyota Hiace hi-Roof van/ambulance (SPU allocation: 1)"
+      ],
+      "source": "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+      "note": "Provincial procurement evidence; not proof of Gujranwala assignment or exact current model year."
+    },
+    "isuzu_npr_prison_van": {
+      "evidence_scope": "Historical 2010 Sargodha photo metadata identifies Isuzu NPR Euro I; not current Gujranwala evidence.",
+      "source": "https://www.gettyimages.com/",
+      "status": "reference_only_do_not_assign_to_current_fleet"
+    }
   }
 }
