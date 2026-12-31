@@ -1,4 +1,4 @@
-# RAVEN CITY — Gujranwala official GIS data request (DRAFT — NOT SENT)
+# RAVEN CITY — Gujranwala official GIS and demarcation data request (DRAFT — NOT SENT)
 
 **Prepared:** 31 December 2026  
 **Project:** RAVEN CITY — Gujranwala real-world city reconstruction  
@@ -6,37 +6,57 @@
 
 ## Suggested recipients
 
-Primary:
-- Metropolitan Corporation Gujranwala
-- Email: mcg.gujranwala@gmail.com
+Primary municipal contacts:
+- Metropolitan Corporation Gujranwala: mcg.gujranwala@gmail.com
 - Phone: 055-9230096
+- Deputy Commissioner Gujranwala: districtcouncilgujranwala@gmail.com
 
-Technical/data-custodian follow-up:
-- The Urban Unit / PMU-LGCDD / Punjab Spatial Planning System
-- Official contact page: https://pmu-lgcdd.gop.pk/contact-us/
-- Phone listed on contact page: (042)-99202313-14
+Technical / legal data custodians:
+- Local Government & Community Development Department: https://lgcd.punjab.gov.pk/contact_us
+- PMU-LGCDD / Punjab Spatial Planning Authority: https://pmu-lgcdd.gop.pk/contact-us/ ; listed phone (042)-99202313-14
+- The Urban Unit / HMIS: request the responsible GIS layer custodian through the official agency contact route.
 
 ## Subject
 
-Request for official Gujranwala MC PLGA 2019 GIS boundary and associated spatial data — RAVEN CITY research project
+Request for authenticated PLGA 2025 Gujranwala demarcation maps and native GIS boundaries for Town Corporations Khiali, Aroop and Peoples Town — RAVEN CITY
 
 ## Email draft
 
 Dear Sir/Madam,
 
-I am writing on behalf of the RAVEN CITY project, a Pakistan-focused digital city reconstruction and interactive simulation project. We are developing a geographically grounded representation of Gujranwala and are seeking authoritative spatial data so that the city extent and infrastructure are represented accurately.
+I am writing on behalf of the RAVEN CITY project, a Pakistan-focused digital city reconstruction and interactive simulation project. We are developing a geographically grounded representation of Gujranwala and seek authoritative, reusable spatial data so that local-government limits, roads, settlements and infrastructure are represented accurately.
 
-The Urban Unit's public HMIS spatial metadata lists an **MC boundary — PLGA 2019** layer, and the HMIS GIS documentation describes MC (PLGA 2019) as a formal administrative-boundary layer. We would be grateful if your office could identify the responsible GIS/data custodian and advise whether the following Gujranwala datasets can be provided or licensed:
+The Local Government & Community Development Department's public index lists Gujranwala under the **Demarcation Notifications Under PLGA 2025**. We have located a Gazette-formatted copy referring to Order No. **SOR(LG)5-1/2026(Gujranwala)**, dated 2 March 2026, published as Punjab Gazette Notification 35 of 2026 on 4 March 2026, together with a corrigendum dated 25 March 2026 and published on 30 March 2026. We would be grateful if your office could provide or authenticate the official documents and advise the responsible GIS/data custodian.
 
-1. **Metropolitan/Municipal Corporation Gujranwala boundary under PLGA 2019**, preferably as Shapefile, GeoPackage, GeoJSON, or KML/KMZ. Please identify whether this is the notified legal boundary and distinguish it from the 2013 MC boundary, proposed metropolitan boundary, established built-up area, urban growth boundary, and district/tehsil boundaries.
-2. The corresponding boundary metadata: coordinate reference system (CRS/EPSG), datum, source/vintage, positional accuracy or scale, notification/reference number and date, and any known revisions.
-3. If available for Gujranwala, GIS layers for established built-up area, urban expansion, primary/secondary/local roads, railway and stations, canals/water bodies, water-supply lines, sewerage lines, land-use/zoning, parks and public facilities.
-4. The official data dictionary, layer descriptions, update dates and any limitations or quality notes.
-5. Written terms for use in a commercial interactive game/simulation, including whether redistribution in a compiled digital product is permitted, required attribution, share-alike obligations, fees, and any Survey of Pakistan or other clearance requirements.
+Our immediate requests are:
 
-Our immediate priority is to use the correct official municipal boundary as a geographic reference, then cross-check open mapping and dated imagery sources. We will preserve source attribution and will not represent planning or indicative layers as legally authoritative where they are not.
+1. **Authenticated legal documents**
+   - Official Gazette Notification 35 of 2026 and the complete Gujranwala order dated 2 March 2026.
+   - The 25 March 2026 corrigendum published 30 March 2026, plus any later corrigenda, amendments, stay orders, superseding notifications or transition/continuity orders.
+   - Confirmation of the current legal status and effective date of the three urban local areas: Town Corporation Khiali Town, Town Corporation Aroop Town and Town Corporation Peoples Town.
+   - Confirmation whether any later order has changed their names, limits, classification or constituent revenue estates.
 
-If direct data provision is not possible, please advise the formal application process, relevant form, responsible department, expected charges and any approval/licensing route.
+2. **Native GIS geometry for current PLGA 2025 local areas**
+   - Separate official boundary polygons for Town Corporation Khiali Town, Town Corporation Aroop Town and Town Corporation Peoples Town.
+   - If available, the constituent revenue-estate polygons for every estate listed in Notification 35 of 2026, with official estate names, cadastral/revenue identifiers and parent Town Corporation.
+   - Prefer GeoPackage, Shapefile, GeoJSON, KML/KMZ or another documented GIS format. Please do not substitute a screenshot or a user-drawn analysis polygon.
+   - Coordinate reference system/EPSG, datum, positional accuracy or source scale, survey/vintage, update date, topology/overlap notes and data dictionary.
+
+3. **Historical comparison geometry**
+   - The notified Metropolitan Corporation Gujranwala boundary under PLGA 2019, including the 5 November 2019 demarcation order/map and any subsequent revisions.
+   - Any official document explaining how the former PLGA 2019 MC limits relate to the three PLGA 2025 Town Corporations.
+   - MC 2013, proposed metropolitan, established built-up area, urban-growth, tehsil and district boundaries as separately named layers where available.
+
+4. **Special jurisdictions and surrounding context**
+   - Current Cantonment Board / Rahwali Cantonment boundary and any other excluded or special jurisdiction touching the urban area.
+   - Union Council boundaries and revenue-estate boundaries, with official identifiers.
+   - Current road hierarchy, railway and stations, canals/distributaries, water bodies, water-supply and sewerage networks, parks, public facilities, land-use/zoning and built-up-area layers where available.
+
+5. **Reuse and licensing**
+   - Written terms for use in a commercial interactive game/simulation, including whether derived geometry may be incorporated in a compiled digital product, attribution requirements, share-alike obligations, fees, redistribution restrictions and any Survey of Pakistan or other clearances.
+   - If the data cannot be shared openly, please advise the formal application process, forms, responsible office, expected charges and licensing route.
+
+The Gazette's revenue-estate lists are useful for administrative identification but do not themselves provide map geometry. We will not infer or draw official boundaries from the names/populations, and will keep legal local-government boundaries separate from built-up extents, historical planning maps and the game's streaming buffer.
 
 Thank you for your time and guidance.
 
@@ -48,24 +68,19 @@ Pakistan
 
 ## Requested response format
 
-For each supplied layer, please confirm:
-- layer title and geographic coverage;
-- native file format and CRS;
-- source agency, survey/vintage and accuracy;
-- whether it is legally notified, planning/indicative, or analytical;
-- licence/permission and attribution requirements;
-- whether commercial game/simulation redistribution is allowed;
-- any applicable fees or prior clearances.
+For each document/layer, please confirm:
+- official title, notification/order number and date;
+- legal status and effective date;
+- geographic coverage and component revenue estates;
+- native file format, CRS/EPSG and datum;
+- source agency, survey/vintage, accuracy/scale and update date;
+- whether the file is legally notified, planning/indicative or analytical;
+- licence/permission, attribution and commercial redistribution requirements;
+- applicable fees, forms or prior clearances.
 
 ## Internal handling rules
 
-- Do not send this draft without the project owner's explicit approval.
+- This is a draft only. Do not send it or make calls without the project owner's explicit approval.
 - Do not claim that a request has been submitted until an email/call is actually made and recorded.
-- Do not use a supplied file until its provenance, CRS, boundary class and reuse terms have been reviewed.
-
-
-## Boundary request scope update — PLGA 2025 current demarcation
-
-Please update the data request to prioritize the **current Gujranwala local-area demarcation under the Punjab Local Government Act 2025**, including the exact Gazette notification, authenticated map, effective date, amendments/corrigenda, native GIS geometry, CRS, accuracy, source/vintage and written commercial-game reuse terms. Also request the earlier PLGA 2019 Metropolitan Corporation Gujranwala geometry/order as a historical comparison layer, and identify any transition/continuity order explaining whether the 2019 limits remain in force. The 2019 layer must not be presumed current solely because it appears in HMIS or the 2025 structure-plan map.
-
-No request has been sent.
+- Do not use any supplied file until its provenance, legal boundary class, CRS, geometry quality and reuse terms have been reviewed.
+- The PLGA 2025 Gazette transcription in the repository is based on a mirrored copy pending authenticated official confirmation; it is not a substitute for an official certified document.
