@@ -833,3 +833,14 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 ### COD-AB reference regression test (1 January 2027)
 - Added `tests/test_gujranwala_codab_reference.py` and included it in the existing Gujranwala OSM workflow trigger paths. It checks source metadata, four Gujranwala-district tehsil names/P-codes, parent hierarchy, valid Polygon geometries and source-area/geodesic-area agreement.
 - Workflow run 53024383586: `Test GIS utilities` step completed successfully after the new test was included. Remaining OSM prototype steps were still running; do not treat this as full-city or device validation.
+
+
+### OSM prototype workflow completed; PMU district KMZ is raster-only (1 January 2027)
+- Checked workflow run 53024383586: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53024383586 . Job completed successfully. GIS utilities, Pakistan world manifest, Sentinel-2 catalogue search, KMZ acquisition/inspection, polygon-candidate extraction, OSM GeoJSON build, validation, chunk build and artifact upload all completed successfully; KartaView metadata probe was skipped.
+- Downloaded and inspected artifact ID 18354301797 (13,570,839 bytes); local SHA-256 matched artifact digest `e6f551d5f39b0ba397d93bbcda0e0035b883617ac6d2740a42da4bad98c42ddf`.
+- Official PMU-LGCDD district KMZ acquired by the workflow: 14,680,684 bytes; SHA-256 `7705430b6cf6a4bd473efd5e5c57b85b873a306b51920589e2e565211f32a0bd`. It contains one KML GroundOverlay only, zero Placemarks and zero vector polygon candidates. The overlay is a 8,998 × 5,998 JPEG titled “Site Development Zone (SDZ) Structure Plan of District Council Gujranwala (2023–2043)”; WGS84 image bounds [73.75730275453627, 31.70636684868564, 74.86342694016736, 32.44743191357937].
+- The raster sheet shows historic MC 2013/2019 lines, district/tehsil boundaries, notified areas and proposed planning zones. It is planning context only, not current PLGA 2025 Town Corporation geometry or playable-city extent. KMZ bounds are not a city boundary. Reuse permission is not established; do not ship the image as a game asset pending rights review.
+- OSM artifact remains a prototype only: 961 features, 5,526 coordinate pairs, 34 non-empty 1 km UTM43N chunks, selection bbox [74.17, 32.15, 74.19, 32.17]. Structural validation passed; complete ways extend beyond the selector bbox and require clipping/splitting downstream. This is not full Gujranwala.
+- Sentinel-2 search produced footprint/inventory metadata only; no raster scenes were downloaded. KartaView metadata probe skipped.
+- No current PLGA 2025 vector boundary or full-city playable extent acquired. Continue free/licensed boundary research; do not expand OSM extraction until extent is validated. Zero-payment policy maintained; no external contacts, main merge, Godot runtime test or Android test.
+- Latest known branch head before these ledger/source-register updates: `d0d6147117b73b42cc1ece4b3b3379b03addd24d`.
