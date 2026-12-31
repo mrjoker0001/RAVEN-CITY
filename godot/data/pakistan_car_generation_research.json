@@ -430,7 +430,7 @@
       "dimensions_mm": {
         "length": 3755,
         "width": 1690,
-        "height": 1510
+        "height": 1525
       },
       "wheelbase_mm": 2390,
       "engine_options_cc": [
@@ -439,12 +439,13 @@
       "visual_notes": [
         "Rounded compact hatchback with short overhangs and wide stance",
         "Distinctive rounded headlamp/grille and rear hatch geometry",
-        "Keep early and later facelift fascia details as separate variants after image comparison"
+        "Keep early and later facelift fascia details as separate variants after image comparison",
+        "Dimensions aligned to the Pakistan-market 2018 brochure; PakWheels generation overview has a separate 1510 mm height entry, so verify exact model-year/variant before final mesh scale."
       ],
       "specs_source": "https://www.pakwheels.com/new-cars/suzuki/swift/2009-2017/",
       "visual_source": "https://www.pakwheels.com/new-cars/suzuki/swift/2009-2017/",
       "official_spec_source": "https://cache2.pakwheels.com/system/brochures/450/original/Suzuki-Swift-2018-PK.pdf",
-      "confidence": "PakWheels generation page and 2018 brochure dimensions; exact local facelift year/trim mapping still needs verification"
+      "confidence": "Pakistan-market 2018 brochure provides 3755 x 1690 x 1525 mm and 2390 mm wheelbase; PakWheels generation overview differs on height, so year/variant-specific dimension reconciliation remains open"
     },
     {
       "make": "Honda",
