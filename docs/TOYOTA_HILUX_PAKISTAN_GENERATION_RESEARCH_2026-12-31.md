@@ -28,3 +28,9 @@ Create separate N140, Vigo and Revo shells. Within each, create separate single-
 
 ## Limitations
 No meshes, textures, wheel/suspension rigs, collision scenes or drivable vehicles were created in this research pass. No Godot runtime or Android visual/performance test was performed. Exact N140/Vigo year-specific facelifts and local police fleet allocations remain open research.
+
+
+## Facelift separation added — 31 December 2026
+- **Vigo Champ:** PakWheels' historical overview describes the 2012 Champ refresh as a major front-end redesign from the A-pillar forward, with bonnet, guards, headlamps, grille, bumpers, rear lamps and cabin/dashboard changes. This supports separate pre-Champ and Champ fascia packages, but exact Pakistan model-year cutover and every local trim still need photo/VIN verification. Source: https://www.pakwheels.com/blog/toyota-hilux-through-the-years/
+- **Revo:** Indus Motor's 2021 annual report describes the Pakistan refresh marketing launch towards the end of June 2021 and lists redesigned headlights, LED tail-lamps, bumper, radiator grille and 18-inch alloy rims. Model this as a separate refresh package; verify trim fitment before assigning every feature to every variant. Source: https://toyota-indus.com/wp-content/uploads/2022/08/Annual-Report-2021-IMC.pdf#page=61
+- The catalogue now records these facelift milestones and modelling splits. They remain reference specifications, not finished 3D models.
