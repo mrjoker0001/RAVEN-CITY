@@ -159,3 +159,32 @@ https://pakopportunities.pk/tender/3436-hiring-of-consultancy-services-for-prepa
 ### Source distinction
 
 Keep the Yellow Line GMBS main corridor separate from Gujranwala's existing/announced electric feeder bus routes. Feeder routes are separate transit services and must not be merged into the 31.5 km main corridor geometry without official route data.
+
+
+## Critical mixed-document discovery — Gujranwala COI drawing embedded in Faisalabad EIA PDF
+
+A deeper page-level text inspection of the EPA-hosted PDF previously rejected as a Faisalabad report revealed a more nuanced result:
+
+- The PDF cover, disclaimer, contents, main project narrative, and later engineering drawings identify it as **Faisalabad Mass Transit System / Orange Line**.
+- However, its printed page 1-7, Figure 1.2(a), has a drawing title block explicitly naming **Punjab Mass Transit Authority (PMA), NESPAK, "Gujranwala Mass Transit Corridor, Gujranwala", drawing title "ROUTE - COI MAP"**.
+- The following Figure 1.2(b) is a separate COI map whose title block is not identified as Gujranwala in the extracted text.
+- This is evidence that a Gujranwala route/COI drawing may have been accidentally included in, or indexed as part of, the Faisalabad EIA PDF. It is NOT proof that the complete PDF is a Gujranwala EIA, nor that the embedded drawing is the final/current alignment.
+- Search-index visual extraction describes Figure 1.2(a) as a long east-west corridor with coordinate/grid frame, scale bar, north arrow, proposed alignment, ROW and COI boundary. But the PDF page screenshot could not be retrieved in this research pass, so no coordinates, route shape, road names, or station positions have been transcribed.
+
+PDF URL:
+https://epd.punjab.gov.pk/index.php/system/files/67.%20Fsd%20Mass%20Transit%20EIA%20Report.pdf
+
+Relevant page references:
+- PDF cover and contents identify Faisalabad: printed cover / opening pages.
+- Printed page 1-7, Figure 1.2(a), title block identifies Gujranwala.
+- PDF page index around 25 (search result page anchor) contains the COI figure; exact PDF viewer page indexing should be confirmed before digitization.
+
+Required handling:
+1. Reinstate this page as a **high-priority candidate Gujranwala source drawing**, not as an accepted alignment dataset.
+2. Obtain a direct, high-resolution copy of printed page 1-7 from EPA/NESPAK or the actual Gujranwala EIA package.
+3. Verify map labels, north arrow, coordinate reference system, grid ticks, scale, drawing number, revision/date, and approval status from the actual page image.
+4. Compare the alignment against the December 2026 PMA station chainages and verified road network.
+5. Do not digitize approximate linework from search-result descriptions; do not assume the whole PDF or its other figures apply to Gujranwala.
+6. Retain the earlier false-positive warning: the report as a whole is a Faisalabad EIA. Only the single Figure 1.2(a) drawing title block points to Gujranwala, and the apparent document mix-up must be resolved with EPA/PMA/NESPAK.
+
+This correction supersedes the earlier blanket statement that the PDF contains no usable Gujranwala map lead. It remains unsuitable as a complete Gujranwala EIA source, but its embedded Figure 1.2(a) is a promising drawing lead.
