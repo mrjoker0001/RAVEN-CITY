@@ -58,6 +58,43 @@ class BoundaryCandidateExtractorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.parse_ring_container(node)
 
+    def test_extracts_multi_geometry_as_multipolygon(self):
+        kml = """<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+          <Folder><name>MC Layers</name><Placemark><name>MC 2019 split parts</name>
+            <MultiGeometry>
+              <Polygon><outerBoundaryIs><LinearRing><coordinates>
+                74.0,32.0 74.1,32.0 74.1,32.1 74.0,32.0
+              </coordinates></LinearRing></outerBoundaryIs></Polygon>
+              <Polygon><outerBoundaryIs><LinearRing><coordinates>
+                74.2,32.0 74.3,32.0 74.3,32.1 74.2,32.0
+              </coordinates></LinearRing></outerBoundaryIs></Polygon>
+            </MultiGeometry>
+          </Placemark></Folder></Document></kml>"""
+        root = MODULE.ET.fromstring(kml)
+        features = []
+        MODULE.walk(root, [], features)
+        self.assertEqual(len(features), 1)
+        self.assertEqual(features[0]["geometry"]["type"], "MultiPolygon")
+        self.assertEqual(len(features[0]["geometry"]["coordinates"]), 2)
+        self.assertEqual(features[0]["properties"]["folder_path"], "MC Layers")
+
+    def test_rejects_out_of_range_coordinate(self):
+        ring = """<LinearRing><coordinates>
+          74.0,32.0 181.0,32.0 74.1,32.1 74.0,32.0
+        </coordinates></LinearRing>"""
+        node = MODULE.ET.fromstring(ring)
+        with self.assertRaises(ValueError):
+            MODULE.parse_ring_container(node)
+
+    def test_skips_non_polygon_placemarks_without_claiming_candidates(self):
+        kml = """<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+          <Placemark><name>Road marker</name><Point><coordinates>74.0,32.0</coordinates></Point></Placemark>
+        </Document></kml>"""
+        root = MODULE.ET.fromstring(kml)
+        features = []
+        MODULE.walk(root, [], features)
+        self.assertEqual(features, [])
+
 
 if __name__ == "__main__":
     unittest.main()
