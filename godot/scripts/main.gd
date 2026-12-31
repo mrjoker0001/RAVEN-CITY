@@ -1,12 +1,12 @@
 extends Node3D
 
-## RAVEN CITY - Pakistan environment prototype.
-## Procedural placeholder geometry keeps this first visual test lightweight.
+## RAVEN CITY - Pakistan environment and first third-person movement test.
 
 func _ready() -> void:
     _build_environment()
     _build_world()
-    print("RAVEN CITY Pakistan environment prototype initialized.")
+    _build_player()
+    print("RAVEN CITY playable character prototype initialized.")
 
 func _material(color: Color, roughness_value: float = 1.0) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
@@ -117,3 +117,20 @@ func _add_tree(tree_position: Vector3) -> void:
     crown.material_override = _material(Color(0.12, 0.29, 0.13))
     crown.position = tree_position + Vector3(0.0, 2.9, 0.0)
     add_child(crown)
+
+func _build_player() -> void:
+    var player := CharacterBody3D.new()
+    player.name = "Player"
+    player.position = Vector3(0.0, 0.2, 15.0)
+    player.set_script(load("res://scripts/player_controller.gd"))
+    add_child(player)
+
+    var controls := CanvasLayer.new()
+    controls.name = "MobileControls"
+    add_child(controls)
+
+    var overlay := Control.new()
+    overlay.name = "TouchOverlay"
+    overlay.set_script(load("res://scripts/mobile_controls.gd"))
+    controls.add_child(overlay)
+    overlay.set("player_path", NodePath("../../Player"))
