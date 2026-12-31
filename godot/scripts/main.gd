@@ -21,6 +21,7 @@ func _ready() -> void:
     var car_generation_research := PakistanCarReferenceData.load_generation_research()
     if not car_generation_research.is_empty():
         print(PakistanCarReferenceData.get_generation_summary(car_generation_research))
+    _build_police_patrol_director()
     print("RAVEN CITY playable character prototype initialized.")
 
 func _material(color: Color, roughness_value: float = 1.0) -> StandardMaterial3D:
@@ -213,3 +214,11 @@ func _add_demo_doorway() -> void:
     door.set("prompt_text", "TAP TO OPEN")
     doorway.add_child(door)
     print("RAVEN CITY: temporary door interaction test rig created.")
+
+
+func _build_police_patrol_director() -> void:
+    var director := Node.new()
+    director.name = "PolicePatrolDirector"
+    director.set_script(load("res://scripts/police_patrol_director.gd"))
+    add_child(director)
+    print("RAVEN CITY: district police patrol dispatch foundation attached.")
