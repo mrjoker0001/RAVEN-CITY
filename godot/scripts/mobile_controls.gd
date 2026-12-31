@@ -12,6 +12,7 @@ var camera_center: Vector2
 var joystick_radius: float = 72.0
 var camera_radius: float = 72.0
 var previous_camera_touch: Vector2 = Vector2.ZERO
+var interact_button: Button
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -21,6 +22,7 @@ func _ready() -> void:
         push_warning("RAVEN CITY: mobile controls could not find Player at " + str(player_path))
     else:
         print("RAVEN CITY: separate movement and camera controls ready")
+    _create_interact_button()
     queue_redraw()
 
 func _process(_delta: float) -> void:
@@ -48,6 +50,8 @@ func _draw() -> void:
 func _input(event: InputEvent) -> void:
     var screen_size := get_viewport_rect().size
     if event is InputEventScreenTouch:
+        if interact_button != null and interact_button.get_global_rect().has_point(event.position):
+            return
         if event.pressed:
             if event.position.x < screen_size.x * 0.5 and joystick_finger == -1:
                 joystick_finger = event.index
@@ -76,3 +80,23 @@ func _input(event: InputEvent) -> void:
 func _update_joystick(touch_position: Vector2) -> void:
     var offset := touch_position - joystick_center
     joystick_vector = offset.limit_length(joystick_radius) / joystick_radius
+
+func _create_interact_button() -> void:
+    interact_button = Button.new()
+    interact_button.name = "InteractButton"
+    interact_button.text = "INTERACT"
+    interact_button.custom_minimum_size = Vector2(118.0, 54.0)
+    interact_button.anchor_left = 1.0
+    interact_button.anchor_right = 1.0
+    interact_button.offset_left = -148.0
+    interact_button.offset_right = -24.0
+    interact_button.offset_top = 28.0
+    interact_button.offset_bottom = 84.0
+    interact_button.add_theme_font_size_override("font_size", 15)
+    interact_button.modulate = Color(1.0, 1.0, 1.0, 0.92)
+    interact_button.pressed.connect(_on_interact_pressed)
+    add_child(interact_button)
+
+func _on_interact_pressed() -> void:
+    if player != null and is_instance_valid(player) and player.has_method("interact_with_nearest_door"):
+        player.interact_with_nearest_door()
