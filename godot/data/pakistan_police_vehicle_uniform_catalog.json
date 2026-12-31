@@ -510,6 +510,110 @@
         "Gujranwala truck chassis and body identity",
         "official OEM dimension sheet for exact year/variant"
       ]
+    },
+    "gujranwala_mobile_khidmat_markaz": {
+      "district_count": 1,
+      "required": 1,
+      "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+      "vehicle_chassis": "unknown",
+      "visual_reference_policy": "Do not assume Hiace or any particular van; Punjab Police mobile Khidmat Markaz uses different van platforms in different districts/periods."
+    },
+    "gujranwala_special_branch_rickshaw": {
+      "evidence": "Punjab Police 2023-24 report Special Branch fleet table identifies an Auto Rickshaw at SB/Gujranwala, model year 2016.",
+      "source": "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169",
+      "scope": "Special Branch regional office record, not proof of routine district patrol fleet or current deployment."
     }
+  },
+  "gujranwala_district_fleet_2024_2025": {
+    "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+    "evidence_date": "Annual Policing Plan 2024-2025; snapshot, not live 2026 fleet",
+    "entries": [
+      {
+        "vehicle": "Toyota Fortuner",
+        "available": 1,
+        "required": null
+      },
+      {
+        "vehicle": "Toyota Hilux Double Cabin",
+        "available": 14,
+        "required": 20
+      },
+      {
+        "vehicle": "Vigo Double Cabin",
+        "available": 2,
+        "required": 4
+      },
+      {
+        "vehicle": "Cars",
+        "available": 12,
+        "required": 16
+      },
+      {
+        "vehicle": "Pick-up",
+        "available": 123,
+        "required": 153
+      },
+      {
+        "vehicle": "Toyota Jeep",
+        "available": 1,
+        "required": null
+      },
+      {
+        "vehicle": "Prison Van",
+        "available": 16,
+        "required": 16
+      },
+      {
+        "vehicle": "Bus",
+        "available": 9,
+        "required": 9
+      },
+      {
+        "vehicle": "Ambulance",
+        "available": 2,
+        "required": 2
+      },
+      {
+        "vehicle": "Mobile Khidmat Markaz",
+        "available": 1,
+        "required": 1
+      },
+      {
+        "vehicle": "Truck",
+        "available": 2,
+        "required": 2
+      },
+      {
+        "vehicle": "Laboratory vehicle",
+        "available": 4,
+        "required": 4
+      },
+      {
+        "vehicle": "Tow Truck",
+        "available": 0,
+        "required": 1
+      },
+      {
+        "vehicle": "APC",
+        "available": 0,
+        "required": 1
+      },
+      {
+        "vehicle": "Water Bowser",
+        "available": 1,
+        "required": 1
+      },
+      {
+        "vehicle": "Motorcycle CD 70",
+        "available": 4,
+        "required": null
+      }
+    ],
+    "notes": [
+      "Counts are district annual-plan categories and do not establish exact make/model for generic cars, pickups, buses, ambulances, trucks, laboratory vehicles or water bowser.",
+      "Water Bowser is not evidence of a water-cannon vehicle.",
+      "Tow Truck and APC are listed as required with none available in this dated plan.",
+      "The plan lists Toyota Hilux D/C and Vigo D/C separately; retain as separate fleet records."
+    ]
   }
 }
