@@ -407,7 +407,30 @@
         "Toyota Hiace hi-Roof van/ambulance (SPU allocation: 1)"
       ],
       "source": "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
-      "note": "Provincial procurement evidence; not proof of Gujranwala assignment or exact current model year."
+      "note": "Provincial procurement evidence; not proof of Gujranwala assignment or exact current model year.",
+      "h200_reference_blockout": {
+        "state": "dimensioned_primitive_reference_blockout_created_runtime_unverified",
+        "script": "godot/scripts/toyota_hiace_h200_high_roof_blockout.gd",
+        "scene": "godot/scenes/toyota_hiace_h200_high_roof_blockout.tscn",
+        "chassis_candidate": "KDH222R-LEMDY / KDH-10, not confirmed as the police purchase batch",
+        "configurations": [
+          "plain high-roof van",
+          "ambulance conversion preview",
+          "police support preview"
+        ],
+        "dimensions_mm": {
+          "length": 5380,
+          "width": 1880,
+          "height": 2285,
+          "wheelbase": 3110
+        },
+        "local_deployment": "not established; provincial purchase-plan allocations are Dolphin Lahore and SPU"
+      },
+      "sources": [
+        "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11",
+        "https://toyotagt.com.pk/wp-content/uploads/2024/03/hiace-brochure.pdf#page=10",
+        "https://www.pakwheels.com/new-vans/toyota/hiace/specifications/"
+      ]
     },
     "isuzu_npr_prison_van": {
       "evidence_scope": "Historical 2010 Sargodha photo metadata identifies Isuzu NPR Euro I; not current Gujranwala evidence.",
