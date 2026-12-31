@@ -655,3 +655,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Added a conservative metadata-only KartaView API probe to the existing workflow, sampling at most four points in the already configured prototype bbox, with 36.5-second spacing and zoom level 17. It records GeoJSON photo locations/sequence metadata only; it does not download photos or preserve image URLs.
 - The step is non-blocking (`continue-on-error`) and included in the research artifact. A zero-result sample is not evidence of no city-wide imagery. Full city probing must wait for a reviewed extent and a carefully budgeted request plan.
 - Workflow integration commit: `ae0aaf3433fd0e73b3a0d865a2635f0dd8cc9833`. Research register updated in commit `c1800654ce0e4781056a428aa66a51dd0350c82c`.
+
+
+### Official Gujranwala GIS data request prepared (31 December 2026)
+- Added `docs/GUJRANWALA_OFFICIAL_GIS_DATA_REQUEST_DRAFT.md`, a ready-to-review request for the notified MC PLGA 2019 boundary, CRS/accuracy/vintage/notification details, and available infrastructure layers plus written commercial-game redistribution terms.
+- The draft explicitly distinguishes MC 2013, MC PLGA 2019, proposed metropolitan, established built-up, urban-growth, tehsil and district boundaries. It also asks for roads, rail, waterways, water/sewer utilities, zoning, parks and public facilities where available.
+- It is **not sent**. No email or call has been made. Do not state otherwise or contact the agency without the project owner's explicit approval.
+- Commit: `5328d018e81b953ec74725e51b3a90dc7ce3c73f`.
