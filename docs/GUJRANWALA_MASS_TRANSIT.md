@@ -49,6 +49,12 @@ The machine-readable transcription is stored at `godot/data/gujranwala_mass_tran
 | 24 | City Housing | 28,075 | At grade, underground access |
 | 25 | Eimnabad Morr | 30,185 | At grade, underground access; terminal |
 
+## Additional visual and route references
+
+- Punjab Transport Department, *Chief Minister Vision Transport 2030*, page 15 (PDF page 18): official architectural-scale model image of the Gujranwala Mass Transit System. Use it to study the intended design language and broad infrastructure composition, not as a georeferenced plan: https://transport.punjab.gov.pk/system/files/chief-minister-vision-transport-2030.pdf
+- Jahangir Vlogs, “Yellow Line BRT Gujranwala — Ghakhar to Eminabad Full Route | 25 Stations Complete Tour”: on-ground observational reference for corridor context and construction appearance: https://www.youtube.com/watch?v=4A52tUZcdXM
+- Punjab Mass Transit Authority route-map page currently lists route maps for other systems; it does not presently provide a Gujranwala route-map download: https://pma.punjab.gov.pk/index.php/route-maps
+
 ## Map integration rules
 
 1. Station chainage is not a geographic coordinate. Do not turn chainage into latitude/longitude without a surveyed alignment baseline.
