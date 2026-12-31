@@ -640,3 +640,18 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Updated the dated imagery research note with the evidence and a precise data-request specification: Gujranwala MC PLGA 2019 geometry, native GIS format, CRS, coordinate accuracy, source/vintage and written commercial game redistribution terms. No data request has been sent.
 - GitHub Actions run #32 (ID `53017109004`) has completed its dependency installation, Pakistan manifest validation and full GIS utility test step successfully, including the new metric-chunk tests. The rest of the workflow is still running; do not treat the full build/chunk artifact as passed until the run completes. Run #33 (ID `53017121852`) is queued behind the workflow concurrency group after the follow-up test correction.
 - Current chunker code/test/workflow commits: `4ef221bbc3cc87d0bd7ff7ef4dac4e6f0f77ee43`, `363c46479e77551960eb4dd649f33ae7285ced2b`, `4aea5aabf9fb72402d54fee1184bc329d3b3c538`. The effective ledger head must be fetched before the next task.
+
+
+### Verified metric chunk build — GitHub Actions run #32 (31 December 2026)
+- Run #32 (ID `53017109004`, workflow commit `4aea5aabf9fb72402d54fee1184bc329d3b3c538`) completed successfully. All workflow steps passed: dependency install, Pakistan manifest validation, GIS unit tests, Sentinel-2 catalogue query, official KMZ inspection, boundary-candidate extraction, OSM build, GeoJSON validation, metric chunk generation and artifact upload.
+- Downloaded and inspected artifact `raven-city-gujranwala-osm` (artifact ID `18352140124`, 13,567,782 bytes, GitHub SHA-256 `b54c94cf93631f12103dd0689dac5beb1533deb78ce6c80237567d17fae8455e`).
+- Verified validation report: 961 OSM features / 5,526 coordinate pairs; 830 LineStrings, 40 MultiPolygons and 91 Points; structural/integrity status passed. It remains the original bbox `[74.17,32.15,74.19,32.17]`, with 794 coordinate pairs beyond the selector bbox because complete ways are retained.
+- Verified chunk index: **34 non-empty 1 km × 1 km UTM 43N chunks**, 1,207 feature instances across chunks, 426 clipped feature instances, source hash recorded. Projected complete-way geometry envelope spans about 4.50 km east-west by 10.95 km north-south. The chunk index correctly labels its status `prototype_extent_chunked_not_full_city` and boundary source `prototype_bbox_only`.
+- Verified Sentinel-2 catalogue inventory again: 356 scene records, no search errors, no periods at the item cap. These are scene footprints/metadata only; no raster imagery was downloaded.
+- **This validates the chunking pipeline on the tiny prototype only. It does not validate full-city coverage, the legal MC boundary, visual rendering, Godot runtime, Android performance or gameplay.** Do not give the user a false impression that Gujranwala is complete.
+- Artifact expires 30 January 2027. Run URL: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53017109004 .
+
+### KartaView probe integrated into the next CI run (31 December 2026)
+- Added a conservative metadata-only KartaView API probe to the existing workflow, sampling at most four points in the already configured prototype bbox, with 36.5-second spacing and zoom level 17. It records GeoJSON photo locations/sequence metadata only; it does not download photos or preserve image URLs.
+- The step is non-blocking (`continue-on-error`) and included in the research artifact. A zero-result sample is not evidence of no city-wide imagery. Full city probing must wait for a reviewed extent and a carefully budgeted request plan.
+- Workflow integration commit: `ae0aaf3433fd0e73b3a0d865a2635f0dd8cc9833`. Research register updated in commit `c1800654ce0e4781056a428aa66a51dd0350c82c`.
