@@ -113,7 +113,7 @@ func _build_buildings(kind: String, coords: Variant, tags: Dictionary) -> void:
 		polygons.append(coords)
 	elif kind == "MultiPolygon":
 		for polygon in coords:
-			polygons.append_array(polygon)
+			polygons.append(polygon)
 	else:
 		return
 	var levels := float(tags.get("building:levels", 2))
