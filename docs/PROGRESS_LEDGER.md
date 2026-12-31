@@ -12,7 +12,7 @@ This is the single source of truth for work already completed, current state, kn
 ## Current verified state
 
 - Latest development work is on `develop-gujranwala-city`.
-- Latest known commit from the current session: `6d545e31542b58991fa33cc1ca72e9e7219c2139` (contextual door interaction labels; mobile/player refinements are in the preceding commits).
+- Latest known commit from the current session: `a34aca76bf27a75140018bab67410c57e0f2db06` (PakWheels/Pakistan car reference research documentation; preceding commits add the catalogue, loader and startup integration).
 - The previous life catalogue loader commit is `1fa93190884f5e9fc0d6b8dde44b4b6cfd670c25`.
 - Files created/updated in this session were fetched again from GitHub after writing where noted in the prior turn; the new loader and startup integration commits were returned successfully by GitHub.
 - No Godot runtime/compiler is available in this workflow. GDScript syntax, project import, runtime loading, visual quality and phone performance remain unverified until opened/tested in Godot Android Editor on target hardware.
@@ -87,6 +87,16 @@ This is the single source of truth for work already completed, current state, kn
 - Door component exposes contextual labels (OPEN/CLOSE/LOCKED/CLOSED); commit `6d545e31542b58991fa33cc1ca72e9e7219c2139`.
 - All three updated files were fetched again from GitHub and checked for the new functions/logic. This is structural source verification only; Godot parser, Android touch UI and in-game behavior still need device testing.
 
+### Pakistan-market car reference catalogue — PakWheels discovery source
+- Added `godot/data/pakwheels_vehicle_reference_catalog.json` with 94 curated Pakistan-market/common-import car model records across multiple makes; commit `af55765aaceec4609da389619254d5d1f0898283`.
+- Records distinguish new/used/imported market presence and broad body-style categories. Exact model-year generations, dimensions, trims and reference images remain to be researched; body styles are not exact shape specifications.
+- Added `godot/scripts/pakistan_car_reference_data.gd` with JSON validation, summary and make/model lookup; commit `5c1786f29af60b55ca00a8ce0095ad02b56c251e`.
+- Integrated loader into `godot/scripts/main.gd` startup; commit `794efa51191a2bf8551469dd2c2e9a856d4d3e91`.
+- Added rights/research/modelling workflow documentation at `docs/PAKISTAN_CAR_REFERENCE_RESEARCH_2026-12-31.md`; commit `a34aca76bf27a75140018bab67410c57e0f2db06`.
+- Sources: PakWheels new-car directory, used-car directory, sitemap and price list. PakWheels terms identify site graphics, user-uploaded pictures and vehicle descriptions as protected content. No PakWheels photos, 3D models or logos were copied into the repository/game.
+- Next: generation-specific visual research (front/rear/side/interior), verify specs, then create original or properly licensed 3D car assets. The current 94 entries are a curated discovery catalogue, not exhaustive PakWheels inventory and not playable vehicles.
+- Files were fetched from GitHub after commits; JSON parsed successfully and catalogue count confirmed at 94. Godot parser/runtime and Android performance remain untested.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
@@ -105,6 +115,7 @@ This is the single source of truth for work already completed, current state, kn
 
 ### P2 — people and vehicles on real streets
 1. Build a validated connected road graph from OSM/official data and junctions.
+2. Expand the new 94-model Pakistan car reference catalogue with verified generation/year records and licensed multi-angle visual references before starting original 3D meshes.
 2. Add traffic lane paths, vehicle spawn/parking nodes and traffic rules.
 3. Implement one drivable motorcycle and one car; then passenger rickshaw and other vehicle classes.
 4. Implement pedestrian navigation, crossings, vendor/shopkeeper/customer routines and time-of-day schedules.
@@ -135,3 +146,4 @@ A feature is only marked COMPLETE when:
 
 - 2026-12-31: added reusable hinged door component, player proximity interaction, mobile INTERACT button, keyboard E action and a temporary fallback-scene doorway test rig. Code is saved and GitHub-verified; runtime test pending.
 - 2026-12-31: refined the door interaction loop so mobile interaction appears only when a door is in range and follows that door’s access/open state; per-door range now drives player targeting. Runtime test pending.
+- 2026-12-31: researched PakWheels new/used car indexes and sitemap; added 94-model Pakistan car reference catalogue, validator/lookup loader and startup integration, plus rights-aware original 3D asset workflow. Structural verification complete; game runtime and assets pending.
