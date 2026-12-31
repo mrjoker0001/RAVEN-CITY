@@ -1,27 +1,11 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
-size = Vector2(40, 40)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
-albedo_color = Color(0.16, 0.19, 0.18, 1)
-roughness = 1.0
 
 [node name="RavenCityWorld" type="Node3D"]
 script = ExtResource("1_main")
 
-[node name="Ground" type="MeshInstance3D" parent="."]
-mesh = SubResource("PlaneMesh_ground")
-surface_material_override/0 = SubResource("StandardMaterial3D_ground")
-
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.785398, -0.523599, 0)
-light_energy = 1.1
-shadow_enabled = true
-
 [node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 7, 12)
-rotation = Vector3(-0.436332, 0, 0)
+position = Vector3(25, 23, 31)
+rotation_degrees = Vector3(-27, 38, 0)
 current = true
