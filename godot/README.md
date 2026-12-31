@@ -35,3 +35,5 @@ The character is a temporary capsule placeholder, not a final human model. Build
 
 
 - A standalone white single-cab police Hilux Dala blockout is available at `scenes/hilux_single_cab_white_police_dala.tscn`. It uses Toyota Indus single-cab 4x2 published dimensions (5335 x 1800 x 1690 mm; 3085 mm wheelbase) as a civilian dimensional envelope. Police cage/livery details are provisional blockout geometry; no Godot runtime or Android test has been performed.
+
+- A separate Toyota Hilux Vigo Champ (AN10/AN20/AN30 family) blockout preview is available at `scenes/hilux_vigo_champ_blockout.tscn`. It has selectable single/double-cab silhouettes and a Champ-specific front-fascia placeholder. It is deliberately independent of the Revo model; all dimensions are provisional visual placeholders, not OEM specifications. Runtime/device validation is pending.
