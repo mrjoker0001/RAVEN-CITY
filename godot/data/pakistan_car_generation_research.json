@@ -1,9 +1,9 @@
 {
   "project": "RAVEN CITY",
   "schema_version": 1,
-  "status": "generation_research_seed_not_final_vehicle_specs",
+  "status": "generation_research_expanded_seed_visual_validation_pending",
   "research_date": "2026-12-31",
-  "priority": "Gujranwala high-frequency cars first",
+  "priority": "Gujranwala high-frequency local and imported traffic; model generations and facelifts must remain separate",
   "source_policy": "PakWheels for Pakistan-market model/generation discovery and visual observation; manufacturer brochures/spec sheets for dimensions and mechanical data; independent multi-angle references for shape verification.",
   "model_generation_records": [
     {
@@ -341,6 +341,216 @@
       "visual_source": "https://www.pakwheels.com/new-cars/honda/civic/",
       "official_spec_source": null,
       "confidence": "PakWheels current local page"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Mehran",
+      "generation": "Pakistan-local Mehran (facelift variants to distinguish)",
+      "code": "SS80-derived local model",
+      "years": "1989-2019 (verify exact year-specific changes)",
+      "market": "Pakistan locally assembled; common used-market vehicle",
+      "dimensions_mm": {
+        "length": 3300,
+        "width": 1405,
+        "height": 1410
+      },
+      "wheelbase_mm": 2175,
+      "engine_options_cc": [
+        800
+      ],
+      "visual_notes": [
+        "Very compact upright 5-door hatchback silhouette",
+        "Short bonnet, narrow track and simple upright glasshouse",
+        "VX/VXR and Euro-II details plus later grille/bumper/light changes require separate photo verification"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/mehran/specifications/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/mehran/",
+      "official_spec_source": null,
+      "confidence": "PakWheels specification page for base dimensions; exact year-by-year facelift mapping remains pending"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Wagon R",
+      "generation": "Pakistan-local 1st launch generation",
+      "code": "R06A/K10B local-market family; verify chassis mapping",
+      "years": "2014-2021 (local production period; confirm year/trim boundaries)",
+      "market": "Pakistan locally assembled",
+      "dimensions_mm": {
+        "length": 3600,
+        "width": 1475,
+        "height": 1670
+      },
+      "wheelbase_mm": 2400,
+      "engine_options_cc": [
+        998
+      ],
+      "visual_notes": [
+        "Tall narrow boxy kei-style hatchback with upright roof and high seating position",
+        "Large vertical rear hatch and upright rear lamps",
+        "Local bumper, grille, wheel covers and cabin differ from Japanese FA Wagon R; do not reuse JDM body unchanged"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/specifications/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/",
+      "official_spec_source": null,
+      "confidence": "PakWheels model specifications; local/JDM exterior differentiation and yearly trims need image verification"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Wagon R",
+      "generation": "Japanese FA-series Wagon R reference",
+      "code": "FA (exact subcode varies by year/grade)",
+      "years": "2012-2017 reference generation",
+      "market": "Imported/JDM examples in Pakistan",
+      "dimensions_mm": {
+        "length": 3395,
+        "width": 1475,
+        "height": 1640
+      },
+      "wheelbase_mm": 2425,
+      "engine_options_cc": [
+        658
+      ],
+      "visual_notes": [
+        "Smaller Japanese kei-car body than Pakistan-local Wagon R",
+        "Distinctive FA-series front fascia and rear lamp/quarter-glass treatment",
+        "Model as separate body asset from local 1000cc Wagon R"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/fa/2012-2017/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/wagon-r/fa/2012-2017/",
+      "official_spec_source": null,
+      "confidence": "PakWheels FA model specification page; grade-specific body details require multi-angle confirmation"
+    },
+    {
+      "make": "Suzuki",
+      "model": "Swift",
+      "generation": "Pakistan-local 2nd generation (RS413-based)",
+      "code": "RS413 / M13A local configuration",
+      "years": "2010-2021 (facelift and production-year boundaries to verify)",
+      "market": "Pakistan locally assembled",
+      "dimensions_mm": {
+        "length": 3755,
+        "width": 1690,
+        "height": 1510
+      },
+      "wheelbase_mm": 2390,
+      "engine_options_cc": [
+        1328
+      ],
+      "visual_notes": [
+        "Rounded compact hatchback with short overhangs and wide stance",
+        "Distinctive rounded headlamp/grille and rear hatch geometry",
+        "Keep early and later facelift fascia details as separate variants after image comparison"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/suzuki/swift/2009-2017/",
+      "visual_source": "https://www.pakwheels.com/new-cars/suzuki/swift/2009-2017/",
+      "official_spec_source": "https://cache2.pakwheels.com/system/brochures/450/original/Suzuki-Swift-2018-PK.pdf",
+      "confidence": "PakWheels generation page and 2018 brochure dimensions; exact local facelift year/trim mapping still needs verification"
+    },
+    {
+      "make": "Honda",
+      "model": "City",
+      "generation": "4th generation GD pre-facelift",
+      "code": "GD1/GD8 family (Pakistan variants)",
+      "years": "2003-2006",
+      "market": "Pakistan locally assembled",
+      "dimensions_mm": {
+        "length": 4310,
+        "width": 1690,
+        "height": 1510
+      },
+      "wheelbase_mm": null,
+      "engine_options_cc": [
+        1298
+      ],
+      "visual_notes": [
+        "Sharp angled compact sedan body and high rear deck",
+        "Slim swept headlights with small trapezoid grille and chrome strip",
+        "Pre-facelift lamp and bumper geometry must not be merged with 2006 facelift"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/honda/city/2003-2006/",
+      "visual_source": "https://www.pakwheels.com/new-cars/honda/city/2003-2006/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation overview and dimensions; exact local trim-level appearance needs photo check"
+    },
+    {
+      "make": "Honda",
+      "model": "City",
+      "generation": "4th generation GD facelift",
+      "code": "GD1/GD8 facelift family",
+      "years": "2006-2009",
+      "market": "Pakistan locally assembled",
+      "dimensions_mm": {
+        "length": 4390,
+        "width": 1690,
+        "height": 1485
+      },
+      "wheelbase_mm": null,
+      "engine_options_cc": [
+        1339,
+        1497
+      ],
+      "visual_notes": [
+        "Same GD cabin/overall architecture but revised front and rear lamps/grilles",
+        "Facelift adds extended body dimensions and altered lamp/grille details",
+        "Build separate fascia variant; do not simply swap a badge on pre-facelift mesh"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/honda/city/2006-2009/",
+      "visual_source": "https://www.pakwheels.com/new-cars/honda/city/2006-2009/",
+      "official_spec_source": null,
+      "confidence": "PakWheels facelift specifications; detailed trim appearance still needs multi-angle reference validation"
+    },
+    {
+      "make": "Honda",
+      "model": "City",
+      "generation": "5th generation GM2 Pakistan-market",
+      "code": "GM2",
+      "years": "2009-2021 (multiple local facelifts; exact year split pending)",
+      "market": "Pakistan locally assembled",
+      "dimensions_mm": {
+        "length": 4395,
+        "width": 1695,
+        "height": 1480
+      },
+      "wheelbase_mm": null,
+      "engine_options_cc": [
+        1339,
+        1497
+      ],
+      "visual_notes": [
+        "More rounded and wider-looking sedan silhouette than GD",
+        "Front fascia, grille and headlamps revised across 2014 and 2017 updates",
+        "Separate 2009 launch, 2014 facelift and 2017 facelift visual variants after confirming lamp/bumpers"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/honda/city/2009-2021/",
+      "visual_source": "https://www.pakwheels.com/new-cars/honda/city/2009-2021/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation overview and dimensions; individual facelift mesh details pending"
+    },
+    {
+      "make": "Honda",
+      "model": "Civic",
+      "generation": "8th generation FD Pakistan-market (Reborn)",
+      "code": "FD1/FD2 family",
+      "years": "2006-2012",
+      "market": "Pakistan locally assembled and imported variants",
+      "dimensions_mm": {
+        "length": 4540,
+        "width": 1755,
+        "height": 1435
+      },
+      "wheelbase_mm": 2700,
+      "engine_options_cc": [
+        1799
+      ],
+      "visual_notes": [
+        "Low, wide sedan stance with wedge-shaped side profile",
+        "Distinctive swept headlights, sloping bonnet and high rear deck",
+        "Pakistan VTi/Oriel trims differ in wheels, lamps and trim; avoid mixing trim details"
+      ],
+      "specs_source": "https://www.pakwheels.com/new-cars/honda/civic/2006-2012/",
+      "visual_source": "https://www.pakwheels.com/new-cars/honda/civic/2006-2012/",
+      "official_spec_source": null,
+      "confidence": "PakWheels generation and variant specification pages; exact trim-specific exterior references pending"
     }
   ],
   "required_visual_capture": [
@@ -372,5 +582,6 @@
     "LOD/collision/performance budgets and mobile testing",
     "no unlicensed photos, meshes, badges or trademarks shipped"
   ],
-  "notes": "Where dimensions are null, research is incomplete. Some year ranges and chassis codes are broad discovery identifiers and require exact local variant verification before final modelling. Do not assume all global variants were sold in Pakistan."
+  "notes": "Where dimensions are null, research is incomplete. Some year ranges and chassis codes are broad discovery identifiers and require exact local variant verification before final modelling. Do not assume all global variants were sold in Pakistan.",
+  "last_updated": "2026-12-31"
 }
