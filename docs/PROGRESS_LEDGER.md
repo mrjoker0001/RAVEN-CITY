@@ -418,3 +418,14 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - PBS policy review: Tier 1/2 products carry open-government reuse terms with attribution, but block maps/shapefiles/coordinates are specifically classified and map products may require approval/MOU or fees. Exact asset-level permission must be checked before acquisition or redistribution.
 - External source references reviewed: PMU-LGCDD SDZ plan https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/02-MC-Gujranwala.pdf and PBS data-dissemination policy https://www.pbs.gov.pk/data-dissemination/.
 - Next: acquire a lawful vector boundary or obtain a suitable georeferenced source map with scale/control points; reconcile MC 2013/2019 versus EBA/PUSP/growth extent; only then configure the existing polygon-based OSM builder. Do not promote a visually traced PDF line to verified legal boundary without independent checks.
+
+
+## Founder sequencing clarification — Gujranwala first (31 December 2026)
+
+- Founder clarified the production sequence: finish Gujranwala city development first, then test it; only after that begin detailed development of other Pakistani cities/provinces. Gujranwala is the active detailed-production focus.
+- Preserve the long-term single connected Pakistan world architecture. During Phase 1, national/regional layers are only the minimum verified context needed to place Gujranwala correctly and keep future connectivity; do not start detailed street/building production for other cities.
+- Added `production_sequence` and explicit phase/acceptance gates to `godot/data/pakistan_world_geography_manifest.json`.
+- Updated `docs/PAKISTAN_WORLD_GEOGRAPHY_AND_STREAMING_2026-12-31.md` with the Gujranwala-first sequence, Android founder-test gate and acceptance checklist.
+- Phase 1 includes full Gujranwala extent reconciliation; full-city GIS acquisition/validation; roads, rail, canals, terrain and buildings; neighbourhood chunks; traffic/NPCs/vehicles/businesses/interiors; evidence-based police/service placement; player/camera/mobile controls; Godot runtime and Android device testing.
+- Phase 2 (detailed work on other cities) is blocked until Gujranwala reaches the first playable acceptance standard and founder Android test is completed, with blockers fixed or explicitly accepted.
+- This is a sequencing/requirements update only. It does not claim that full Gujranwala GIS, runtime integration or Android testing is complete.
