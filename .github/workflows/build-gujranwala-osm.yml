@@ -6,6 +6,7 @@ on:
       - '.github/workflows/build-gujranwala-osm.yml'
       - 'tools/build_gujranwala_osm.py'
       - 'tools/validate_gujranwala_geojson.py'
+      - 'tools/inspect_gujranwala_planning_kmz.py'
   workflow_dispatch:
   schedule:
     - cron: "30 2 1 * *"
@@ -28,6 +29,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y osmium-tool
           osmium --version
+      - name: Acquire and inspect official planning KMZ
+        run: python3 tools/inspect_gujranwala_planning_kmz.py
       - name: Build clipped GeoJSON
         run: python3 tools/build_gujranwala_osm.py
       - name: Validate generated city data
@@ -40,5 +43,6 @@ jobs:
             godot/data/generated/gujranwala_core.geojson
             godot/data/generated/source_metadata.json
             godot/data/generated/validation_report.json
+            godot/data/planning_reference/
           if-no-files-found: error
           retention-days: 30
