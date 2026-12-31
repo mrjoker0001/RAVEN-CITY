@@ -133,6 +133,12 @@ This is the single source of truth for work already completed, current state, kn
 - Police catalogue update commit: `f6c6f9d609f49c68a6e1d4cdf56891bab06b3bc2`.
 - No 3D meshes, textures, drivable scenes or Android runtime tests were created/performed. This remains research only.
 
+### Research update — Dolphin CB500X and Hilux facelift variants (31 Dec 2026)
+- Identified the Punjab Dolphin Force heavy patrol motorcycle as Honda CB500X / CBX 500 (500cc) using official Lahore Police description plus supporting PakWheels, The News and 2018 Pakistan Auto Show video references. Gujranwala was named among Dolphin Force rollout cities. Current local operational quantity/status remains unknown; Anti-Riot 125cc motorcycle model remains unverified.
+- Updated `godot/data/pakistan_police_vehicle_uniform_catalog.json` and `docs/PAKISTAN_POLICE_VEHICLE_UNIFORM_RESEARCH_2026-12-31.md` with source evidence and modelling guidance.
+- Added Vigo Champ 2012 refresh evidence and Pakistan Revo 2021 refresh evidence to `godot/data/toyota_hilux_generation_reference_catalog.json`; updated `docs/TOYOTA_HILUX_PAKISTAN_GENERATION_RESEARCH_2026-12-31.md`. These are separate fascia/lamp/wheel packages, not new complete generations; exact Pakistan trim/model-year fitment still needs image/VIN checks.
+- Research only: no motorcycle/Hilux 3D meshes, police liveries, playable vehicles or Godot runtime tests created. All four updated files are being checked for JSON/Markdown persistence.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
