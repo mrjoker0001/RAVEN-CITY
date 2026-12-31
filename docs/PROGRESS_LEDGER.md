@@ -140,6 +140,12 @@ This is the single source of truth for work already completed, current state, kn
 - Further refined Honda CB500X visual chronology: original 2013 model, 2016 update, 2019 major redesign and 2022 USD-fork/dual-disc update. Exact Dolphin police batch year remains unverified; avoid hybrid geometry. Added year-specific reference notes to the police catalogue and research document.
 - Research only: no motorcycle/Hilux 3D meshes, police liveries, playable vehicles or Godot runtime tests created.
 
+### 3D vehicle asset build specifications — first modelling brief
+- Added `godot/data/pakistan_police_vehicle_asset_build_specs.json`: original asset pipeline, 1:1 scale convention, CB500X component/rig/collision/LOD requirements, five distinct Hilux generation/facelift packages, and validation gates.
+- Added `docs/PAKISTAN_POLICE_VEHICLE_3D_ASSET_PIPELINE_2026-12-31.md` with the official 2016 Honda CB500X dimensions and first modelling brief. Police CB500X batch year remains unverified; 2016 is a provisional baseline only.
+- Added official CB500X dimension baseline to `godot/data/pakistan_police_vehicle_uniform_catalog.json` (2095 x 830 x 1360/1390 mm; 1420 mm wheelbase; 810 mm seat; 170 mm clearance; 471 cc).
+- Reconciled Revo double-cab wheelbase in the Hilux catalogue: 3085 mm for Hilux E / Revo G/V in the 2022 Toyota Indus brochure; retained 3090 mm as an unresolved Rocco/year/trim discrepancy rather than universal value.
+- Updated `docs/TOYOTA_HILUX_PAKISTAN_GENERATION_RESEARCH_2026-12-31.md` with the source discrepancy. No mesh, GLB, Godot vehicle scene, playable vehicle or Android runtime test created.
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
