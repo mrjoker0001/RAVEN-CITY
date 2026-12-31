@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "system_id": "gujranwala_police_station_directory",
+  "source_scope": "Punjab Police CPO Gujranwala directory accessed 2026-12-31; directory names only, no inferred coordinates or footprints",
+  "provenance": [
+    {
+      "claim": "Current CPO Gujranwala directory groups police stations under ten circles.",
+      "source": "https://www.punjabpolice.gov.pk/GujranwalaDirectory",
+      "confidence": "official_directory"
+    },
+    {
+      "claim": "Gujranwala Annual Policing Plan 2024-25 records 24 police stations and a different division/circle snapshot.",
+      "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=7",
+      "confidence": "official_dated_snapshot"
+    },
+    {
+      "claim": "Police Rules describe station officer-in-charge responsibilities and station jurisdiction.",
+      "source": "https://pakrailwayspolice.gov.pk/SiteImage/Misc/files/Punjab-Police-Rules-III.pdf#page=33",
+      "confidence": "official_rules"
+    },
+    {
+      "claim": "Police Rules describe roll calls, duty allocation and inspection before duty.",
+      "source": "https://pakrailwayspolice.gov.pk/SiteImage/Misc/files/Punjab-Police-Rules-III.pdf#page=35",
+      "confidence": "official_rules"
+    }
+  ],
+  "hierarchy": [
+    "CPO Gujranwala",
+    "Circle SDPO",
+    "Police Station SHO",
+    "Station Duty Team"
+  ],
+  "directory_note": "The current official directory and 2024-25 annual plan have different station counts and structures. Preserve them as separate snapshots; do not infer boundary changes or reconcile counts without a current official boundary source.",
+  "circles": [
+    {
+      "id": "cantt_circle",
+      "label": "Cantt Circle",
+      "stations": [
+        {
+          "id": "cantt",
+          "name": "Cantt"
+        },
+        {
+          "id": "aroop",
+          "name": "Aroop"
+        }
+      ]
+    },
+    {
+      "id": "kamonki_circle",
+      "label": "Kamonki Circle",
+      "stations": [
+        {
+          "id": "city_kamonki",
+          "name": "City Kamonki"
+        },
+        {
+          "id": "saddar_kamonki",
+          "name": "Saddar Kamonki"
+        },
+        {
+          "id": "eiman_abad",
+          "name": "Eiman Abad"
+        },
+        {
+          "id": "wahndo",
+          "name": "Wahndo"
+        }
+      ]
+    },
+    {
+      "id": "khiali_circle",
+      "label": "Khiali Circle",
+      "stations": [
+        {
+          "id": "sabzi_mandi",
+          "name": "Sabzi Mandi"
+        },
+        {
+          "id": "khiali",
+          "name": "Khiali"
+        }
+      ]
+    },
+    {
+      "id": "kotwali_circle",
+      "label": "Kotwali Circle",
+      "stations": [
+        {
+          "id": "baghbanpura",
+          "name": "Baghbanpura"
+        },
+        {
+          "id": "kotwali",
+          "name": "Kotwali"
+        },
+        {
+          "id": "gerjakh",
+          "name": "Gerjakh"
+        }
+      ]
+    },
+    {
+      "id": "model_town_circle",
+      "label": "Model Town Circle",
+      "stations": [
+        {
+          "id": "model_town",
+          "name": "Model Town"
+        },
+        {
+          "id": "dhalay",
+          "name": "Dhalay"
+        }
+      ]
+    },
+    {
+      "id": "nosheher_virkan_circle",
+      "label": "Nosheher Virkan Circle",
+      "stations": [
+        {
+          "id": "nosheher_virkan",
+          "name": "Nosheher Virkan"
+        },
+        {
+          "id": "kot_ladha",
+          "name": "Kot Ladha"
+        },
+        {
+          "id": "titlay_aali",
+          "name": "Titlay Aali"
+        }
+      ]
+    },
+    {
+      "id": "peoples_colony_circle",
+      "label": "Peoples Colony Circle",
+      "stations": [
+        {
+          "id": "peoples_colony",
+          "name": "Peoples Colony"
+        },
+        {
+          "id": "ferozwala",
+          "name": "Ferozwala"
+        },
+        {
+          "id": "saddar_gujranwala",
+          "name": "Saddar Gujranwala"
+        }
+      ]
+    },
+    {
+      "id": "qila_dedar_singh_circle",
+      "label": "Qila Dedar Singh Circle",
+      "stations": [
+        {
+          "id": "qila_dedar_singh",
+          "name": "Qila Dedar Singh"
+        },
+        {
+          "id": "ladhywala_warraich",
+          "name": "Ladhywala Warraich"
+        }
+      ]
+    },
+    {
+      "id": "satellite_town_circle",
+      "label": "Satellite Town Circle",
+      "stations": [
+        {
+          "id": "satellite_town",
+          "name": "Satellite Town"
+        },
+        {
+          "id": "civil_line",
+          "name": "Civil Line"
+        },
+        {
+          "id": "jinnah_road",
+          "name": "Jinnah Road"
+        }
+      ]
+    },
+    {
+      "id": "wazirabad_circle",
+      "label": "Wazirabad Circle",
+      "stations": [
+        {
+          "id": "saddar_wazirabad",
+          "name": "Saddar Wazirabad"
+        },
+        {
+          "id": "city_wazirabad",
+          "name": "City Wazirabad"
+        },
+        {
+          "id": "ahmad_nagar",
+          "name": "Ahmad Nagar"
+        },
+        {
+          "id": "ali_pur_chatha",
+          "name": "Ali Pur Chatha"
+        },
+        {
+          "id": "gakhar_mandi",
+          "name": "Gakhar Mandi"
+        },
+        {
+          "id": "sohdara",
+          "name": "Sohdara"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No station coordinates, surveyed footprints, interiors, parking capacity, current SHO names or staff rosters asserted.",
+    "Station-scoped dispatch is a gameplay key only until official jurisdiction polygons are available.",
+    "No real police calls or emergency-service integration."
+  ]
+}
