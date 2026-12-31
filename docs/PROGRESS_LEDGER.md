@@ -828,3 +828,8 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Latest automated geometry-data commit: `b3cb04ba810934ed5db777ee2a2ecd58f33b41e0`; attribution README commit: `9175c07b5517a335f10acdb18a122b7218c75f9b`.
 - Use only as low-detail historical administrative context; no city footprint or municipal boundary has been selected. Do not expand the OSM extraction bbox yet. Continue current PLGA Town Corporation and revenue-estate geometry research.
 - No payment, external contact, main merge, Godot runtime test or Android device test.
+
+
+### COD-AB reference regression test (1 January 2027)
+- Added `tests/test_gujranwala_codab_reference.py` and included it in the existing Gujranwala OSM workflow trigger paths. It checks source metadata, four Gujranwala-district tehsil names/P-codes, parent hierarchy, valid Polygon geometries and source-area/geodesic-area agreement.
+- Workflow run 53024383586: `Test GIS utilities` step completed successfully after the new test was included. Remaining OSM prototype steps were still running; do not treat this as full-city or device validation.
