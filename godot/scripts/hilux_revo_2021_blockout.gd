@@ -135,13 +135,13 @@ func _build_body() -> void:
     _box("RearBumperCore", Vector3(1.82, 0.17, 0.18), Vector3(0.0, 0.67, 2.52), metal)
 
 func _build_cabin_glass() -> void:
-    _box("CabinMainShell", Vector3(1.67, 0.80, 1.56), Vector3(0.0, 1.45, -0.32), paint)
-    _box("Windshield", Vector3(1.48, 0.53, 0.035), Vector3(0.0, 1.55, -1.12), glass)
-    _box("RearCabGlass", Vector3(1.30, 0.43, 0.035), Vector3(0.0, 1.48, 0.48), glass)
+    _box("CabinMainShell", Vector3(1.67, 0.80, 1.56), Vector3(0.0, 1.34, -0.32), paint)
+    _box("Windshield", Vector3(1.48, 0.45, 0.035), Vector3(0.0, 1.48, -1.12), glass)
+    _box("RearCabGlass", Vector3(1.30, 0.38, 0.035), Vector3(0.0, 1.40, 0.48), glass)
     for side in [-1.0, 1.0]:
-        _box("FrontDoorGlass", Vector3(0.035, 0.43, 0.68), Vector3(side * 0.84, 1.55, -0.42), glass)
-        _box("RearDoorGlass", Vector3(0.035, 0.40, 0.53), Vector3(side * 0.84, 1.54, 0.20), glass)
-        _box("SideStep", Vector3(0.16, 0.09, 1.30), Vector3(side * 0.91, 0.66, -0.12), dark)
+        _box("FrontDoorGlass", Vector3(0.035, 0.38, 0.68), Vector3(side * 0.84, 1.43, -0.42), glass)
+        _box("RearDoorGlass", Vector3(0.035, 0.36, 0.53), Vector3(side * 0.84, 1.42, 0.20), glass)
+        _box("SideStep", Vector3(0.16, 0.09, 1.30), Vector3(side * 0.87, 0.66, -0.12), dark)
 
 func _build_front_and_rear() -> void:
     _box("FrontGrille", Vector3(0.74, 0.30, 0.045), Vector3(0.0, 1.13, -2.27), dark)
@@ -152,12 +152,12 @@ func _build_front_and_rear() -> void:
         _box("FogLamp", Vector3(0.13, 0.09, 0.04), Vector3(side * 0.68, 0.77, -2.42), lamp)
 
 func _build_details() -> void:
-    _box("RoofPanel", Vector3(1.65, 0.10, 1.45), Vector3(0.0, 1.85, -0.30), paint)
+    _box("RoofPanel", Vector3(1.65, 0.10, 1.45), Vector3(0.0, 1.765, -0.30), paint)
     _box("FrontNumberPlate", Vector3(0.34, 0.11, 0.025), Vector3(0.0, 0.75, -2.62), lamp)
     _box("RearNumberPlate", Vector3(0.34, 0.11, 0.025), Vector3(0.0, 0.82, 2.61), lamp)
     _box("FuelTankProxy", Vector3(0.20, 0.22, 0.30), Vector3(0.0, 0.72, 0.90), dark)
     for side in [-1.0, 1.0]:
-        _box("MirrorHousing", Vector3(0.12, 0.08, 0.16), Vector3(side * 0.91, 1.75, -0.98), dark)
+        _box("MirrorHousing", Vector3(0.12, 0.08, 0.16), Vector3(side * 0.88, 1.68, -0.98), dark)
         _box("DoorHandle", Vector3(0.025, 0.045, 0.12), Vector3(side * 0.86, 1.33, -0.10), metal)
 
 func _build_police_preview() -> void:
