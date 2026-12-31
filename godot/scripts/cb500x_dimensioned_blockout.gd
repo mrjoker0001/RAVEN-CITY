@@ -45,7 +45,9 @@ func _mat(color: Color, rough: float, metallic_value: float, _unused: float) -> 
     m.metallic = metallic_value
     return m
 
-func _mesh(node_name: String, mesh_value: Mesh, material: Material, parent: Node3D = self) -> MeshInstance3D:
+func _mesh(node_name: String, mesh_value: Mesh, material: Material, parent: Node3D = null) -> MeshInstance3D:
+    if parent == null:
+        parent = self
     var instance := MeshInstance3D.new()
     instance.name = node_name
     instance.mesh = mesh_value
@@ -54,6 +56,8 @@ func _mesh(node_name: String, mesh_value: Mesh, material: Material, parent: Node
     return instance
 
 func _box(node_name: String, size: Vector3, at: Vector3, material: Material, parent: Node3D = self) -> MeshInstance3D:
+    if parent == null:
+        parent = self
     var mesh := BoxMesh.new()
     mesh.size = size
     var instance := _mesh(node_name, mesh, material, parent)
@@ -61,6 +65,8 @@ func _box(node_name: String, size: Vector3, at: Vector3, material: Material, par
     return instance
 
 func _sphere(node_name: String, radius: float, at: Vector3, scale_value: Vector3, material: Material, parent: Node3D = self) -> MeshInstance3D:
+    if parent == null:
+        parent = self
     var mesh := SphereMesh.new()
     mesh.radius = radius
     mesh.height = radius * 2.0
@@ -70,6 +76,8 @@ func _sphere(node_name: String, radius: float, at: Vector3, scale_value: Vector3
     return instance
 
 func _cylinder(node_name: String, radius: float, height: float, at: Vector3, material: Material, parent: Node3D = self, rotate_for_axle: bool = false) -> MeshInstance3D:
+    if parent == null:
+        parent = self
     var mesh := CylinderMesh.new()
     mesh.top_radius = radius
     mesh.bottom_radius = radius
@@ -82,6 +90,8 @@ func _cylinder(node_name: String, radius: float, height: float, at: Vector3, mat
     return instance
 
 func _beam(node_name: String, a: Vector3, b: Vector3, radius: float, material: Material, parent: Node3D = self) -> MeshInstance3D:
+    if parent == null:
+        parent = self
     var direction := b - a
     var mesh := CylinderMesh.new()
     mesh.top_radius = radius
@@ -154,7 +164,7 @@ func _build_controls_and_lights() -> void:
     _sphere("RightMirror", 0.07, Vector3(0.43, 1.70, -0.43), Vector3(1.2, 0.55, 0.75), dark_mat)
     _box("Windshield", Vector3(0.36, 0.30, 0.035), Vector3(0.0, 1.62, -0.62), glass_mat)
     _box("Headlamp", Vector3(0.24, 0.15, 0.08), Vector3(0.0, 1.34, -0.70), metal_mat)
-    _box("TailLamp", Vector3(0.18, 0.09, 0.06), Vector3(0.0, 1.22, 1.00), ColorMaterial.new())
+    _box("TailLamp", Vector3(0.18, 0.09, 0.06), Vector3(0.0, 1.22, 1.00), body_mat)
     _box("InstrumentCluster", Vector3(0.25, 0.12, 0.15), Vector3(0.0, 1.48, -0.43), dark_mat)
 
 func _build_exhaust_and_details() -> void:
