@@ -9,7 +9,7 @@
     "from": "Eimanabad Morr",
     "to": "Gakkhar",
     "length_km_approx": 31.5,
-    "mode": "Electric buses on dedicated access-controlled lane",
+    "mode": "Bus rapid transit / mass-transit bus corridor: electric buses on a dedicated access-controlled lane; not a rail metro",
     "station_count_documented": 25,
     "underpasses_documented": 4,
     "underground_stations": [
@@ -21,7 +21,16 @@
       "Eminanabad Depot",
       "Gakkhar Depot"
     ],
-    "chainage_note": "RD values are station chainages in metres as printed in Annex III-A; station coordinates and exact road geometry are not supplied by this schedule."
+    "chainage_note": "RD values are station chainages in metres as printed in Annex III-A; station coordinates and exact road geometry are not supplied by this schedule.",
+    "route_geometry_status": "PENDING georeferenced PMA/NESPAK alignment",
+    "visual_concept_reference": "Punjab Transport Department, Chief Minister Vision Transport 2030, page 15 (PDF page 18); conceptual architectural model only, not survey geometry",
+    "visual_concept_reference_url": "https://transport.punjab.gov.pk/system/files/chief-minister-vision-transport-2030.pdf",
+    "public_project_summary_reference_url": "https://www.youtube.com/watch?v=BYbAdWVjf9U",
+    "source_conflicts": [
+      "May 2026 approval coverage reported 24 stations and 17–19 km underground in-principle; December 2026 PMA tender Annex III-A lists 25 stations.",
+      "Public project summaries and tender scope differ on underpass/underground descriptions; retain source-specific counts and do not merge them.",
+      "Official concept model depicts elevated-looking infrastructure, but tender scope does not establish that the entire route is elevated. Confirm each segment from engineering drawings."
+    ]
   },
   "stations": [
     {
@@ -239,7 +248,10 @@
     "Represent underground station boxes, access portals, tunnel and underpasses as separate geometry types.",
     "Keep construction status and operational status separate; the project is under construction as of the source context.",
     "Use station design drawings and site photos only as references; do not reproduce copyrighted engineering drawings or logos without permission.",
-    "Keep corridor alignment distinct from nearby feeder-bus routes."
+    "Keep corridor alignment distinct from nearby feeder-bus routes.",
+    "Treat the system as BRT/electric bus mass transit, not rail; do not add train tracks.",
+    "Do not assume the full corridor is elevated based only on the official concept model; verify structure type section-by-section.",
+    "Record source date and confidence for conflicting station, underground-section and underpass counts."
   ],
   "related_feeder_bus_routes_reported": [
     {
