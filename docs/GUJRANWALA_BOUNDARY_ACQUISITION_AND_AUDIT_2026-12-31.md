@@ -93,3 +93,8 @@ No full-city polygon or full-city OSM extract is claimed.
 - PBS GIS explains that mauza/urban maps were sourced from Boards of Revenue / Local Government and that 2023 census-block boundaries were digitized; request geometry through PBS/Revenue rather than assume open download: https://www.pbs.gov.pk/gis/ .
 - PDMA Gujranwala DDMP 2025 has district/tehsil/mouza, QH/PC and Cantonment context and hydrology/hazard maps, useful only as broad cross-check: https://pdma.punjab.gov.pk/system/files/Gujranwala%20DDMP%202025.pdf .
 - Current geometry gate remains unchanged: obtain authenticated PLGA 2025 Town Corporation and revenue-estate polygons; do not digitize these map images and label them current law.
+
+
+### Corrigendum sequence caveat
+- The final mirrored Gazette copy's 30 March 2026 page is headed “TO BE SUBSTITUTED BEARING NOTIFICATION OF EVEN NUMBER DATED 14.03.2026”, followed by a 25 March 2026 corrigendum to Notification 35 of 2026. The 25 March text appears to substitute an earlier corrigendum dated 14 March; that earlier version was not found.
+- The structured dataset now records the replacement date and uses the 25 March substituted text. Obtain both the 14 March and 25 March versions from LG&CD before treating the correction history as fully authenticated.
