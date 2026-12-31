@@ -169,6 +169,14 @@ This is the single source of truth for work already completed, current state, kn
 - Updated the vehicle asset specification, police catalogue and Godot README. Files saved in commits `59909911d5ca3227b55e9a41c8c9a20f1e1d9950` and `97dc0e3fbc06eef16f65eb6731ec2d632bdb072c`; metadata/documentation commits follow in the session history.
 - Static source review and Godot import/runtime/Android validation are still pending. The exact local police single-cab model year, cage and livery need Gujranwala photographic confirmation.
 
+
+### Toyota Hilux Vigo Champ independent blockout
+- Added `godot/scripts/hilux_vigo_champ_blockout.gd` and `godot/scenes/hilux_vigo_champ_blockout.tscn` for a distinct AN10/AN20/AN30-era Vigo Champ family, separate from Revo geometry.
+- Preview supports single-cab and double-cab silhouette selection, Champ-specific grille/headlamp/bumper placeholders and optional generic police beacon/stripe preview.
+- All envelope dimensions, wheelbase placement, wheel radius and track are explicitly provisional visual placeholders; no OEM dimensional claim is made. Exact Pakistan trim/year and body dimensions still need source reconciliation.
+- Updated Hilux asset specification, generation reference catalogue and Godot README. Script/scene commits: `4d30030dcecca977e44c3e839a6847a78651ed80`, `0aabd5d5465a47383ccf05437b95afeb73d0edcd`.
+- Static source review only; Godot import/runtime, Android, collision, physics and driving tests remain pending. This is not a final realistic mesh.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
