@@ -892,3 +892,9 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Expanded the Overture prototype acquisition script to request `division` and `division_area` as well as building/segment/connector, and to report names, subtypes, administrative level, parent division and source provenance for returned boundary candidates.
 - Only the existing tiny prototype bbox is queried; no full-city or district-wide extraction. Run 53026520159 (expanded types) was in progress and run 53026532037 (metadata enhancement) was queued at the time of this ledger entry. Await artifact inspection before recording boundary discovery.
 - Source register updated with Overture divisions documentation and strict limitations in commit fe3ea155aa57dee906cbbb927cd59b94708e26a4.
+
+
+### Overture division-area probe audit bug fixed (1 January 2027)
+- The expanded runs 53026520159 and 53026532037 failed during report construction because the candidate-name list was not initialized. The earlier basic three-layer Overture acquisition run 53026210264 succeeded and its data/QA results remain valid.
+- Fixed initialization in `tools/acquire_gujranwala_overture_prototype.py`, commit `3e129a02c4ab7e25a6a4b98d6de25d8e75e9d9b3`. The Overture division-area candidate search is not yet validated; await a fresh successful workflow run and artifact inspection.
+- Source register records the failure and fix in commit `ecbd1ab5787d1ba953c9fbe193cd8700778ff54b`.
