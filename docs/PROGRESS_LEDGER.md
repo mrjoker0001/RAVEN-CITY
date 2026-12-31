@@ -350,3 +350,10 @@ A feature is only marked COMPLETE when:
 - Integrated `PoliceStationManager` at startup after shared patrol director. Station ID is currently a gameplay jurisdiction key; accurate map dispatch still requires official jurisdiction polygons and georeferenced station positions.
 - Elite Force coordinator remains separate and district-level; no unverified DEU station/base assignment. No automatic personnel or vehicle spawning.
 - Research: `docs/GUJRANWALA_POLICE_STATION_SYSTEM_RESEARCH_2026-12-31.md`. JSON parsed successfully, station IDs checked unique, 10 circles/30 stations confirmed, manager APIs and startup integration re-fetched from GitHub. Feature commit before this ledger verification update: `be38afe6031e4837c94182754974e390fdaeaec3`. Godot runtime/Android validation pending.
+
+
+### Police station architecture — first exterior/public lobby prototype
+- Added `godot/scenes/police_station_prototype.tscn` and `godot/scripts/police_station_prototype.gd`: original modular single-storey station greybox with public entry door, shell/floor collision, windows/security bars, canopy, bilingual generic sign, reception counter, waiting benches, information board and locked staff-only door.
+- Integrated the prototype only into the fallback test world at an arbitrary temporary position. It is not placed on the imported Gujranwala GIS map because no station coordinates, surveyed footprint or entrance orientation are verified.
+- No official station name, insignia, exact real building or police security layout is copied. Final realistic materials/assets, lighting, furnishing, station-specific design and actual enter/exit interior streaming remain pending.
+- Research/status: `docs/POLICE_STATION_ARCHITECTURE_PROTOTYPE_2026-12-31.md`. GitHub persistence and structural source review pending; Godot editor import/GDScript parse, collision walk-through and Android performance testing pending.
