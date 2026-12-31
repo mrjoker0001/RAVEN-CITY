@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/build-gujranwala-osm.yml'
       - 'tools/build_gujranwala_osm.py'
+      - 'tools/osm_extract_download.py'
       - 'tools/validate_gujranwala_geojson.py'
       - 'tools/inspect_gujranwala_planning_kmz.py'
       - 'tools/extract_gujranwala_boundary_candidates.py'
@@ -13,6 +14,7 @@ on:
       - 'tests/test_gujranwala_boundary_candidates.py'
       - 'tests/test_gujranwala_kartaview_probe.py'
       - 'tests/test_gujranwala_sentinel2_search.py'
+      - 'tests/test_osm_extract_download.py'
       - 'tools/validate_pakistan_world_manifest.py'
       - 'godot/data/pakistan_world_geography_manifest.json'
   workflow_dispatch:
