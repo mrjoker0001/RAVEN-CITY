@@ -12,7 +12,7 @@ This is the single source of truth for work already completed, current state, kn
 ## Current verified state
 
 - Latest development work is on `develop-gujranwala-city`.
-- Latest known commit from this work session: `f262f0ea3afb9de88e0030e46344b5409b5fa808` (startup integration for life-simulation catalogue).
+- Latest known commit from the current session: `f29b31cfa8cd770664e56fa80fbe52e02753e647` (fallback-scene doorway interaction test rig).
 - The previous life catalogue loader commit is `1fa93190884f5e9fc0d6b8dde44b4b6cfd670c25`.
 - Files created/updated in this session were fetched again from GitHub after writing where noted in the prior turn; the new loader and startup integration commits were returned successfully by GitHub.
 - No Godot runtime/compiler is available in this workflow. GDScript syntax, project import, runtime loading, visual quality and phone performance remain unverified until opened/tested in Godot Android Editor on target hardware.
@@ -71,6 +71,16 @@ This is the single source of truth for work already completed, current state, kn
 - Startup integration: `godot/scripts/main.gd` updated in commit `f262f0ea3afb9de88e0030e46344b5409b5fa808` to load and print the life catalogue summary.
 - The loader and integration have not yet been run in Godot; do not mark runtime verified.
 
+### Door interaction — first runtime prototype code added, not yet tested
+- Reusable component: `godot/scripts/door_interactable.gd` (`RavenDoor`), commit `01dca525f247017714e9747e9f4843e9a40fd13c`.
+- Player controller now registers the player group, scans nearby `interactable_door` nodes and invokes their `interact(actor)` method; commit `ad71ddb3ee0ae035235284f6fa6fbfe897ae2f06`.
+- Mobile controls now include a top-right INTERACT button that calls the player's nearby-door interaction method; commit `b34a08ed2c86c28f33c3da787e971f9ddacab320`.
+- Keyboard E action configured in `godot/project.godot`; commit `5e9c688a9e986f2e8a05039460d26c56b8ff636e`.
+- Fallback prototype world now spawns a temporary doorway test rig; commit `f29b31cfa8cd770664e56fa80fbe52e02753e647`.
+- Door currently supports a hinged leaf, basic collision, handle, proximity prompt, open/close animation and basic locked/staff/quest/business-hours access denial.
+- This is a door-mechanism prototype only. It does NOT yet load an interior, preserve a return anchor, create real doors on OSM building frontages, or represent a finished house/shop. The demo doorway is intentionally temporary and exists only in the fallback prototype world.
+- Changed files were fetched again from GitHub and confirmed present. Godot import, GDScript parse, mobile touch behavior, physics and runtime remain untested.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
@@ -82,8 +92,8 @@ This is the single source of truth for work already completed, current state, kn
 
 ### P1 — build one complete street-to-interior vertical slice
 1. Add stable building IDs and street-frontage/door anchors to mapped/procedural buildings.
-2. Implement reusable door interaction component: mobile interaction prompt, range check, door states, animation/collision, access rules.
-3. Implement one tested exterior-to-interior transition with saved exterior transform and exact return doorway.
+2. Test and refine the new reusable door component in Godot; then add real street-frontage door anchors to mapped/procedural buildings.
+3. Implement one tested exterior-to-interior transition with saved exterior transform and exact return doorway (door opening alone is not interior entry).
 4. Build one complete home interior and one shop interior using distinct archetypes; collision, navigation, lighting and interactables.
 5. Verify enter/exit repeatedly on Android and persist relevant state.
 
@@ -116,3 +126,5 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: added Gujranwala street-life/vehicle/interior design doc and structured life catalogue.
 - 2026-12-31: added validated life-catalogue loader and integrated it into `main.gd` startup. Runtime validation pending.
 - 2026-12-31: canonical progress ledger created to prevent duplicate/restarted work.
+
+- 2026-12-31: added reusable hinged door component, player proximity interaction, mobile INTERACT button, keyboard E action and a temporary fallback-scene doorway test rig. Code is saved and GitHub-verified; runtime test pending.
