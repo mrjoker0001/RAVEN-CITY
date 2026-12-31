@@ -171,3 +171,38 @@ Use this catalogue to create a layer-by-layer comparison checklist. The page's p
 - Run #5 (52959942747) and run #6 (52960265490) both failed within approximately 7–8 seconds. Their job records exposed steps=null, and the log download endpoint returned 404. This points to a failure before useful step-level diagnostics are available; it does not establish that the GIS scripts failed.
 - The current branch head is commit fa2773a6d3178f198523b08ca651d712c057b009. The KMZ inspector now records KML document/folder hierarchy, geometry types, coordinate counts and geographic bounds in its manifest.
 - No successful KMZ manifest, GeoJSON, or Actions artifact has yet been confirmed. Do not report a generated map as ready until a run completes and the artifact is inspected.
+
+
+## Founder-approved world-map scope and boundary research (31 December 2026)
+
+### Pakistan world and first detailed city
+- RAVEN CITY is one connected Pakistan world map. Gujranwala is the first high-detail playable city inside its real position in Pakistan; it is not a detached miniature map.
+- The Pakistan-wide geographic layer will preserve the country's real outline, provinces/administrative regions, major terrain, rivers, coastline, deserts, mountain systems, highways and major settlements. Areas not yet developed to street level remain lower-detail geographic context, not fabricated detailed cities.
+- Gujranwala's detailed playable extent is a city-scale production boundary. Do not accidentally use the full 2,433 sq km district as if it were the municipal city. District and tehsil geography remain wider surrounding context and may be streamed at lower detail until separately developed.
+- Initial detailed-city boundary candidate: the current/most recent Municipal Corporation Gujranwala boundary from the official PMU-LGCDD structure-plan materials, cross-checked against the 2013 MC boundary, Established Built-up Area (EBA), Urban Growth Boundary/PUSP and the 2015 JICA/GWMC city and peri-urban outlines. Do not finalize the candidate until the source geometries have been inspected and reconciled. Preserve each dated boundary as its own layer.
+- The playable streaming extent may include a measured surrounding buffer for approach roads, canal/rail connections and transition to peri-urban/rural context. This buffer is a game coverage decision, not a claim about the municipal boundary.
+
+### Additional authoritative map evidence
+- JICA / Government of Punjab / City District Government Gujranwala, *Integrated Solid Waste Management Master Plan in Gujranwala*, Draft Final Report, Volume 1 (September 2015): https://gwmc.com.pk/media/downloads/iswm-master-plan-in-gujranwala-volume-01.pdf
+  - The opening location map explicitly distinguishes the red peri-urban boundary, green city boundary and black dashed district boundary. It depicts surrounding colonies/settlements, GT Road/N-5, Pindi Bypass, named arterial roads, Upper Chenab Canal, Lohianwala Distributary and the north-south railway corridor. It is a valuable historical spatial-reference map, not a current cadastral boundary or street-level geometry source.
+- The Urban Unit, *Gujranwala City Biodiversity Action Plan* (2025): https://urbanunit.gov.pk/Download/publications/Files/27/2025/Gujranwala-CBAP-KA20082025.pdf
+  - Contains a city-boundary/MC-boundary context map, park buffers and population-density mapping, plus city green-space and water-body inventories. Use it to guide land-use density and green-space cross-checks; its map is not a substitute for building footprints or road centerlines.
+- PMU-LGCDD Gujranwala planning portal: https://pmu-lgcdd.gop.pk/gujranwala/
+  - Publicly lists the District Gujranwala KMZ and the MC Gujranwala structure-plan map/report. The district KMZ is not itself the municipal boundary. The 2023–2043 MC Gujranwala & MC Ladhewala Warraich structure-plan materials distinguish dated MC boundary variants, existing built-up area, urban-growth/planning boundary, transport hierarchy, water/rail and proposed roads. Proposed roads must stay out of the existing drivable network until construction is independently verified.
+- Punjab LG&CD district page: https://lgcd.punjab.gov.pk/district-gujranwala
+  - Identifies Metropolitan Corporation Gujranwala and separate local governments including Kamoke, Wazirabad, Nowshera Virkan and Qila Dedar Singh. This reinforces the need to distinguish the central municipal city from the wider district and its other settlements.
+- District Gujranwala administration profile: https://gujranwala.punjab.gov.pk/district_profile
+  - Reports a district area of 2,433 sq km and 577 villages/revenue estates in its published profile. This is district context, not the area of the municipal city.
+
+### Boundary and density implementation decisions
+1. Keep separate GIS layers for national/provincial/district/tehsil/local-government boundaries, MC boundary versions, EBA, urban-growth/peri-urban references and the game's streaming boundary.
+2. Use the MC boundary candidate for high-detail city coverage only after reconciliation. Keep adjacent built-up settlements and approach corridors in a separate peri-urban streaming ring.
+3. Derive building/road density from mapped footprints, land-use and corroborated observation; do not uniformly fill empty land or extrapolate dense urban fabric into agricultural/outskirts areas.
+4. Keep existing roads, railway, canals and water bodies separate from proposed structure-plan roads and future development areas.
+5. Preserve WGS84 source geometry and provenance; transform to a local metric coordinate system only for game-mesh construction and distance calculations.
+6. Satellite imagery is a reference for validation and land-cover interpretation only unless its licence explicitly permits redistribution. The shipped map must use appropriately licensed vectors and original game art.
+
+### Builder update
+- `tools/build_gujranwala_osm.py` now supports a reviewed Osmosis `.poly` boundary via `GUJRANWALA_OSM_POLYGON`, while preserving the original tiny bbox as an explicitly labelled fallback prototype.
+- The builder records extent name, method, boundary source/confidence and the actual polygon envelope in source metadata. It refuses a missing/empty polygon and validates bbox ordering.
+- No full-city polygon is configured yet. The existing core tile remains a prototype until official planning geometries have been acquired, inspected and reconciled. Do not claim full-city map coverage from this code change.
