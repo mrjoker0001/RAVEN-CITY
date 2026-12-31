@@ -506,7 +506,7 @@ The Gazette identifies three distinct urban local areas:
 
 
 ### Overture prototype acquisition completed and inspected (1 January 2027)
-- First bounded Overture workflow run completed successfully: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53026210264 . Artifact ID 18354317710; 1,140,846 bytes compressed; SHA-256 `1924987ece923f85ed5d1319888e414cd2f004c0a664c6a0f9723d5b65b946a2`. Original ZIP contained three GeoJSON layers and a QA report (9,430,? bytes uncompressed; use per-file sizes below).
+- First bounded Overture workflow run completed successfully: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53026210264 . Artifact ID 18354317710; 1,140,846 bytes compressed; SHA-256 `1924987ece923f85ed5d1319888e414cd2f004c0a664c6a0f9723d5b65b946a2`. Original ZIP contained three GeoJSON layers and a QA report (9,434,969 bytes uncompressed; use per-file sizes below).
 - Exact bbox queried: [74.17,32.15,74.19,32.17] WGS84, the same existing prototype rectangle only. Overture returned:
   - Buildings: 13,508 Polygon features; 0 empty; 0 invalid; 7,390,183 bytes; SHA-256 `8b4773a894c8aee425cf93bbe567482da9330003a4061d86376f792b3cd8ec7c`.
   - Transportation segments: 1,985 LineStrings; 0 empty; 0 invalid; 1,477,427 bytes; SHA-256 `ed6e0b0f2e36b4a410bb1ad18c0221afa5c55ab1df403f8c1377d0a45eb559c4`.
