@@ -161,3 +161,21 @@ The public HMIS v2/v3 metadata exposes a useful research inventory beyond the MC
 - Integrated the existing conservative metadata-only probe into the Gujranwala workflow, using only the already configured 0.02° central-city prototype bbox, a 500 m sampling grid, maximum 4 API points, 36.5 seconds between requests, and zoom level 17.
 - The step is `continue-on-error` so temporary public API/rate-limit failure cannot block the GIS build. It emits metadata-only GeoJSON and a coverage report; it never downloads photo files or stores photo URLs.
 - A zero-result sample will not prove the full city lacks imagery. This is a tiny prototype-tile API smoke/coverage sample, not a full-city street-imagery audit. The run must finish before any coverage statement is made.
+
+
+## Boundary legal-status update — PLGA 2025 and Gujranwala 2026 demarcation listing (31 December 2026)
+
+- Reviewed the current Punjab legal framework rather than assuming the 2019 local-government demarcation remains operative. The Punjab Local Government Act 2025 was published in the Punjab Gazette on 20 October 2025. Section 6 requires local-area limits to be identified and demarcated by Government order published in the official Gazette; section 7 sets the classification of local governments.
+- LG&CD's current Demarcation Notifications Under PLGA 2025 page explicitly lists Gujranwala among districts with a notification entry. The Rules page lists the Punjab Demarcation, Classification and Naming of Local Areas Rules 2025 dated 26 December 2025. The exact Gujranwala notification document, authenticated map, effective date and any later corrigenda were not acquired in this pass.
+- The earlier Gujranwala PLGA 2019 order (5 November 2019) identifies Metropolitan Corporation Gujranwala as local area 09100, records a 2017-census population of 2,477,375, and enumerates revenue estates and census blocks. This is now catalogued as historical legal evidence, not automatically as the current boundary.
+- The 2025 MC Gujranwala / MC Ladhewala Warraich SDZ structure-plan map depicts MC Boundary 2019 separately from MC 2013, EBA and planning boundaries. This confirms that these boundary classes must remain distinct, but does not resolve the post-2025 legal status.
+- Boundary acquisition gate is now: obtain the PLGA 2025 Gujranwala demarcation notification and authenticated map; check effective date, amendments/corrigenda and transition status; reconcile with the 2019 order/map, Cantonment and other special jurisdictions; then acquire the native GIS feature with CRS, accuracy, vintage and written game/commercial reuse terms.
+- No current 2025/2026 Gujranwala boundary polygon or vector has been acquired. No geometry was digitized from the PDF or inferred from census blocks. Do not expand the OSM extract until the current legal and playable extent are reviewed.
+
+Sources:
+- https://lgcd.punjab.gov.pk/system/files/PLGA_2025.pdf (Punjab Gazette, 20 Oct 2025)
+- https://lgcd.punjab.gov.pk/node/889 (PLGA 2025 demarcation notifications; Gujranwala listed)
+- https://lgcd.punjab.gov.pk/Rules (2025 demarcation rules dated 26 Dec 2025)
+- https://lgcd.punjab.gov.pk/system/files/Gujranwala_8.pdf (2019 Gujranwala demarcation order)
+- https://lgcd.punjab.gov.pk/system/files/Gujranwala_10.pdf (2019 succeeding-local-government chart)
+- https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/02-MC-Gujranwala.pdf (2025 SDZ map; historical/cartographic cross-check only)
