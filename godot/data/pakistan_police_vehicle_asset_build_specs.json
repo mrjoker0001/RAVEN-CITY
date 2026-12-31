@@ -138,7 +138,7 @@
     {
       "id": "toyota_hilux_vigo_an10_pre_champ",
       "display_name": "Toyota Hilux Vigo pre-Champ",
-      "status": "generation_reference_only",
+      "status": "independent_visual_blockout_created_dimensions_provisional_runtime_unverified",
       "body_variants": [
         "single_cabin",
         "double_cabin"
@@ -147,7 +147,23 @@
         "independent Vigo body shell; not a Revo derivative",
         "keep pre-Champ headlamps, grille, bonnet, front guards and bumpers distinct from Champ",
         "separate cab and bed geometry for single and double cabin"
-      ]
+      ],
+      "implementation_status": {
+        "script": "godot/scripts/hilux_vigo_pre_champ_blockout.gd",
+        "scene": "godot/scenes/hilux_vigo_pre_champ_blockout.tscn",
+        "body_variants": [
+          "Vigo pre-Champ Double Cab",
+          "Vigo pre-Champ Single Cab"
+        ],
+        "limitations": [
+          "primitive geometry only",
+          "all dimensional envelope, wheelbase, wheel radius and track values are visual placeholders",
+          "exact Pakistan trim/year fascia and body geometry require image/VIN validation",
+          "no drivetrain, suspension, steering, collision rig, LOD or playable vehicle",
+          "not integrated into main gameplay",
+          "Godot runtime and Android validation pending"
+        ]
+      }
     },
     {
       "id": "toyota_hilux_vigo_champ_2012",
