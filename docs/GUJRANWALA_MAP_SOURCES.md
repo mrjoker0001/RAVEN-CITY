@@ -148,3 +148,26 @@ Do not select one of these as the game's definitive extent until the KMZ and str
 - Convert only suitable geometry layers to GeoJSON using a documented tool/version (e.g. GDAL/OGR); preserve original KML attributes and source-layer names.
 - Compare the MC boundary variants and EBA against the OSM built-up footprint. Flag disagreements for review rather than auto-correcting.
 - Keep the official planning geometry as a reference overlay; use OSM/current field references for detailed roads/buildings. Planning maps are not a replacement for street-level OSM geometry.
+
+
+## Planning Support System layer catalogue (verified 31 December 2026)
+Official PMU-LGCDD Planning Support System: https://pmu-lgcdd.gop.pk/portal/
+The public web-GIS page exposes a useful layer catalogue for cross-checking the Gujranwala base map. Visible categories include:
+- **Land use / urban fabric:** residential, approved housing schemes, existing settlements, katchi abadis, rural settlements/villages, commercial, disposal sites, educational institutions and private educational institutions.
+- **Proposed transport:** bypass/ring road, farm-to-market road, road widening and structure-plan road.
+- **Boundaries / other features:** Established Built-Up Area (EBA), MC 2019, mauza, khasra, state land and union council boundaries.
+- **Transportation:** railway line, road network, motorway, primary, secondary, local and no-type roads, plus bridges/flyovers.
+- **Planning tools:** zoning analysis, Google POI, coordinate and KML inputs.
+Use this catalogue to create a layer-by-layer comparison checklist. The page's presence of a layer does not by itself establish that the layer is downloadable, current, or licensed for redistribution. Do not automate extraction or bundle its data without confirming access and reuse terms.
+
+### How these layers map to RAVEN CITY
+- Use EBA and MC 2019 as separate reference overlays; compare them with MC 2013 from the published structure plan where available.
+- Use the road network and railway as existing-transport candidates, then validate against OSM and current local observations.
+- Keep bypass/ring-road, road-widening and structure-plan-road proposals in a separate planned_transport layer, never in the drivable road graph until verified constructed.
+- Use existing settlements, housing schemes and land-use classes to guide district zoning and building-density estimates; do not use land-use colour polygons as building footprints.
+- Use bridge/flyover layers as landmark candidates and check their current existence/status before modelling.
+
+## Latest workflow status (31 December 2026)
+- Run #5 (52959942747) and run #6 (52960265490) both failed within approximately 7–8 seconds. Their job records exposed steps=null, and the log download endpoint returned 404. This points to a failure before useful step-level diagnostics are available; it does not establish that the GIS scripts failed.
+- The current branch head is commit fa2773a6d3178f198523b08ca651d712c057b009. The KMZ inspector now records KML document/folder hierarchy, geometry types, coordinate counts and geographic bounds in its manifest.
+- No successful KMZ manifest, GeoJSON, or Actions artifact has yet been confirmed. Do not report a generated map as ready until a run completes and the artifact is inspected.
