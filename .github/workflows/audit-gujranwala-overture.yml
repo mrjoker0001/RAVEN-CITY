@@ -1,0 +1,43 @@
+name: Audit Overture Gujranwala prototype sample
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop-gujranwala-city]
+    paths:
+      - '.github/workflows/audit-gujranwala-overture.yml'
+      - 'tools/acquire_gujranwala_overture_prototype.py'
+permissions:
+  contents: read
+concurrency:
+  group: gujranwala-overture-prototype
+  cancel-in-progress: false
+jobs:
+  acquire-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Gujranwala work branch
+        uses: actions/checkout@v4
+        with:
+          ref: develop-gujranwala-city
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Overture CLI and geometry QA
+        run: python -m pip install --disable-pip-version-check overturemaps shapely
+      - name: Record CLI version
+        run: overturemaps --version
+      - name: Acquire and audit only the existing prototype bbox
+        run: >-
+          python tools/acquire_gujranwala_overture_prototype.py
+          --bbox 74.17,32.15,74.19,32.17
+          --out-dir artifacts/overture-gujranwala-prototype
+      - name: Upload bounded Overture sample and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raven-city-gujranwala-overture-prototype
+          path: artifacts/overture-gujranwala-prototype/
+          if-no-files-found: warn
+          retention-days: 30
