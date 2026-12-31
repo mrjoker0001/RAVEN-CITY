@@ -652,15 +652,26 @@
       "id": "gujranwala_hyundai_shahzore_police_pickup",
       "display_name": "Hyundai Shahzore district police pickup",
       "status": "district_model_family_confirmed_exact_generation_unverified",
-      "dimensions_mm": null,
+      "dimensions_mm": {
+        "length": 4750,
+        "width": 1690,
+        "height": 1930,
+        "wheelbase": 2430
+      },
       "source": "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
       "evidence": "Gujranwala Annual Policing Plan 2024–25 lists Hyundai Shahzore 1 available / 1 required.",
       "modelling_rules": [
         "Do not select model year/body style until local reference photos or registration/technical records confirm it.",
-        "Keep police fit-out modular; no exact livery or equipment evidenced by the inventory row."
+        "Keep police fit-out modular; no exact livery or equipment evidenced by the inventory row.",
+        "Base dimensions may guide a scale reference only; confirm rear deck/body conversion and year before geometry lock."
       ],
       "implementation_status": {
         "state": "research_only_no_blockout_created"
+      },
+      "dimension_source": {
+        "url": "https://www.pakwheels.com/new-loaders/hyundai/shehzore/specifications/",
+        "confidence": "third_party_market_spec_reference",
+        "applies_to": "Pakistan-market Hyundai Shehzore H-100 base listing; not verified exact police vehicle year/body"
       }
     },
     {
@@ -672,10 +683,22 @@
       "evidence": "Gujranwala Annual Policing Plan 2024–25 lists one Foton Tunland D/C.",
       "modelling_rules": [
         "Do not assume Tunland G7/G9 or any particular year/engine.",
-        "Need local multi-angle photos, registration year or procurement specification before blockout."
+        "Need local multi-angle photos, registration year or procurement specification before blockout.",
+        "G7 dimensions are comparison-only. The district record says only Tunland D/C; do not create a G7 blockout without local year/photo/registration evidence."
       ],
       "implementation_status": {
         "state": "research_only_no_blockout_created"
+      },
+      "generation_comparison_only": {
+        "candidate": "Tunland G7",
+        "dimensions_mm": {
+          "length": 5340,
+          "width": 1940,
+          "height": 1870,
+          "wheelbase": 3110
+        },
+        "source": "https://www.fotonmotor.com/product/tunland-g7.html",
+        "confidence": "official global G7 specification; NOT assigned to Gujranwala police vehicle"
       }
     },
     {
