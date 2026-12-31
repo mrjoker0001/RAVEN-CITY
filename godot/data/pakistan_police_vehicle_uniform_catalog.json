@@ -123,13 +123,15 @@
       "name": "National Highways & Motorway Police",
       "vehicles": [
         "white marked highway patrol car (make/model not confirmed)",
-        "patrol vans and motorcycles (exact models unverified)"
+        "patrol vans and motorcycles (exact models unverified)",
+        "Toyota Hilux patrol pickup (photographed at Murree motorway; exact generation/trim unverified)"
       ],
       "uniforms": [
         "NHMP-specific uniform and insignia; verify exact pattern"
       ],
       "sources": [
-        "https://nhmp.gov.pk/storage/yearbooks/Year%20Book%20Final%202025-26.pdf"
+        "https://nhmp.gov.pk/storage/yearbooks/Year%20Book%20Final%202025-26.pdf",
+        "https://commons.wikimedia.org/wiki/File:Pakistan_Motorway_Police_Vehicle.jpg"
       ],
       "confidence": "high for unit and visual identity; exact car model unknown"
     },
@@ -204,7 +206,7 @@
     {
       "id": "traffic_white_navy_transition",
       "unit": "Traffic Police",
-      "detail": "White shirt, navy trousers, field peak cap and reflective jacket reported in 2026; rollout phased.",
+      "detail": "White shirt/navy trousers were introduced in 2026 reports, but later 2026 reporting described further changes/revisions and phased procurement; the official Punjab Police traffic page still identifies Gujranwala's wardens with bluish-grey uniform. Treat as a dated transition/conflict, not a definitive current Gujranwala uniform. Verify local issue before final NPC wardrobe.",
       "source": "https://english.aaj.tv/news/amp/330452648"
     },
     {
@@ -212,6 +214,17 @@
       "unit": "NHMP",
       "detail": "Separate unit identity; exact garment pattern needs yearbook image inspection.",
       "source": "https://nhmp.gov.pk/storage/yearbooks/Year%20Book%20Final%202025-26.pdf"
+    },
+    {
+      "id": "traffic_uniform_status_conflict_2026",
+      "unit": "Gujranwala Traffic Warden Service",
+      "detail": "Official Punjab Police page identifies Gujranwala city wardens with greyish-blue uniform; Feb 2026 reporting describes white/navy introduction; July/Aug 2026 reporting describes changes and procurement plans. Current local issue/rollout remains unresolved.",
+      "sources": [
+        "https://www.punjabpolice.gov.pk/trafficpolice",
+        "https://english.aaj.tv/news/amp/330452648",
+        "https://propakistani.pk/2026/08/12/punjab-traffic-police-to-get-new-uniforms/",
+        "https://www.24newshd.tv/26-Jul-2026/lahore-traffic-police-replace-uniform-one-year"
+      ]
     }
   ],
   "modelling_requirements": [
