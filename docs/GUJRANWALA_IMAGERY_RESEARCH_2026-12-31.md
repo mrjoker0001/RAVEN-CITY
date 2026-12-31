@@ -22,6 +22,17 @@ This note expands the existing Gujranwala GIS pipeline with independent imagery 
 - The HMIS indicator page has a Download column for tabular indicators, but that does not prove that GIS layer geometry is available for bulk download. No public vector download URL, WMS/WMTS/FeatureServer endpoint, direct Gujranwala layer file or commercial redistribution permission has been verified in this research pass.
 - Next acquisition route: inspect only documented viewer download controls and public metadata; request the specific Gujranwala built-up, urban-expansion, water-supply and sewerage datasets, CRS, vintage, accuracy, metadata and commercial-game reuse terms from The Urban Unit if no documented GIS download is offered.
 
+
+### Copernicus Data Space — Sentinel-2 STAC catalogue
+- Official STAC documentation: https://documentation.dataspace.copernicus.eu/APIs/STAC.html
+- New STAC API endpoint: https://stac.opensearch.dataspace.copernicus.eu/v1/
+- New endpoint announcement (16 October 2026): https://dataspace.copernicus.eu/news/2026-10-16-new-sfeos-stac-catalogue-endpoint
+- Sentinel-2 L2A collection is catalogued from 2015-06-27 onward. The new STAC endpoint was announced in October 2026; the previous endpoint is scheduled to be replaced on 12 January 2027. The new endpoint documents 60 unauthenticated requests per minute (per IP).
+- Copernicus Browser is listed as public/open/free and supports viewing, analysis and downloads at different levels; its current user documentation says a free account is required to use the Browser: https://dataspace.copernicus.eu/ecosystem/services/copernicus-browser and https://documentation.dataspace.copernicus.eu/Applications/Browser.html
+- Added `tools/search_gujranwala_sentinel2.py` and `tests/test_gujranwala_sentinel2_search.py`. The tool submits a single STAC Item Search for Sentinel-2 L2A by bbox/date/cloud threshold and saves scene inventory plus footprint GeoJSON. It stores metadata only; no raster assets are downloaded.
+- Workflow integration searches a broad Gujranwala regional research envelope (74.0,31.95,74.4,32.35) for 2025-01-01 through 2026-12-31 with cloud cover below 20%, limit 100. This envelope is explicitly **not** an official city/MC/playable boundary. The optional catalogue search is configured to continue if the external API is temporarily unavailable; any returned inventory is included in the workflow artifact.
+- No live STAC query has yet been confirmed by the current environment. A catalogue result is not itself a downloaded satellite raster, and Sentinel-2's 10 m bands are not a source for exact building footprints or narrow street geometry.
+
 ### OpenAerialMap
 - Platform/browser entry: https://openaerialmap.org/
 - OpenAerialMap is a discovery and sharing platform for openly contributed aerial imagery.
