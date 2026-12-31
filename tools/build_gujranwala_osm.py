@@ -13,7 +13,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 PBF = Path("/tmp/pakistan-latest.osm.pbf")
 URL = "https://download.geofabrik.de/asia/pakistan-latest.osm.pbf"
 # west,south,east,north: first playable central-city development tile
-BBOX = "74.12,32.11,74.25,74.21"
+BBOX = "74.12,32.11,74.25,32.21"
 FILTER = Path("/tmp/gujranwala-filter.txt")
 FILTER.write_text("\n".join([
     "w/highway", "w/building", "w/leisure", "w/landuse", "w/natural",
