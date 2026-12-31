@@ -10,9 +10,11 @@ var camera_yaw: float = 0.0
 var camera_pitch: float = -0.12
 var camera_pivot: Node3D
 var follow_camera: Camera3D
+var nearest_door: Node3D
 
 func _ready() -> void:
     name = "Player"
+    add_to_group("player")
     _create_character()
     _create_follow_camera()
     print("RAVEN CITY: smooth third-person follow camera ready")
@@ -25,6 +27,7 @@ func _process(delta: float) -> void:
         camera_pivot.global_position = camera_pivot.global_position.lerp(follow_target, follow_weight)
 
 func _physics_process(delta: float) -> void:
+    _refresh_nearest_door()
     var input_vector := joystick_input
     if input_vector.length() < 0.08:
         input_vector = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -100,3 +103,23 @@ func rotate_camera(delta_pixels: Vector2) -> void:
     camera_pitch = clamp(camera_pitch - delta_pixels.y * 0.004, -0.55, 0.20)
     if camera_pivot != null:
         camera_pivot.rotation = Vector3(camera_pitch, camera_yaw, 0.0)
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event.is_action_pressed("interact"):
+        interact_with_nearest_door()
+
+func _refresh_nearest_door() -> void:
+    nearest_door = null
+    var best_distance := 2.25
+    for candidate in get_tree().get_nodes_in_group("interactable_door"):
+        if not is_instance_valid(candidate):
+            continue
+        var distance := global_position.distance_to(candidate.global_position)
+        if distance <= best_distance:
+            best_distance = distance
+            nearest_door = candidate
+
+func interact_with_nearest_door() -> void:
+    if nearest_door != null and is_instance_valid(nearest_door):
+        if nearest_door.has_method("interact"):
+            nearest_door.interact(self)
