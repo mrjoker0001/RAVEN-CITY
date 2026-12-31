@@ -257,6 +257,14 @@ This is the single source of truth for work already completed, current state, kn
 - Pakistan market references distinguish FTR33 4x2 rigid and FTR33K 6x2 ten-wheeler. A third-party FTR33K overall-length field appears malformed; no dimensions are adopted for modelling. Sources: https://all.biz/pk-en/isuzu-ftr33-heavy-duty-truck-gvw-18-000-kg-4x2-forward-control-g4909 ; https://all.biz/pk-en/isuzu-ftr33k-6x2-10-wheeler-truck-g85399 ; https://docs.vis.com.pk/docs/TrucksandBusesSector201910.pdf#page=5 .
 - No blockout created: exact police procurement variant, body conversion and Gujranwala local identity remain unresolved. Runtime/Android validation not applicable to research-only update.
 
+
+
+### Gujranwala Police local support fleet inventory research
+- Added `docs/GUJRANWALA_POLICE_LOCAL_SUPPORT_FLEET_RESEARCH_2026-12-31.md` and structured district fleet/catalogue/spec records.
+- Official Gujranwala Annual Policing Plan 2024–25 lists Hilux D/C 14/20, Vigo D/C 2/4, generic pickups 123/153, prison vans 16/16, buses 9/9, ambulances 2/2, Mobile Khidmat Markaz 1/1, trucks 2/2, laboratory vehicles 4/4, water bowser 1/1, CD70 motorcycles 4, tow truck 0/1 and APC 0/1. Source: https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12 .
+- Counts are a dated district annual-plan snapshot, not live 2026 data. Generic categories lack chassis/body identity. Water bowser is not treated as a water cannon; tow truck/APC are not treated as active fleet. No blockouts created pending exact local multi-angle references and technical specs.
+- Punjab Police 2023–24 Special Branch table separately identifies a 2016 auto-rickshaw at SB/Gujranwala; regional Special Branch evidence only, not regular district patrol fleet. Source: https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169 .
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
@@ -318,3 +326,5 @@ A feature is only marked COMPLETE when:
 - 2026-12-31: researched Punjab Police Hino 17-seat bus, 27-seat mini-bus and Coaster fleet; added source-qualified catalogue/spec entries and documented why no chassis-specific blockout is yet justified.
 
 - 2026-12-31: researched Isuzu FTR police support-truck family; separated FTR33 4x2 and FTR33K 6x2 evidence, recorded Gujranwala's generic two-truck inventory, and withheld blockout pending exact chassis/body evidence.
+
+- 2026-12-31: documented Gujranwala district 2024–25 local support fleet counts, Mobile Khidmat Markaz, water bowser, tow-truck/APC shortages and Special Branch rickshaw evidence; no speculative chassis blockouts.
