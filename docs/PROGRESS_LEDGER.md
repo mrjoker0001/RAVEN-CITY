@@ -765,3 +765,13 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Expanded official GIS request to ask PBS whether its Gujranwala map products are available as native georeferenced vector data, with CRS, vintage, accuracy, schema and commercial-game reuse conditions. Commit: `bff8fe7f58bab7b46f9176f604711a4cb8c7c395`.
 - No purchase or agency contact made. Prefer free/open vector exports first; no spending without founder approval.
 - Latest branch head: `bff8fe7f58bab7b46f9176f604711a4cb8c7c395`. No merge to `main`.
+
+
+### Zero-budget GIS research continuation — PakGeoJSON free boundary lead (1 January 2027)
+- Reconfirmed repository head before work: `3ece96cb28e113d6b56366d6a25d550a0065509f` on `develop-gujranwala-city`; repository remains public and default branch remains `main`. No merge to `main`.
+- Found PakGeoJSON, an independent project offering downloadable Pakistan administrative GeoJSON down to Union Council level under CC BY 4.0. Its About page states its data derive from Pakistan Census geography and related public datasets, and explicitly says it is not affiliated with PBS/Government. Public map reports 5,884 UCs nationwide. This is a promising no-cost reference geometry source, not an authoritative PLGA 2025 Town Corporation map.
+- The Gujranwala UC GeoJSON has not yet been downloaded, inspected, hashed or validated. Its vintage/source lineage and compatibility with the Gazette's 2025 Khiali/Aroop/Peoples Town UCs remain unknown. Do not use it as legal boundary geometry or launch full-city extraction until these checks and crosswalks are completed.
+- PBS Data Dissemination page distinguishes free standard non-confidential maps published for general download from specifically classified assets that include block maps/shapefiles/geo-coordinates; customized map products may also be chargeable. Therefore no free PBS vector entitlement is assumed. Free PBS publications/portal remain research references.
+- Updated `docs/GUJRANWALA_MAP_SOURCES.md` with the PakGeoJSON lead, CC BY 4.0 attribution requirement, validation gates and PBS access caveat. Source-register commit: `b5ff21811f7e80e47b4eba926f8179711749895d`.
+- Zero-budget policy: no paid map products, subscriptions, APIs or external assets; no purchase or external contact made. Next step is to obtain and inspect the free UC GeoJSON, isolate Gujranwala candidates, compare names/counts to the 2025 Gazette and preserve its source licence/attribution.
+- No full-city polygon, full-city OSM extract, Godot runtime test or Android device test is complete. Existing 0.02-degree OSM bbox and 34 chunks remain prototype-only.
