@@ -108,7 +108,8 @@ func dispatch_nearest_unit(incident_id: String) -> String:
             continue
         if str(unit.get("jurisdiction", "")) != incident_jurisdiction:
             continue
-        if not (unit.get("supported_incidents", []) as Array).has(incident_type_id):
+        var supported_incidents: Array = unit.get("supported_incidents", [])
+        if not supported_incidents.has(incident_type_id):
             continue
         var candidate_position: Vector3 = unit.get("position", Vector3.ZERO)
         var distance := candidate_position.distance_to(incident_position)
@@ -170,12 +171,14 @@ func set_unit_off_duty(unit_id: String, off_duty: bool) -> bool:
 func get_unit_snapshot(unit_id: String) -> Dictionary:
     if not units.has(unit_id):
         return {}
-    return (units[unit_id] as Dictionary).duplicate(true)
+    var snapshot: Dictionary = units[unit_id]
+    return snapshot.duplicate(true)
 
 func get_incident_snapshot(incident_id: String) -> Dictionary:
     if not incidents.has(incident_id):
         return {}
-    return (incidents[incident_id] as Dictionary).duplicate(true)
+    var snapshot: Dictionary = incidents[incident_id]
+    return snapshot.duplicate(true)
 
 func get_dispatch_summary() -> Dictionary:
     var counts := {"available": 0, "dispatched": 0, "on_scene": 0, "off_duty": 0}
