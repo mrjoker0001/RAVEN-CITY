@@ -16,7 +16,8 @@
     "gazette_publication_date": "2026-03-04",
     "corrigendum_date": "2026-03-25",
     "corrigendum_gazette_publication_date": "2026-03-30",
-    "corrigendum_note": "The 25 March 2026 corrigendum, published 30 March 2026, corrects selected revenue-estate population figures and totals. This dataset uses corrected figures."
+    "corrigendum_note": "The mirrored final Gazette copy contains a corrigendum dated 25 March 2026 and published 30 March 2026. Its heading states it is to be substituted bearing a notification of even number dated 14 March 2026. The 25 March text corrects selected revenue-estate populations and Town Corporation totals; obtain both the 14 March and substituted 25 March versions from LG&CD to confirm the formal sequence. This dataset uses the 25 March substituted text.",
+    "corrigendum_replaces_date": "2026-03-14"
   },
   "source_provenance": {
     "gazette_mirror_url": "https://therealtimeofficial.com/wp-content/uploads/2026/07/Demarcation-Notification-under-PLGA-2025-GUJRAWALA_Revised.pdf",
@@ -346,6 +347,7 @@
     "The LG&CD PLGA 2025 demarcation index lists Gujranwala but the direct official-hosted Gujranwala Gazette PDF was not located in this research pass.",
     "The Gazette and corrigendum text was read from a mirrored PDF containing the Punjab Gazette masthead, notification number and order text.",
     "Revenue-estate names and corrected populations are transcription records only; confirm spelling and all values against an authenticated official copy.",
-    "No coordinates, boundary vertices, CRS, or geometry have been inferred from revenue-estate lists."
+    "No coordinates, boundary vertices, CRS, or geometry have been inferred from revenue-estate lists.",
+    "The final corrigendum page heading states 'TO BE SUBSTITUTED BEARING NOTIFICATION OF EVEN NUMBER DATED 14.03.2026'; the earlier 14 March version was not located. The 25 March 2026 substituted corrigendum is used pending official confirmation of the full sequence."
   ]
 }
