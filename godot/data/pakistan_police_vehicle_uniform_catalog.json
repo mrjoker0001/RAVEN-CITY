@@ -436,6 +436,40 @@
       "evidence_scope": "Historical 2010 Sargodha photo metadata identifies Isuzu NPR Euro I; not current Gujranwala evidence.",
       "source": "https://www.gettyimages.com/",
       "status": "reference_only_do_not_assign_to_current_fleet"
+    },
+    "hino_fleet": {
+      "provincial_procurement": {
+        "hino_bus_17_seater": {
+          "quantity": 1,
+          "allocation": "Anti Riot Unit"
+        },
+        "hino_mini_bus_27_seater": {
+          "quantity": 40,
+          "allocation": "Anti Riot Unit"
+        },
+        "source": "https://punjabpolice.gov.pk/system/files/APP.pdf#page=11"
+      },
+      "provincial_inventory_2024_06_30": {
+        "hino_bus": {
+          "total": 5,
+          "above_15_years": 5
+        },
+        "hino_coaster": {
+          "total": 4,
+          "age_10_to_15_years": 1,
+          "above_15_years": 3
+        },
+        "source": "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169",
+        "note": "Provincial totals only; not Gujranwala allocation or proof of current serviceability."
+      },
+      "chassis_identity": "unknown_for_police_17_seater_27_seater_and_older_coaster_fleet",
+      "modelling_decision": "research_only_no_blockout_until_chassis_body_builder_dimensions_and_visual_evidence_are_verified",
+      "reference_lead": {
+        "model": "Hino GB XZU730R",
+        "engine_cc": 4009,
+        "source": "https://sharazicars.pk/buses/hino-gb-price-in-pakistan/",
+        "confidence": "third_party discovery lead only; not evidence of police fleet identity"
+      }
     }
   }
 }
