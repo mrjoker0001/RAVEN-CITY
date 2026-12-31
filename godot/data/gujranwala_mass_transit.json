@@ -115,7 +115,29 @@
         ],
         "extracted_from": "PDF text/visual index only; original high-resolution drawing not inspected",
         "prohibited_use": "Do not digitize, georeference, or derive GPS/station positions from this description"
-      }
+      },
+      "verification_status": "Document text and page footer confirmed; original map image still not visually inspected",
+      "confirmed_page_details": {
+        "eia_document_number": "5005-01",
+        "printed_page": "1-7",
+        "figure": "1.2(a)",
+        "drawing_title": "ROUTE - COI MAP",
+        "title_block_client": "Punjab Mass Transit Authority (PMA)",
+        "title_block_consultant": "National Engineering Services Pakistan (NESPAK)",
+        "project": "Gujranwala Mass Transit Corridor, Gujranwala",
+        "extracted_map_elements": [
+          "north arrow",
+          "coordinate/grid frame",
+          "scale bar",
+          "west-east alignment",
+          "eastern bend",
+          "proposed alignment",
+          "ROW markings",
+          "COI markings"
+        ],
+        "screenshot_access": "PDF page screenshot retrieval failed during research; exact grid labels, CRS, scale value and linework remain unverified"
+      },
+      "separate_figure_1_2_b_rule": "Printed page 1-8 is a separate COI map; its extracted title block does not identify Gujranwala. Do not assume it belongs to Gujranwala."
     }
   },
   "stations": [
