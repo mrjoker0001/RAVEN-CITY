@@ -83,3 +83,13 @@ No verified MC boundary vector has yet been acquired in this development workflo
 5. Only then define the combined city play area and streaming buffer, generate a reviewed Osmosis .poly, run structural/topology/area QA, and expand OSM extraction.
 
 No full-city polygon or full-city OSM extract is claimed.
+
+
+## Further official geometry leads — revenue estates / mouzas (31 December 2026)
+- The official LG&CD **Tehsil Council Sadar Gujranwala** map is issued by the Deputy Commissioner / Demarcation Officer Gujranwala. It shows mouza boundaries, roads, Cantonment Board and proposed/existing municipal jurisdictions at a printed scale of 1 inch = 2 km: https://lgcd.punjab.gov.pk/system/files/Tehsil%20Council%20Sadar%20Gujranwala.pdf . This is an older administrative map with PLGA 2019-era municipal classes, not the new PLGA 2025 Town Corporation boundary.
+- It provides useful revenue-estate name cross-checks (e.g. Arup, Nandipur, Lohian Wala, Abdal, Sango Wali, Chak Jagna, Jandiala Baghwala, Rattoki, Ado Rai, Chian Wali, Eminabad and Thatha Panj Hattan), but its map image is not a verified current vector.
+- The LG&CD Division Wise Demarcation Maps index lists Gujranwala Division: https://lgcd.punjab.gov.pk/node/605 . A PLGA 2025 three-Town-Corporation map was not yet located in the accessible indexed files.
+- PULSE public GIS (https://lis.pulse.gop.pk/) is based on Mussavie maps, but its own disclaimer says property lines are indicative and not legal boundaries; complete parcel details require login. No public Town Corporation export was verified.
+- PBS GIS explains that mauza/urban maps were sourced from Boards of Revenue / Local Government and that 2023 census-block boundaries were digitized; request geometry through PBS/Revenue rather than assume open download: https://www.pbs.gov.pk/gis/ .
+- PDMA Gujranwala DDMP 2025 has district/tehsil/mouza, QH/PC and Cantonment context and hydrology/hazard maps, useful only as broad cross-check: https://pdma.punjab.gov.pk/system/files/Gujranwala%20DDMP%202025.pdf .
+- Current geometry gate remains unchanged: obtain authenticated PLGA 2025 Town Corporation and revenue-estate polygons; do not digitize these map images and label them current law.
