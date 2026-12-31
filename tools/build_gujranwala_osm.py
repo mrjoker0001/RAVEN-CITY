@@ -21,8 +21,8 @@ BOUNDARY_SOURCE = os.environ.get("GUJRANWALA_BOUNDARY_SOURCE", "prototype_bbox_o
 BOUNDARY_CONFIDENCE = os.environ.get("GUJRANWALA_BOUNDARY_CONFIDENCE", "provisional")
 FILTER_EXPRESSIONS = [
     "nwr/highway", "nwr/building", "nwr/leisure", "nwr/landuse",
-    "nwr/natural", "nwr/waterway", "nwr/railway", "n/amenity",
-    "nw/shop", "n/tourism", "n/historic"
+    "nwr/natural", "nwr/waterway", "nwr/railway", "nwr/amenity",
+    "nwr/shop", "nwr/tourism", "nwr/historic", "nwr/public_transport"
 ]
 
 def run(*args):
@@ -100,7 +100,8 @@ meta = {
     "source": "© OpenStreetMap contributors",
     "license": "Open Database License (ODbL) 1.0",
     "source_url": "https://www.openstreetmap.org/copyright",
-    "extract_source_url": URL
+    "extract_source_url": URL,
+    "tag_filter_expressions": FILTER_EXPRESSIONS
 }
 (OUT / "source_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 with geojson.open(encoding="utf-8") as stream:
