@@ -42,7 +42,21 @@ def inspect_geojson(path, bbox_values):
         counts[geom.geom_type] += 1
         if not bbox.covers(geom.centroid):
             centroids_outside_bbox += 1
-        for source in (feature.get("properties") or {}).get("sources", []):
+        properties = feature.get("properties") or {}
+        if path.stem.endswith("_division") or path.stem.endswith("_division_area"):
+            names = properties.get("names") or {}
+            named_division_candidates.append({
+                "id": feature.get("id"),
+                "name": names.get("primary") or properties.get("name"),
+                "subtype": properties.get("subtype"),
+                "class": properties.get("class"),
+                "admin_level": properties.get("admin_level"),
+                "country": properties.get("country"),
+                "region": properties.get("region"),
+                "parent_division_id": properties.get("parent_division_id"),
+                "sources": properties.get("sources", [])
+            })
+        for source in properties.get("sources", []):
             source_datasets[source.get("dataset", "unknown")] += 1
             source_licenses[source.get("license", "unspecified")] += 1
             value = source.get("confidence")
@@ -73,6 +87,7 @@ def inspect_geojson(path, bbox_values):
         "feature_count": len(data.get("features", [])),
         "geometry_types": dict(counts),
         "source_dataset_records": dict(source_datasets),
+        "named_division_candidates": named_division_candidates[:200],
         "source_licenses": dict(source_licenses),
         "source_confidence": confidence_stats,
         "centroid_outside_bbox_count": centroids_outside_bbox,
