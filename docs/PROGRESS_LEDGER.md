@@ -151,6 +151,11 @@ This is the single source of truth for work already completed, current state, kn
 - Added standalone `godot/scenes/cb500x_dimensioned_blockout.tscn`; it is intentionally not wired into `main.tscn` or the main gameplay scene.
 - Updated `godot/data/pakistan_police_vehicle_asset_build_specs.json` with implementation status and limitations; updated `godot/README.md` with preview instructions.
 - Static source review only: checked scene/script paths, helper defaults and material assignments. No Godot binary/editor runtime test, Android import, physics rig, ride controls or final realistic motorcycle asset verified.
+### First Toyota Hilux Revo 2021-refresh blockout implementation
+- Added `godot/scripts/hilux_revo_2021_blockout.gd` and standalone `godot/scenes/hilux_revo_2021_blockout.tscn`.
+- Blockout uses the documented double-cab Revo baseline: 5325 mm length, 3085 mm wheelbase, 1815 mm height; selectable wide-body 1855 mm G/V preview and standard-width 1800 mm Hilux E preview. The wheel radius/track are explicitly provisional visual placeholders, not OEM specifications.
+- Includes primitive chassis, wheels, cab/glazing, bonnet, pickup bed, front/rear fascia placeholders and an optional generic police preview module. It is not wired into the main game scene.
+- Updated asset-build specification and Godot README. Static source review only; no Godot import/runtime, physics, steering, suspension, drivable vehicle or Android test. No finished realistic mesh/GLB exists.
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
