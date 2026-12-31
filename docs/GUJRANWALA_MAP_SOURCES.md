@@ -221,3 +221,30 @@ Use this catalogue to create a layer-by-layer comparison checklist. The page's p
 - Therefore, do not automate a KML download based only on the visible KML tool label, and do not treat a user-drawn polygon as official MC geometry. The layer may still be viewable in the map, but public page text does not reveal a documented bulk-download/export URL, layer service endpoint, or redistribution permission.
 - Current verified finding: MC 2019 and EBA are distinct listed layers. Current unverified finding: any vector export capability, source dataset URL/service, geometry vintage metadata and reuse terms. Next lawful route is a documented portal export if the UI explicitly exports the selected source layer, or a direct request to PMU-LGCDD / MC Gujranwala for the MC 2019 GIS/KML/Shapefile and its metadata/licence.
 - Portal references: https://pmu-lgcdd.gop.pk/portal/ ; Gujranwala plan portal lists the district KMZ and separate MC/local-government planning resources: https://pmu-lgcdd.gop.pk/gujranwala/ .
+
+## Additional boundary evidence and safe fallback (31 December 2026)
+
+### Newly verified official planning index
+- The PMU-LGCDD Gujranwala planning page lists the district KMZ separately from Municipal Corporation Gujranwala planning resources: https://pmu-lgcdd.gop.pk/gujranwala/ .
+- The official PMU-LGCDD public upload index lists `02-MC-Gujranwala.pdf` (41 MB, dated 27 March 2025) alongside separate district, MC Kamoke, MC Qila Dedar Singh and urban-settlement plans: https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/ .
+- The MC Gujranwala SDZ PDF is described as the 2023–2043 Site Development Zone Structure Plan. Its map legend explicitly separates MC Boundary 2013 from MC Boundary 2019, and also depicts proposed planning zones and transport. This is a strong official cartographic cross-check, but the PDF itself is not yet an acquired GIS vector layer. Do not digitize a boundary from a screenshot and call it official GIS geometry.
+- The PDF URL could not be retrieved by the current web/file download environment during this session. Its 41 MB listing is verified; local PDF inspection, page extraction, vector-layer inspection and georeferencing have NOT been performed.
+
+### Independent OSM administrative-context lead
+- Geocode Earth’s OSM-derived place record identifies OSM relation 16108369 as **Gujranwala City Tehsil**, tagged administrative boundary, admin_level 7 / subdistrict, and cites an ECP Gujranwala MC image as its source: https://spatial.demo.geocode.earth/explore/place/osm/relation%3A16108369 .
+- This is a useful independent lead for the City Tehsil administrative context, but it is **not verified as the Municipal Corporation Gujranwala 2019 boundary**. Keep it in a separate city_tehsil_reference layer if geometry is later obtained. Do not use it as the MC boundary or final game-playable boundary.
+- OSM's Gujranwala city node (place=city) is only a point, not a municipal polygon: https://spatial.demo.geocode.earth/explore/place/osm/node%3A60907763 .
+
+### Urban extent cross-check
+- The Urban Unit's 2025 Gujranwala City Biodiversity Action Plan describes the city as having an approximate geographical area of 300 km² and publishes a municipal-boundary location map: https://urbanunit.gov.pk/Download/publications/Files/27/2025/Gujranwala-CBAP-KA20082025.pdf .
+- Treat the approximate 300 km² figure as broad city-context evidence only. It does not replace a dated MC boundary polygon, and the map's scale/print geometry must be inspected before any georeferencing.
+- A separate GHSL-based urban-centre analysis reports 56 km² of built-up area in 2020; this is a different definition (continuous dense built-up footprint), not a competing municipal area: https://sprawlmap.org/trends/pakistan/punjab/gujranwala/geographic-context.html .
+
+### Boundary acquisition decision
+1. Preferred: obtain the actual MC 2019 boundary GIS/KML/Shapefile plus metadata and reuse terms from PMU-LGCDD or Metropolitan Corporation Gujranwala.
+2. Secondary: use an explicitly documented PSS export only if the exported object is demonstrably the selected MC 2019 source layer, not a user-drawn analysis polygon, and terms permit use.
+3. Cross-check: inspect the official 2025 MC SDZ PDF and Urban Unit 2025 map; if the PDFs can be obtained, inspect their embedded vector/raster structure and georeference only as a provisional cartographic reference with control points and documented error.
+4. Independent context: obtain OSM relation 16108369 only as City Tehsil reference, not as MC 2019.
+5. Game boundary: after the municipal evidence is reconciled, define a separate playable streaming buffer that includes necessary road/canal/rail approaches without changing real-world scale.
+
+No official MC 2019 vector, candidate polygon, audited .poly, full-city OSM extract or Godot Android test has been produced by this evidence update.
