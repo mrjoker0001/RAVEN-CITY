@@ -13,6 +13,8 @@ on:
       - 'tools/search_gujranwala_sentinel2.py'
       - 'tools/chunk_gujranwala_geojson.py'
       - 'tests/test_gujranwala_metric_chunks.py'
+      - 'tests/test_gujranwala_plga_2025.py'
+      - 'godot/data/gujranwala_plga_2025_demarcation.json'
       - 'tests/test_gujranwala_boundary_candidates.py'
       - 'tests/test_gujranwala_kartaview_probe.py'
       - 'tests/test_gujranwala_sentinel2_search.py'
@@ -95,6 +97,7 @@ jobs:
         with:
           name: raven-city-gujranwala-osm
           path: |
+            godot/data/gujranwala_plga_2025_demarcation.json
             godot/data/generated/gujranwala_core.geojson
             godot/data/generated/source_metadata.json
             godot/data/generated/validation_report.json
