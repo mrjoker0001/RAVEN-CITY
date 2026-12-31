@@ -187,3 +187,12 @@ Sources:
 - Interpretation: no KartaView imagery was returned at those four sample points. This is not a full coverage query and does not establish that imagery is absent from the rest of Gujranwala or all of the prototype bbox.
 - The artifact contains only metadata GeoJSON/report; no images or photo URLs were downloaded. Artifact ID 18350803710, size 13,568,886 bytes, SHA-256 64ba4d7e5434a64ef02e8a8e54ef3713c578d507802a846f89373350d54c30be, expires 30 January 2027.
 - Run: https://github.com/mrjoker0001/RAVEN-CITY/actions/runs/53017432588
+
+
+## Revenue-estate geometry research leads — 31 December 2026
+- Official LG&CD Tehsil Council Sadar Gujranwala map: https://lgcd.punjab.gov.pk/system/files/Tehsil%20Council%20Sadar%20Gujranwala.pdf . Issued by the Deputy Commissioner / Demarcation Officer Gujranwala; includes mouza outlines, roads, Cantonment Board, proposed and existing municipal jurisdictions; printed scale 1 inch = 2 km. Its legend uses older local-government classes, so it is not the PLGA 2025 Town Corporation map.
+- Official LG&CD Division Wise Demarcation Maps index lists Gujranwala Division: https://lgcd.punjab.gov.pk/node/605 . No 2025 three-Town-Corporation vector/map was retrieved from the accessible indexed material.
+- PULSE public GIS: https://lis.pulse.gop.pk/ . Its own disclaimer explicitly says displayed property lines are indicative and must not be used as legal boundaries; full parcel details require login. No public export of the required 2025 local-area boundary was verified.
+- PBS GIS states that mauza/urban maps were procured from Boards of Revenue / Local Government and that 2023 census-block boundaries were digitized. This supports a formal request for the underlying mauza/census boundary data but does not prove open download or game redistribution rights: https://www.pbs.gov.pk/gis/ .
+- PDMA Gujranwala DDMP 2025 provides district/tehsil/mouza/QH/PC and Cantonment context plus rivers/nullahs; district-scale reference only: https://pdma.punjab.gov.pk/system/files/Gujranwala%20DDMP%202025.pdf .
+- These sources are research/cross-check leads only. Do not georeference a scanned map and call it the current PLGA 2025 legal geometry.
