@@ -201,6 +201,14 @@ This is the single source of truth for work already completed, current state, kn
 - Punjab Police annual report separately records Corolla Altis 1.6 M/T procurement; this establishes a procurement category, not a matching exterior livery or exact local deployment. Source: https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89 .
 - Script/scene commits: `7fbfa3f6ce267e20c4ff2dc123cd0d99c8e37546`, `7b17ac08d37b083103bb30121eb9ec6a43731e4c`. Primitive blockout only; no vehicle physics, collision rig, LOD, main-game integration, Godot runtime or Android validation.
 
+
+### Toyota Fortuner GR-S / Sigma4 police fleet blockout
+- Added `godot/scripts/fortuner_grs_sigma4_police_blockout.gd` and `godot/scenes/fortuner_grs_sigma4_police_blockout.tscn` with selectable schematic GR-S and Sigma4 fascia options.
+- Pakistan spec sheet shared dimensions: 4795 × 1855 × 1835 mm; wheelbase 2745 mm; front/rear tread 1545/1555 mm; ground clearance 279 mm. Source: https://toyotagt.com.pk/wp-content/uploads/2024/02/Fortuner-GR-Specs-sheet.pdf#page=1 .
+- Punjab Police 2023-24 annual report records Fortuner GR-S 2.8L diesel and Sigma4 2.8L diesel procurement. Source: https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=89 .
+- Gujranwala district 2024-25 inventory lists one Toyota Fortuner, but gives no year, trim or livery. Source: https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12 . Keep the local trim unknown; optional lightbar is only a generic preview, not evidence of equipment.
+- Script/scene commits: `3b42269a1208028afa00b9193a49e715b4620ef1`, `0d5e73ac36c7bd7e06105187f615ce98821fab1f`. Primitive blockout only; no vehicle physics, collision rig, LOD, main-game integration, Godot runtime or Android validation.
+
 ## Work still required — prioritized queue
 
 ### P0 — protect continuity and establish a testable build
