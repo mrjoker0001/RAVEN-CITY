@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "dataset_id": "raven_city_pakistan_world_geography",
+  "title": "RAVEN CITY Pakistan World Geographic Layer Manifest",
+  "status": "foundation_only_no_national_geometry_imported",
+  "updated_at": "2026-12-31",
+  "world_model": {
+    "type": "single_connected_geographic_world",
+    "country_context": "Pakistan",
+    "first_detailed_city": "Gujranwala",
+    "coordinate_reference_source": "WGS84 longitude_latitude",
+    "metric_working_coordinates": "Use a suitable local projected CRS per streamed region; never calculate gameplay distances directly in degrees.",
+    "geography_policy": "Preserve real-world shape, relative position, scale, terrain, waterways and transport connectivity. Unbuilt regions remain low-detail context rather than fabricated dense cities."
+  },
+  "layers": [
+    {
+      "id": "country_outline",
+      "group": "administrative_reference",
+      "target_lod": "national",
+      "geometry": "MultiPolygon",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "PBS GIS administrative maps",
+        "OCHA COD-AB Pakistan"
+      ],
+      "confidence": "unverified_geometry",
+      "notes": "Keep internationally disputed and administratively complex areas attributed to the selected source; do not silently simplify geopolitical status."
+    },
+    {
+      "id": "province_territory_boundaries",
+      "group": "administrative_reference",
+      "target_lod": "national",
+      "geometry": "MultiPolygon",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "PBS GIS",
+        "OCHA COD-AB Pakistan"
+      ],
+      "confidence": "unverified_geometry",
+      "notes": "PBS describes four provinces plus ICT, AJK and Gilgit-Baltistan and warns that administrative boundaries change."
+    },
+    {
+      "id": "district_tehsil_boundaries",
+      "group": "administrative_reference",
+      "target_lod": "regional",
+      "geometry": "MultiPolygon",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "OCHA COD-AB Pakistan",
+        "PBS Administrative Units 2023"
+      ],
+      "confidence": "unverified_geometry",
+      "notes": "Version and date every boundary. OCHA 2022 COD-AB must not be assumed current without cross-checking."
+    },
+    {
+      "id": "municipal_local_government_boundaries",
+      "group": "administrative_reference",
+      "target_lod": "city",
+      "geometry": "MultiPolygon",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "Relevant provincial Local Government departments",
+        "PBS urban area maps",
+        "PMU-LGCDD Gujranwala planning materials"
+      ],
+      "confidence": "unverified_geometry",
+      "notes": "Municipal corporation/committee boundaries are distinct from district, tehsil, built-up area and game streaming extent."
+    },
+    {
+      "id": "terrain_elevation",
+      "group": "physical_geography",
+      "target_lod": "national_to_city",
+      "geometry": "RasterDEM",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "Copernicus DEM",
+        "FABDEM"
+      ],
+      "confidence": "unverified_dataset_selection",
+      "notes": "Compare vertical datum, voids, resolution and licence before selection; retain source resolution and avoid inventing terrain."
+    },
+    {
+      "id": "rivers_waterways_lakes",
+      "group": "hydrography",
+      "target_lod": "national_to_city",
+      "geometry": "LineString_MultiLineString_Polygon",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "HydroRIVERS / HydroSHEDS",
+        "OpenStreetMap",
+        "official provincial irrigation and water-body data"
+      ],
+      "confidence": "unverified_geometry",
+      "notes": "HydroRIVERS is a generalized river network with a stated flow/catchment threshold; it is not a complete canal, distributary or urban-drain inventory."
+    },
+    {
+      "id": "coastline_desert_mountain_landforms",
+      "group": "physical_geography",
+      "target_lod": "national_to_regional",
+      "geometry": "MultiPolygon_LineString_Raster",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "Copernicus DEM",
+        "Natural Earth for low-detail cartographic context",
+        "OpenStreetMap"
+      ],
+      "confidence": "unverified_geometry",
+      "notes": "Use high-resolution/licensed sources for game terrain; low-resolution cartographic data is only for distant context."
+    },
+    {
+      "id": "primary_roads_highways",
+      "group": "transport",
+      "target_lod": "national_to_city",
+      "geometry": "LineString_MultiLineString",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "Geofabrik Pakistan OSM extract",
+        "National Highway Authority / provincial C&W records where available"
+      ],
+      "confidence": "unverified_geometry",
+      "notes": "Record road class, access, surface, bridge/tunnel and source date. Proposed roads remain separate from existing roads."
+    },
+    {
+      "id": "railways",
+      "group": "transport",
+      "target_lod": "national_to_city",
+      "geometry": "LineString_MultiLineString_Point",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "Geofabrik Pakistan OSM extract",
+        "Pakistan Railways published references"
+      ],
+      "confidence": "unverified_geometry",
+      "notes": "Separate operational, closed, abandoned and proposed alignments when evidence supports status."
+    },
+    {
+      "id": "settlements_landuse_building_footprints",
+      "group": "built_environment",
+      "target_lod": "regional_to_city",
+      "geometry": "Point_LineString_Polygon",
+      "status": "source_acquisition_pending",
+      "candidate_sources": [
+        "Geofabrik Pakistan OSM extract",
+        "official planning/land-use datasets"
+      ],
+      "confidence": "unverified_geometry",
+      "notes": "OSM coverage varies by location. Do not infer dense buildings from settlement labels or land-use polygons."
+    },
+    {
+      "id": "gujranwala_detailed_city",
+      "group": "first_detailed_city",
+      "target_lod": "city_to_building",
+      "geometry": "MultiLayer",
+      "status": "prototype_only_full_extent_pending",
+      "confidence": "prototype_bbox_only",
+      "notes": "Existing 0.02-degree central tile is a prototype only. Full city extent must reconcile MC boundary versions, EBA, planning boundary and peri-urban context before clipping."
+    }
+  ],
+  "candidate_sources": [
+    {
+      "id": "geofabrik_pakistan_osm",
+      "name": "Geofabrik Pakistan OpenStreetMap extract",
+      "url": "https://download.geofabrik.de/asia/pakistan/",
+      "data_type": "vector_transport_buildings_landuse_poi",
+      "update_cycle": "daily",
+      "license": "Open Database License (ODbL) 1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "status": "approved_candidate_with_odbl_compliance",
+      "use": "Primary broad national vector candidate; snapshot date and checksum required for every build."
+    },
+    {
+      "id": "ocha_cod_ab_pakistan",
+      "name": "OCHA COD-AB Pakistan",
+      "url": "https://data.humdata.org/dataset/cod-ab-pak",
+      "data_type": "administrative_boundaries_levels_0_to_3",
+      "source_vintage": "2022; reviewed 2024 per dataset catalogue",
+      "license": "Not clearly exposed by the RIMES mirror; verify authoritative HDX terms before redistribution",
+      "status": "candidate_only_license_and_currency_review_required",
+      "use": "Administrative cross-check candidate, not a substitute for current provincial/local-government boundaries."
+    },
+    {
+      "id": "pbs_gis",
+      "name": "Pakistan Bureau of Statistics Geography/GIS",
+      "url": "https://www.pbs.gov.pk/gis/",
+      "data_type": "administrative_hierarchy_census_and_urban_area_references",
+      "source_vintage": "Census 2023 references",
+      "license": "Confirm dataset-specific reuse terms",
+      "status": "authoritative_reference_candidate",
+      "use": "Hierarchy and boundary-change cross-check; request/download actual map layers and record terms."
+    },
+    {
+      "id": "hydrorivers",
+      "name": "HydroRIVERS / HydroSHEDS",
+      "url": "https://www.hydrosheds.org/products/hydrorivers",
+      "data_type": "generalized_global_river_network",
+      "license": "HydroSHEDS licence terms apply; retain required attribution and check redistribution conditions",
+      "status": "candidate_only_resolution_limit_documented",
+      "use": "Regional river context only; supplement canals, distributaries, drains and urban water bodies with local sources."
+    },
+    {
+      "id": "gujranwala_pmu_lgcdd",
+      "name": "PMU-LGCDD Gujranwala planning portal",
+      "url": "https://pmu-lgcdd.gop.pk/gujranwala/",
+      "data_type": "local_government_planning_boundary_landuse_transport",
+      "license": "Confirm per-layer reuse terms",
+      "status": "reference_acquisition_pending",
+      "use": "Reconcile MC 2013/2019, EBA, growth boundary and proposed versus existing transport layers."
+    }
+  ],
+  "streaming_profile": {
+    "indexing": "Use a hierarchical spatial index (quadtree or equivalent) over georeferenced source data. Tile IDs are storage/streaming keys, not substitutes for real-world coordinates.",
+    "coordinate_rules": [
+      "Keep source geometry in WGS84 with original attributes and provenance.",
+      "Transform to an appropriate metric CRS for mesh generation, physics and distance calculations.",
+      "Preserve real road lengths, intersection geometry and vehicle speeds; never rescale travel time to fake map size.",
+      "Stream adjacent tiles with overlap sufficient for roads, rivers and long features to remain continuous.",
+      "Keep administrative boundaries, built-up extent and playable streaming boundary as separate layers."
+    ],
+    "lod_profiles": [
+      {
+        "id": "national_context",
+        "target": "Pakistan-wide",
+        "content": "country/province outlines, major landforms, major rivers, coastlines, primary highways and rail corridors",
+        "status": "planned"
+      },
+      {
+        "id": "regional_context",
+        "target": "district/tehsil and intercity corridors",
+        "content": "secondary highways, settlement footprints, terrain detail and major water networks",
+        "status": "planned"
+      },
+      {
+        "id": "city_detail",
+        "target": "Gujranwala first",
+        "content": "complete verified road hierarchy, railway/canals, building footprints, land use, landmarks and municipal services",
+        "status": "planned"
+      },
+      {
+        "id": "street_detail",
+        "target": "streamed neighbourhood chunks",
+        "content": "street furniture, facade kits, sidewalks, traffic, NPCs, interiors and police/service locations",
+        "status": "planned"
+      }
+    ],
+    "quality_gates": [
+      "Every dataset has source URL, retrieval date, checksum, licence, CRS, scale/resolution and confidence.",
+      "No layer is promoted to verified until geometry, topology, extent and provenance are validated.",
+      "Existing and proposed infrastructure are stored separately.",
+      "City boundary, district boundary, built-up area and game streaming extent are never conflated.",
+      "Godot import and target-device performance must be tested before runtime completion is claimed."
+    ]
+  }
+}
