@@ -4,7 +4,7 @@ extends Node3D
 
 func _ready() -> void:
     _build_environment()
-    _build_world()
+    if FileAccess.file_exists("res://data/generated/gujranwala_core.geojson"):\n        _build_geographic_city()\n    else:\n        _build_world()
     _build_player()
     var city_catalog := GujranwalaCityData.load_catalog()
     if not city_catalog.is_empty():
@@ -143,3 +143,25 @@ func _build_player() -> void:
     overlay.set_script(load("res://scripts/mobile_controls.gd"))
     overlay.set("player_path", NodePath("../../Player"))
     controls.add_child(overlay)
+
+func _build_geographic_city() -> void:
+    # Keep a simple walkable ground and collision beneath the imported OSM tile.
+    _add_plane("GujranwalaGroundBase", Vector2(2400.0, 2400.0), Vector3(0.0, -0.16, 0.0), Color(0.24, 0.31, 0.21))
+    var ground_body := StaticBody3D.new()
+    ground_body.name = "GujranwalaGroundCollision"
+    var ground_collision := CollisionShape3D.new()
+    var ground_shape := BoxShape3D.new()
+    ground_shape.size = Vector3(2400.0, 0.2, 2400.0)
+    ground_collision.shape = ground_shape
+    ground_collision.position.y = -0.26
+    ground_body.add_child(ground_collision)
+    add_child(ground_body)
+
+    var city_script := load("res://scripts/gujranwala_geojson_world.gd")
+    if city_script == null:
+        push_error("Gujranwala GeoJSON importer script could not be loaded.")
+        return
+    var city := Node3D.new()
+    city.name = "GujranwalaGeoJSONCity"
+    city.set_script(city_script)
+    add_child(city)
