@@ -478,6 +478,43 @@
         "https://www.pakwheels.com/new-cars/suzuki/mehran/specifications/",
         "https://1cars.org/35244-suzuki-mehran-specs-price-history-pakistan.html"
       ]
+    },
+    {
+      "id": "punjab_police_prison_van_reference_family",
+      "display_name": "Punjab Police Prison Van — body-fabricated transport vehicle family",
+      "status": "research_only_chassis_generation_and_dimensions_unverified_no_3d_asset",
+      "evidence": "Gujranwala District Police Annual Policing Plan 2024-25 records 16 Prison Vans available and 16 required. Punjab Police provincial annual transport inventory separately records prison van as a category. 2021 provincial announcement approved procurement of 72 new prison vans and retrofit amenities for 300 existing vans; reported upgrades include comfortable seating and separate exhaust fans for detainees and police personnel. October 2024 provincial pilot upgrade reporting describes GPS/tracking and technology upgrades. None of these sources identifies the base chassis, body builder, model year or dimensions for the Gujranwala fleet.",
+      "visual_reference_evidence": [
+        {
+          "scope": "historical_Punjab_police_prison_van",
+          "description": "2010 Getty/AFP photo metadata identifies an Isuzu NPR Euro I police prison van in Sargodha. Historical visual evidence only; not evidence that current Gujranwala units use Isuzu NPR.",
+          "url": "https://www.gettyimages.com/"
+        },
+        {
+          "scope": "Punjab_police_new_prison_van_2021",
+          "description": "ProPakistani report describes a new prison van version and approved 72-unit procurement, with seating and exhaust fans, but the accessible article text does not identify chassis/model.",
+          "url": "https://propakistani.pk/2021/09/24/cm-buzdar-inspects-punjab-polices-new-prison-vans/"
+        },
+        {
+          "scope": "Punjab_police_prison_van_upgrade_2024",
+          "description": "IGP inspected a prison van upgrade pilot; GPS/tracking and modern technology discussed. Chassis/model not identified.",
+          "url": "https://www.thenews.com.pk/print/1240883-igp-inspects-prison-van-equipped-with-modern-facilities"
+        }
+      ],
+      "implementation_decision": "Do not create a dimensioned vehicle blockout yet. First obtain a clear current Gujranwala prison van multi-angle reference or official technical tender/specification. Build separate chassis/body generations only when identified.",
+      "source_refs": [
+        "https://punjabpolice.gov.pk/system/files/Gujranawala%202024-2025.pdf#page=12",
+        "https://punjabpolice.gov.pk/system/files/Annual%20Statutory%20Report%202023-2024_0.pdf#page=169",
+        "https://propakistani.pk/2021/09/24/cm-buzdar-inspects-punjab-polices-new-prison-vans/",
+        "https://www.thenews.com.pk/print/1240883-igp-inspects-prison-van-equipped-with-modern-facilities",
+        "https://www.gettyimages.com/"
+      ],
+      "limitations": [
+        "Gujranwala plan reports quantity/category only, not make/model/year/trim",
+        "2021 provincial procurement and 2024 upgrade reports do not identify base chassis in accessible text",
+        "Isuzu NPR Euro I image is historical Sargodha evidence and must not be used as a current Gujranwala claim",
+        "No 3D model, dimensions, physics, gameplay or runtime validation"
+      ]
     }
   ],
   "validation_gates": [
