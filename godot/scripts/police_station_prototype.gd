@@ -98,7 +98,7 @@ func _build_station() -> void:
 
     # Front windows with dark frames and simple security bars.
     for side in [-1.0, 1.0]:
-        var x := side * 4.0
+        var x: float = float(side) * 4.0
         _box(self, "FrontWindowGlass", Vector3(2.0, 1.25, 0.07), Vector3(x, 2.45, 5.62), glass)
         for bar_x in [-0.78, -0.26, 0.26, 0.78]:
             _box(self, "WindowSecurityBar", Vector3(0.045, 1.35, 0.10), Vector3(x + bar_x, 2.45, 5.54), dark)
