@@ -17,6 +17,7 @@ var water_material: StandardMaterial3D
 var railway_material: StandardMaterial3D
 var canal_material: StandardMaterial3D
 var road_surface_materials: Dictionary = {}
+var building_type_materials: Dictionary = {}
 
 func _ready() -> void:
 	road_material = _make_material(Color(0.105, 0.115, 0.12), 0.92)
@@ -203,6 +204,21 @@ func _build_roads(kind: String, coords: Variant, tags: Dictionary) -> void:
 			add_child(instance)
 			instance.create_trimesh_collision()
 
+func _building_material_for(building_kind: String) -> StandardMaterial3D:
+	if building_type_materials.has(building_kind):
+		return building_type_materials[building_kind]
+	var color := Color(0.66, 0.61, 0.53)
+	match building_kind:
+		"commercial", "retail", "supermarket": color = Color(0.70, 0.65, 0.56)
+		"industrial", "warehouse", "garages": color = Color(0.55, 0.55, 0.51)
+		"apartments", "residential", "house", "detached": color = Color(0.72, 0.66, 0.57)
+		"school", "university", "college": color = Color(0.68, 0.62, 0.49)
+		"hospital", "clinic": color = Color(0.72, 0.70, 0.63)
+		"mosque": color = Color(0.68, 0.65, 0.54)
+	var material := _make_material(color, 0.9)
+	building_type_materials[building_kind] = material
+	return material
+
 func _build_buildings(kind: String, coords: Variant, tags: Dictionary) -> void:
 	var polygons: Array = []
 	if kind == "Polygon":
@@ -212,9 +228,17 @@ func _build_buildings(kind: String, coords: Variant, tags: Dictionary) -> void:
 			polygons.append(polygon)
 	else:
 		return
-	var levels := float(tags.get("building:levels", 2))
-	var height := float(tags.get("height", levels * 3.1))
+	var building_kind := str(tags.get("building", "yes"))
+	var levels_value := str(tags.get("building:levels", "")).strip_edges()
+	var levels := 2.0
+	if levels_value.is_valid_float():
+		levels = clampf(float(levels_value), 1.0, 20.0)
+	var height_value := str(tags.get("height", "")).to_lower().replace("meters", "").replace("meter", "").replace("metres", "").replace("metre", "").replace("m", "").strip_edges()
+	var height := levels * 3.1
+	if height_value.is_valid_float():
+		height = float(height_value)
 	height = clampf(height, 2.8, 65.0)
+	var facade_material := _building_material_for(building_kind)
 	for polygon in polygons:
 		if polygon.is_empty() or polygon[0].size() < 4:
 			continue
@@ -253,7 +277,11 @@ func _build_buildings(kind: String, coords: Variant, tags: Dictionary) -> void:
 		if mesh != null:
 			var instance := MeshInstance3D.new()
 			instance.mesh = mesh
-			instance.material_override = building_material
+			instance.material_override = facade_material
+			instance.name = building_kind
+			instance.set_meta("building_type", building_kind)
+			instance.set_meta("building_height_m", height)
+			instance.set_meta("building_levels", levels)
 			add_child(instance)
 			instance.create_trimesh_collision()
 
