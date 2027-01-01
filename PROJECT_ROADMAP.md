@@ -33,3 +33,8 @@ Stability patches, balance updates, new missions, activities, vehicles, properti
 
 ## Milestone acceptance
 A milestone is complete only after the feature builds, runs on its target test device, passes defined checks, and known limitations are recorded.
+
+
+## Gujranwala master world roadmap
+
+The detailed, founder-approved production sequence and acceptance gates are maintained in [docs/RAVEN_CITY_GUJRANWALA_MASTER_WORLD_PRODUCTION_ROADMAP.md](docs/RAVEN_CITY_GUJRANWALA_MASTER_WORLD_PRODUCTION_ROADMAP.md). It covers the complete city map and street fabric, roads/bridges/canals/underpasses/flyovers, housing societies and gates, public services and institutions, markets/plazas/banks/digital-wallet franchises, buildings/interiors/accessibility, hero home/GPS navigation, vehicles/traffic, Urdu voices/NPCs, weather/audio, gameplay systems, GTA VI design study, mobile QA and strict one-task-at-a-time change control. New requests are added to the backlog and must not interrupt the active milestone.
