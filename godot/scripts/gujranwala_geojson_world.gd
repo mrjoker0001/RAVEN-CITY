@@ -16,6 +16,7 @@ var park_material: StandardMaterial3D
 var water_material: StandardMaterial3D
 var railway_material: StandardMaterial3D
 var canal_material: StandardMaterial3D
+var road_surface_materials: Dictionary = {}
 
 func _ready() -> void:
 	road_material = _make_material(Color(0.105, 0.115, 0.12), 0.92)
@@ -45,7 +46,7 @@ func _ready() -> void:
 		var kind: String = str(geometry.get("type", ""))
 		var tags: Dictionary = properties.get("tags", properties)
 		if tags.has("highway"):
-			_build_roads(kind, geometry.get("coordinates", []), str(tags.get("highway", "residential")))
+			_build_roads(kind, geometry.get("coordinates", []), tags)
 		elif tags.has("railway") and str(tags.get("railway", "")) in ["rail", "light_rail", "tram", "disused", "abandoned"]:
 			_build_linear_features(kind, geometry.get("coordinates", []), 2.2, railway_material)
 		elif tags.has("waterway") and str(tags.get("waterway", "")) in ["river", "canal", "stream", "drain", "ditch"]:
@@ -77,7 +78,15 @@ func _to_world(coord: Array) -> Vector3:
 	var z := -(lat - origin_latitude) * 110540.0
 	return Vector3(x, 0.0, z)
 
-func _road_width(road_type: String) -> float:
+func _road_width(road_type: String, tags: Dictionary = {}) -> float:
+	# Prefer mapped width. If absent, estimate from lanes/class and keep the
+	# estimate conservative; this is visual blockout data, not surveyed width.
+	var explicit_width := _parse_distance_m(tags.get("width", ""))
+	if explicit_width > 0.5 and explicit_width < 80.0:
+		return explicit_width
+	var lanes := int(str(tags.get("lanes", "0")))
+	if lanes > 0 and lanes <= 12:
+		return clampf(float(lanes) * 3.1, 2.5, 32.0)
 	match road_type:
 		"motorway", "trunk": return 13.0
 		"primary": return 10.0
@@ -86,6 +95,29 @@ func _road_width(road_type: String) -> float:
 		"residential", "unclassified": return 5.2
 		"service": return 3.5
 		_: return 2.6
+
+func _parse_distance_m(value: Variant) -> float:
+	var raw := str(value).strip_edges().to_lower()
+	if raw.is_empty():
+		return 0.0
+	var cleaned := raw.replace("meters", "").replace("meter", "").replace("metres", "").replace("metre", "").replace("m", "").strip_edges()
+	if cleaned.is_valid_float():
+		return float(cleaned)
+	return 0.0
+
+func _road_material_for_surface(surface: String) -> StandardMaterial3D:
+	if road_surface_materials.has(surface):
+		return road_surface_materials[surface]
+	var color := Color(0.105, 0.115, 0.12)
+	match surface:
+		"concrete", "concrete:plates": color = Color(0.31, 0.31, 0.29)
+		"paving_stones", "sett", "cobblestone": color = Color(0.34, 0.32, 0.28)
+		"gravel", "fine_gravel": color = Color(0.38, 0.35, 0.29)
+		"ground", "dirt", "earth", "unpaved": color = Color(0.36, 0.29, 0.20)
+		"asphalt", "chipseal": color = Color(0.105, 0.115, 0.12)
+	var material := _make_material(color, 0.94)
+	road_surface_materials[surface] = material
+	return material
 
 func _build_linear_features(kind: String, coords: Variant, width: float, material: Material) -> void:
 	var lines: Array = []
@@ -124,7 +156,7 @@ func _build_linear_features(kind: String, coords: Variant, width: float, materia
 			instance.material_override = material
 			add_child(instance)
 
-func _build_roads(kind: String, coords: Variant, road_type: String) -> void:
+func _build_roads(kind: String, coords: Variant, tags: Dictionary) -> void:
 	var lines: Array = []
 	if kind == "LineString":
 		lines.append(coords)
@@ -132,12 +164,15 @@ func _build_roads(kind: String, coords: Variant, road_type: String) -> void:
 		lines = coords
 	else:
 		return
+	var road_type := str(tags.get("highway", "residential"))
+	var width := _road_width(road_type, tags) * 0.5
+	var surface := str(tags.get("surface", ""))
+	var material := _road_material_for_surface(surface)
 	for line in lines:
 		if line.size() < 2:
 			continue
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var width := _road_width(road_type) * 0.5
 		for i in range(line.size() - 1):
 			var a := _to_world(line[i])
 			var b := _to_world(line[i + 1])
@@ -159,7 +194,12 @@ func _build_roads(kind: String, coords: Variant, road_type: String) -> void:
 		if mesh != null:
 			var instance := MeshInstance3D.new()
 			instance.mesh = mesh
-			instance.material_override = road_material
+			instance.material_override = material
+			instance.name = str(tags.get("name", road_type))
+			instance.set_meta("road_class", road_type)
+			instance.set_meta("road_surface", surface)
+			instance.set_meta("road_lanes", str(tags.get("lanes", "")))
+			instance.set_meta("road_oneway", str(tags.get("oneway", "")))
 			add_child(instance)
 			instance.create_trimesh_collision()
 
