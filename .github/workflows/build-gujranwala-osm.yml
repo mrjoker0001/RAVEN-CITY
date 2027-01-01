@@ -54,6 +54,7 @@ jobs:
       - name: Validate Pakistan world geography manifest
         run: python3 tools/validate_pakistan_world_manifest.py
       - name: Test GIS utilities
+        # Includes road-graph vertex topology, grade-separation and width provenance fixtures.
         run: python3 -m unittest discover -s tests -v
       - name: Search Sentinel-2 scene catalogue (regional research envelope only)
         continue-on-error: true
