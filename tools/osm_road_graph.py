@@ -79,6 +79,7 @@ def build_road_graph(features, extent_name="unspecified"):
                     "lanes": tags.get("lanes"),
                     "oneway": tags.get("oneway"),
                     "maxspeed": tags.get("maxspeed"),
+                    "width": tags.get("width"),
                     "surface": tags.get("surface"),
                     "bridge": tags.get("bridge"),
                     "tunnel": tags.get("tunnel"),
