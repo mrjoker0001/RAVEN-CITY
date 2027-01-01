@@ -668,3 +668,31 @@ The Gazette identifies three distinct urban local areas:
 - Official PDF link exposed by the transcription page: https://sys.lhc.gov.pk/appjudgments/2026LHC9353.pdf . Direct access to the official PDF host failed in this pass; the readable third-party transcription is a research source, not a replacement for the official signed copy.
 - This judgment adds legal context but does not provide final Form-IV schedules, census-block codes, UC maps, Town Corporation geometry or a playable city boundary. Rule 12 still requires final Form-IV lists with maps. Keep the urban and rural datasets separate.
 - No new geometry acquired or imported; no payment, contact, login, undocumented endpoint probing, full-city extraction, main merge, Godot runtime or Android test.
+
+
+## Gujranwala housing-society inventory — dedicated game layer (1 January 2027)
+
+### Official inventory and coverage caveat
+- GDA's official housing schemes overview reports 60 approved private housing schemes and 191 illegal schemes; its GDA Model Town entry is 208 acres. These are district-authority published counts, not a city-only list. GDA scheme pages include locations in Sodhra/Wazirabad and other places beyond municipal Gujranwala.
+- Official pages: https://gda.punjab.gov.pk/housing_schemes ; approved pages https://gda.punjab.gov.pk/approved-private-housing-scheme?page=0, ?page=1, ?page=2 ; banned sale/purchase notice https://gda.punjab.gov.pk/node/71 .
+
+### Priority societies and official location descriptions
+- **Master City** — official GDA page: approved LOP 2,382.87 kanal; Mouza Kotli Mughlan & Muslim Chak; Upper Chenab Canal Road/link to Sialkot Bypass. GDA's 30 Oct 2024 notice separately lists Master City & Illegal Extension among schemes banned for sale/purchase of plots/files. Approved LOP does not legalize extensions.
+- **Citi Housing Phase-I / Extensions** — GDA approval entry identifies Mouzas Adho Rai, Rattoki, Kot Baqar and Kot Momin along Upper Chenab Canal Bank Road, LOP 5,760.09 kanal; GDA 30 Oct 2024 notice lists Phase-I, Extension-I and Extension-II plus illegal extension among banned schemes. **Citi Housing Phase-II** is a separate entry: Mouza Adho Rai & Attawa, GT Road, LOP 1,042.24 kanal; preserve its separate polygon and phase status.
+- **Royal Palm City** — GDA modification/extension record: 8,474.41 kanal across Adho Rai, Attawa, Musa Pur, Mehlowal and Loriki, GT Road. Separate GDA sanction letter dated 16 Oct 2026 approves **Royal Palm City Phase-II** for 1,588 kanal, 14 marla, 218 sq ft across Thatha Panjatta, Musa Pur and Mehlowala. Keep Phase-II distinct from the prior modification/extension record.
+- Other named GDA-listed examples and mouza/road references: Bilal Garden (Khiali Shah Pur, opposite WAPDA Town/Western Bypass); Green Valley Phase-I (Jagna, Sialkot Bypass Chowk); Jinnah City (Jangna, Jinnah Road near Sialkot Bypass); University Town (Qayyampur & Garjakh near Alipur Chowk/Bypass); Punjab Garden (Vaniawala, Sialkot Road); Sharjah City (Butteranwali, Sialkot Road); Garden Town Phase-II (Aroop, Sialkot Bypass); GEHF Town (Lohianwala, Nurpur Canal Bank Road); Garden Town Phase-III (Lohianwala & Aroop, Sialkot Bypass); Al-Rasheed Garden (Wazirabad Road, Sodhra); Johar City (Butteranwali, Sangowali & Kotli Adho, Sialkot Road); Al-Falah City (Kot Khaliq/Mandiala Meer Shikaran Road); Green Valley-IV (Butteranwali, Sialkot Road); Mahfooz Garden (Dhonkal & Viroki, Wazirabad); Harram City (Gondlanwala, Alipur Road).
+- The official approved list is paginated and this note is a partial first-pass extraction, not a complete enumeration of all 60. The official illegal list and approved-list status may change; recheck before production placement.
+
+### Game representation requirements
+Each scheme must be represented with separate, sourced features: approved layout-plan polygon; built-up footprint actually visible/on ground; phases/blocks; entrances and access roads; internal road hierarchy; parks/open spaces; mosques/schools/hospitals/commercial areas; utilities/landmarks; and any unapproved extension clearly separated. A map pin or marketing outline is not a substitute for street/building geometry.
+
+### Legal and geographic status
+- GDA's 30 October 2024 notice names Citi Housing Phase-I/Extension-I/Extension-II and illegal extension, G. Magnolia Park Phase-I, Master City and illegal extension, Harram City, Prime City and illegal extension, and Madina City among schemes banned for sale/purchase of plots/files. This is included solely as a source-status annotation for accurate world-building, not investment advice.
+- Housing inventory is district-wide. Schemes at Sodhra/Wazirabad or other outlying locations must remain in district/regional context unless evidence places them within the eventual playable municipal boundary.
+- No full scheme polygon has been acquired/validated in this pass; no imagery tracing or OSM geometry import was done. The municipal playable boundary remains unresolved. Keep approved LOP, developed footprint, unapproved extension and streaming buffer as distinct layers.
+
+### Sources
+- GDA housing scheme overview and counts: https://gda.punjab.gov.pk/housing_schemes
+- GDA approved private scheme register pages: https://gda.punjab.gov.pk/approved-private-housing-scheme?page=0 ; ?page=1 ; ?page=2
+- GDA 30 Oct 2024 banned schemes notice: https://gda.punjab.gov.pk/node/71
+- GDA Royal Palm City Phase-II sanction letter (16 Oct 2026): https://gda.punjab.gov.pk/system/files/Sanction%20Letter.pdf
