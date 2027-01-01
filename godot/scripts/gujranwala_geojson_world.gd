@@ -203,6 +203,58 @@ func _build_roads(kind: String, coords: Variant, tags: Dictionary) -> void:
 			instance.set_meta("road_oneway", str(tags.get("oneway", "")))
 			add_child(instance)
 			instance.create_trimesh_collision()
+			_build_roadside_features(line, width * 2.0, tags)
+
+func _build_roadside_features(line: Array, road_width: float, tags: Dictionary) -> void:
+	# Only add generated pavements when OSM explicitly indicates a sidewalk.
+	# This avoids pretending every Pakistani street has a footpath.
+	var sidewalk_tag := str(tags.get("sidewalk", "")).to_lower()
+	var left_tag := str(tags.get("sidewalk:left", sidewalk_tag)).to_lower()
+	var right_tag := str(tags.get("sidewalk:right", sidewalk_tag)).to_lower()
+	if sidewalk_tag == "separate":
+		return # A separately mapped footway should be rendered from its own feature.
+	var has_left := left_tag in ["yes", "both", "left", "right"]
+	var has_right := right_tag in ["yes", "both", "left", "right"]
+	if not has_left and not has_right:
+		return
+	var sidewalk_width := _parse_distance_m(tags.get("sidewalk:width", tags.get("width:sidewalk", "")))
+	if sidewalk_width < 0.5 or sidewalk_width > 8.0:
+		sidewalk_width = 1.5 # Explicitly a visual fallback, not a measured width.
+	var material := _make_material(Color(0.43, 0.42, 0.38), 0.96)
+	for side_sign in [-1.0, 1.0]:
+		if side_sign < 0.0 and not has_left:
+			continue
+		if side_sign > 0.0 and not has_right:
+			continue
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(line.size() - 1):
+			var a := _to_world(line[i])
+			var b := _to_world(line[i + 1])
+			var direction := Vector2(b.x - a.x, b.z - a.z)
+			if direction.length_squared() < 0.01:
+				continue
+			var side := Vector3(-direction.normalized().y, 0.0, direction.normalized().x) * side_sign
+			var inner_a := a + side * (road_width * 0.5 + 0.08)
+			var inner_b := b + side * (road_width * 0.5 + 0.08)
+			var outer_a := inner_a + side * sidewalk_width
+			var outer_b := inner_b + side * sidewalk_width
+			inner_a.y = road_y + 0.055
+			inner_b.y = road_y + 0.055
+			outer_a.y = road_y + 0.055
+			outer_b.y = road_y + 0.055
+			_add_quad(st, inner_a, inner_b, outer_b, outer_a)
+		st.generate_normals()
+		var mesh := st.commit()
+		if mesh != null:
+			var pavement := MeshInstance3D.new()
+			pavement.mesh = mesh
+			pavement.material_override = material
+			pavement.name = "MappedSidewalk"
+			pavement.set_meta("source_sidewalk_tag", sidewalk_tag)
+			pavement.set_meta("sidewalk_width_m", sidewalk_width)
+			pavement.set_meta("width_is_estimated", _parse_distance_m(tags.get("sidewalk:width", tags.get("width:sidewalk", ""))) <= 0.5)
+			add_child(pavement)
 
 func _building_material_for(building_kind: String) -> StandardMaterial3D:
 	if building_type_materials.has(building_kind):
