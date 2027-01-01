@@ -140,6 +140,22 @@
       "retrieved": "2027-01-01",
       "licence": "Government procurement PDF; verify reuse terms",
       "use": "Confirms Gujranwala Teaching Hospital/DHQ institutional identity and opposite NBP main branch address."
+    },
+    {
+      "id": "gujranwala_medical_college_official",
+      "authority": "Gujranwala Medical College",
+      "url": "https://gmcg.edu.pk/page/contact-us",
+      "retrieved": "2027-01-01",
+      "licence": "Institutional public information; verify reuse terms",
+      "use": "Current institutional contact page gives Gondalanwala Village, Ali Pur Chitta Road address."
+    },
+    {
+      "id": "uhs_gmc_institution_directory",
+      "authority": "University of Health Sciences Lahore",
+      "url": "https://uhs.edu.pk/public-sector-institutions.php",
+      "retrieved": "2027-01-01",
+      "licence": "Public institutional directory; verify reuse terms",
+      "use": "Institution directory gives a conflicting Satellite Town / Pasrur Road address; resolve against current campus evidence."
     }
   ],
   "records": [
@@ -461,6 +477,21 @@
         "hed_private_inter_colleges_grw"
       ],
       "notes": "HED lists Gift University Chowk; resolve current campus name, location and operating status."
+    },
+    {
+      "id": "poi_gujranwala_medical_college",
+      "name": "Gujranwala Medical College",
+      "category": "medical_college",
+      "scope": "Gujranwala city fringe / address conflict pending",
+      "location_status": "conflicting_official_addresses",
+      "geometry_status": "do_not_place_final_marker_until_address_conflict_resolved",
+      "source_ids": [
+        "gujranwala_medical_college_official",
+        "uhs_gmc_institution_directory",
+        "osm_geofabrik_pakistan"
+      ],
+      "confidence": "conflicting_official_institutional_sources",
+      "notes": "GMC official contact page gives Gondalanwala Village, Ali Pur Chitta Road. UHS institution directory gives Satellite Town, Pasrur Road. Treat as an unresolved address conflict; verify current campus polygon and gates before placing. Do not create two campuses from these conflicting listings."
     }
   ],
   "police_directory": {
@@ -586,6 +617,7 @@
     "Complete housing-society and market/place inventory with phase/extension separation.",
     "Only promote records to verified geometry after source and spatial QA.",
     "Add and geocode HED public/private college and School Education Department School Information System records; verify current operation before map placement.",
-    "Add PHIMC hospital coordinate candidates with city/district scope review; verify entrances and current facility identity."
+    "Add PHIMC hospital coordinate candidates with city/district scope review; verify entrances and current facility identity.",
+    "Resolve Gujranwala Medical College address conflict: current GMC official contact page says Gondalanwala Village / Ali Pur Chitta Road, while UHS institution directory says Satellite Town / Pasrur Road; confirm the current campus site and gate before mapping."
   ]
 }
