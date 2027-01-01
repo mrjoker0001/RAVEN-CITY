@@ -10,6 +10,8 @@ on:
       - 'godot/data/gujranwala_poi_registry.json'
       - 'tools/validate_gujranwala_poi_registry.py'
       - 'tests/test_gujranwala_poi_registry.py'
+      - 'docs/GUJRANWALA_POI_INVENTORY_2027-01-01.md'
+      - 'docs/GUJRANWALA_MAP_SOURCES.md'
       - 'godot/scripts/gujranwala_geojson_world.gd'
       - 'tools/osm_extract_download.py'
       - 'tools/validate_gujranwala_geojson.py'
