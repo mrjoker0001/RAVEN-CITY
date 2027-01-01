@@ -2,6 +2,8 @@ extends Node3D
 
 ## RAVEN CITY - Pakistan environment and first third-person movement test.
 
+@export_file("*.tscn") var starting_character_scene: String = "res://scenes/hero_male.tscn"
+
 func _ready() -> void:
     _build_environment()
     if FileAccess.file_exists("res://data/generated/gujranwala_core.geojson"):
@@ -149,6 +151,7 @@ func _build_player() -> void:
     player.name = "Player"
     player.position = Vector3(0.0, 0.2, 15.0)
     player.set_script(load("res://scripts/player_controller.gd"))
+    player.set("character_scene_path", starting_character_scene)
     add_child(player)
 
     var controls := CanvasLayer.new()
