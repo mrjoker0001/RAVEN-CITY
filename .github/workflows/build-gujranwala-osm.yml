@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/build-gujranwala-osm.yml'
       - 'tools/build_gujranwala_osm.py'
+      - 'godot/scripts/gujranwala_geojson_world.gd'
       - 'tools/osm_extract_download.py'
       - 'tools/validate_gujranwala_geojson.py'
       - 'tools/inspect_gujranwala_planning_kmz.py'
@@ -105,6 +106,7 @@ jobs:
             godot/data/gujranwala_plga_2025_demarcation.json
             godot/data/generated/gujranwala_core.geojson
             godot/data/generated/source_metadata.json
+            godot/data/generated/road_network_inventory.json
             godot/data/generated/validation_report.json
             godot/data/generated/gujranwala_chunks/
             godot/data/planning_reference/
