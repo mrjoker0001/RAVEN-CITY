@@ -976,3 +976,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Ran follow-up exact-identifier searches for the Gujranwala SOR number with 14 March 2026, the corrigendum's exact substitution wording, and official LG&CD/ECP domains. No separate 14 March Gujranwala instrument or public final Form-IV/map sheet was found; results resolve to the 4 March Gazette and March corrigendum or unrelated districts. This is a search limitation, not proof that the documents do not exist.
 - Do not infer the missing instrument's wording/effect from the corrigendum heading alone. Keep the Gazette transcription provisional pending authenticated operative order and maps.
 - No geometry or licence evidence acquired; no paid access, external contact, main merge, runtime or Android test.
+
+
+### geoBoundaries PAK ADM3 exact metadata access remains blocked (1 January 2027)
+- Confirmed the current geoBoundaries catalogue snapshot is gb90 and that the PAK gbOpen index exposes ADM0–ADM3 folders. gbOpen supports commercial mapping, but source-specific CC BY 4.0/ODbL terms and attribution must be checked per boundary.
+- Tried the exact PAK ADM3 current API JSON. Browser access failed. The public GitHub mirror has the ADM3 directory, but its metadata JSON and geometry assets are Git LFS objects; the standard file fetch returned only an LFS pointer, not the 897-byte metadata object itself. Exact Pakistan boundaryLicense, source, reference year and licence details therefore remain unverified.
+- Decision: do not ingest or approve the layer based on generic gbOpen terms or the mirror repository's software licence. It is a research-only ADM3 candidate, not a PLGA 2025 city boundary. No geometry copied, payment, full-city extraction or Android test.
+- Next: obtain a readable exact metadata record through a normal public source, otherwise continue with PakGeoJSON's normal public download and free official Form-IV/map evidence.
