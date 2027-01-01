@@ -1149,3 +1149,8 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - POI registry structural validation performed against the latest JSON: all 13 integrity checks passed (unique IDs, source references across all sections, valid Rescue coordinate ranges). Python unit tests were added and CI workflow paths include the registry, validator, tests and POI research docs. However, queued CI runs 53121867707 and 53121980843 were cancelled before jobs started; no fresh successful CI run for the POI registry is confirmed yet. Do not claim CI test success.
 - M01 remains active. Continue expanding and geocoding schools, public/private hospitals, government offices, markets, malls/plazas, banks, wallet franchises, fuel stations, parks/green belts, society gates and all named crossings. M02 must not start until M01 is completed and reviewed.
 - Current branch head at this ledger entry: c2e4a8d2eaa7d2d0c841fca7e4261cd81591b124. No Godot runtime or Galaxy A17 test is claimed; main unchanged.
+
+## Founder access/interior requirement refinement (1 January 2027)
+
+- Clarified the master roadmap's universal door rule: every interactable door/gate must load its assigned interior or show a clear locked/restricted state; no empty-void entrances, wall clipping or arbitrary invisible barriers. Common homes/shops/low-priority buildings use modular interiors generated/streamed on demand, while private/staff-only/secure areas enforce believable access rules.
+- Roadmap refinement commit: db9e4b22a49ae5655578776e249ea2ff9543fa48. M01 POI registry remains the active milestone; no separate gameplay implementation was started.
