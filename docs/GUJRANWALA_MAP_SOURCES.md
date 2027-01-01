@@ -696,3 +696,23 @@ Each scheme must be represented with separate, sourced features: approved layout
 - GDA approved private scheme register pages: https://gda.punjab.gov.pk/approved-private-housing-scheme?page=0 ; ?page=1 ; ?page=2
 - GDA 30 Oct 2024 banned schemes notice: https://gda.punjab.gov.pk/node/71
 - GDA Royal Palm City Phase-II sanction letter (16 Oct 2026): https://gda.punjab.gov.pk/system/files/Sanction%20Letter.pdf
+
+
+## GDA approved housing register and layout-plan attachments (1 January 2027)
+- GDA's public approved private housing register and `Final List of Approved Schemes-60_1.pdf` are titled for **District Gujranwala & Wazirabad**, not municipal Gujranwala alone. The 60-entry list includes a separately headed approved land-subdivision section; do not equate all 60 with full-scale housing societies.
+- The live register exposes actual downloadable GDA-hosted layout-plan (LOP) attachments. Publicly indexed file labels/sizes include: WAPDA Town `LOP WAPDA TOWN.pdf.pdf` (40.17 MB); Citi Housing Phase-I group `LOP -Citi (Mod in Phase-I & Ext & Proposed Ext II).jpg` (33.71 MB); Master City `LOP -MASTER CITY.jpg` (17.18 MB); Citi Housing Phase-II `LOP -CITI HOUSING.jpg` (43.14 MB); Garden Town Phase-III (11.65 MB); Royal Palm modification/extension (7 MB); Ajwa City (9.66 MB); Harram City (2.83 MB); Fazaia (17.93 MB); DC Colony extension (12.94 MB); Canal View Phase-II (3.27 MB), plus other attachments. These are raster image/PDF references, not GIS vectors. Files still need normal-link retrieval, georeferencing feasibility review, licence/terms check, and independent spatial validation.
+- Priority entries: WAPDA Town 3,445.6 kanal (Kohluwala/Western Bypass); Citi Phase-I/Extensions group 5,760.09 kanal (Adho Rai, Rattoki, Kot Baqar, Kot Momin); Master City 2,382.87 kanal in register (Kotli Mughlan & Muslim Chak, Upper Chenab Canal Road/link Sialkot Bypass); Citi Phase-II 1,042.24 kanal (Adho Rai & Attawa); Royal Palm modification/extension 8,474.41 kanal (Adho Rai, Attawa, Musa Pur, Mehlowal, Loriki); Royal Palm Pocket Plan 221.81 kanal; Garden Town Phase-III 2,026.57 kanal; Fazaia modification/extension 786.19 kanal; DC Colony Ext-III Phase-I 2,590 kanal; Canal View Phase-II 1,866.75 kanal; Ajwa City 610.91 kanal; G. Magnolia extension 1,073.41 kanal; Prime City 369.89 kanal; Harram City 160 kanal.
+- Master City conflict requiring explicit QA: GDA approved-area notice dated 19 Nov 2024 states 2,383.87 kanal approved and remaining extensions not approved; GDA register says 2,382.87 kanal. Preserve the 1.00 kanal discrepancy pending source-document review. GDA separately published a 19 Nov 2024 warning against sale/purchase business with Master City and a 14 July 2025 “Important News Regarding Master City” notice (banner/image not yet inspected).
+- GDA 30 Oct 2024 notice lists Citi Housing Phase-I/Extension-I/Extension-II & illegal extension, G. Magnolia Park Phase-I, Master City & illegal extension, Harram City, Prime City & illegal extension, and Madina City among schemes banned for sale/purchase of plots/files. This does not erase the existence of an approved layout-plan record; represent plan approval, subsequent restrictions, and illegal extensions as distinct dated status facts.
+- District-wide register includes outlying Wazirabad/Sodhra schemes such as Taj Garden, Dream Gardens, Mahfooz Garden, S.S. Garden and Al-Karam Residencia. Do not put them into city-core playable geometry by default. The register's approved land-subdivision section is distinct from full private housing schemes.
+- No LOP file bytes acquired or georeferenced in this pass; no boundary polygon extracted. Next retrieval priorities: Master City, Citi Phase-I group, Citi Phase-II, WAPDA Town, Royal Palm. Use only the public GDA attachment links and document retrieval date, scale, orientation, source and reuse status before tracing/georeferencing.
+
+### GDA references
+- Approved private housing register: https://gda.punjab.gov.pk/approved-private-housing-scheme
+- Register pages 1–3: https://gda.punjab.gov.pk/approved-private-housing-scheme?page=1 ; `?page=2` ; `?page=3`
+- District approved list: https://gda.punjab.gov.pk/system/files/Approved.pdf
+- Final list (60 entries): https://gda.punjab.gov.pk/system/files?file=Final+List+of+Approved+Schemes-60_1.pdf
+- Master City approved-area warning (19 Nov 2024): https://gda.punjab.gov.pk/node/84
+- Master City sale/purchase warning (19 Nov 2024): https://gda.punjab.gov.pk/node/85
+- Master City later news (14 Jul 2025): https://gda.punjab.gov.pk/node/144
+- General sale/purchase ban list (30 Oct 2024): https://gda.punjab.gov.pk/node/71
