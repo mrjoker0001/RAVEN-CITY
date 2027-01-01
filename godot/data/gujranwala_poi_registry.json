@@ -1,0 +1,382 @@
+{
+  "project": "RAVEN CITY",
+  "region": "Gujranwala, Punjab, Pakistan",
+  "schema_version": 1,
+  "registry_date": "2027-01-01",
+  "status": "initial_source_backed_inventory_coordinates_pending_for_most_features",
+  "coordinate_reference": "WGS84 longitude/latitude; store [longitude, latitude] in GeoJSON; use a local metric CRS for game distances and meshes.",
+  "rules": {
+    "no_fabricated_coordinates": true,
+    "city_vs_district": "Every record carries a scope. District-wide directories must not be imported into the city core without spatial verification.",
+    "geometry": "Name/address/chainage is not a surveyed footprint. Use exact entrance and site geometry only after geospatial cross-check.",
+    "proposed_vs_existing": "Existing, proposed, under-construction, closed and unknown states must be distinct and date-stamped.",
+    "sources": "Retain source URL, authority, retrieval date, licence/reuse notes, confidence and last verification."
+  },
+  "sources": [
+    {
+      "id": "district_important_places",
+      "authority": "District Administration Gujranwala",
+      "url": "https://gujranwala.punjab.gov.pk/important-places",
+      "retrieved": "2027-01-01",
+      "licence": "Public government information; verify map/data reuse terms before redistributing extracted geometry",
+      "use": "Official landmark name and broad location context; not surveyed GIS geometry."
+    },
+    {
+      "id": "district_helplines",
+      "authority": "District Administration Gujranwala",
+      "url": "https://gujranwala.punjab.gov.pk/helplines",
+      "retrieved": "2027-01-01",
+      "licence": "Public government information; verify reuse terms",
+      "use": "Emergency service names and contacts; does not establish station footprints."
+    },
+    {
+      "id": "punjab_police_grw_directory",
+      "authority": "Punjab Police / CPO Gujranwala",
+      "url": "https://www.punjabpolice.gov.pk/GujranwalaDirectory",
+      "retrieved": "2027-01-01",
+      "licence": "Public directory; verify reuse terms",
+      "use": "Circle/station names and phone directory; district-wide scope."
+    },
+    {
+      "id": "pdma_grw_ddmp_2025",
+      "authority": "Punjab Disaster Management Authority",
+      "url": "https://pdma.punjab.gov.pk/system/files/Gujranwala%20DDMP%202025.pdf",
+      "retrieved": "2027-01-01",
+      "licence": "Government PDF; confirm reuse terms for extracted geometry",
+      "use": "Health-facility list with GPS coordinate fields and district hazard sites."
+    },
+    {
+      "id": "rescue_1122_legacy_directory",
+      "authority": "Punjab Emergency Service",
+      "url": "https://www.rescue.gov.pk/5YearofExcellence.pdf",
+      "retrieved": "2027-01-01",
+      "licence": "Government PDF; legacy publication",
+      "use": "Historical Rescue 1122 central station address; not current station verification."
+    },
+    {
+      "id": "hed_public_colleges_grw",
+      "authority": "Higher Education Department Punjab",
+      "url": "https://hed.punjab.gov.pk/DC_Gujranwala",
+      "retrieved": "2027-01-01",
+      "licence": "Public government directory; verify reuse terms",
+      "use": "Public degree-college names; includes outlying tehsils."
+    },
+    {
+      "id": "hed_autonomous_colleges_grw",
+      "authority": "Higher Education Department Punjab",
+      "url": "https://hed.punjab.gov.pk/auto_Gujranwala",
+      "retrieved": "2027-01-01",
+      "licence": "Public government directory; verify reuse terms",
+      "use": "Autonomous college listings, including Satellite Town."
+    },
+    {
+      "id": "pu_gujranwala_campus",
+      "authority": "University of the Punjab, Gujranwala Campus",
+      "url": "https://pugc.edu.pk/about",
+      "retrieved": "2027-01-01",
+      "licence": "Institutional public information; verify reuse terms",
+      "use": "Campus identity, approximate locality near Ali Pur Chowk / Rawalpindi Bypass and campus facilities."
+    },
+    {
+      "id": "pma_gmbs_tender_dec_2026",
+      "authority": "Punjab Masstransit Authority",
+      "url": "https://pma.punjab.gov.pk/system/files?file=Tender+Document_37.pdf",
+      "retrieved": "2027-01-01",
+      "licence": "Government tender PDF; verify reuse terms for geometry",
+      "use": "25-station name/chainage schedule and infrastructure scope; chainage is not GPS."
+    },
+    {
+      "id": "gda_housing_schemes",
+      "authority": "Gujranwala Development Authority",
+      "url": "https://gda.punjab.gov.pk/housing_schemes",
+      "retrieved": "2027-01-01",
+      "licence": "Public register and attachments; verify each document's reuse terms",
+      "use": "District-wide approved/illegal scheme inventory and layout-plan attachments."
+    },
+    {
+      "id": "osm_geofabrik_pakistan",
+      "authority": "OpenStreetMap contributors / Geofabrik",
+      "url": "https://download.geofabrik.de/asia/pakistan/",
+      "retrieved": "2027-01-01",
+      "licence": "ODbL 1.0",
+      "use": "Roads, building footprints, mapped POIs and physical access geometry; completeness varies."
+    }
+  ],
+  "records": [
+    {
+      "id": "poi_nishan_e_manzil",
+      "name": "Nishan-e-Manzil",
+      "category": "landmark",
+      "scope": "Gujranwala Cantonment",
+      "location_status": "broad_location_only",
+      "geometry_status": "pending_osm_and_site_footprint",
+      "source_ids": [
+        "district_important_places"
+      ],
+      "notes": "Official district page places it in Cantonment; do not infer exact footprint from text."
+    },
+    {
+      "id": "poi_gujranwala_railway_station",
+      "name": "Gujranwala Railway Station",
+      "category": "railway_station",
+      "scope": "Gujranwala city",
+      "location_status": "name_confirmed_coordinate_pending",
+      "geometry_status": "pending_rail_and_station_footprint",
+      "source_ids": [
+        "district_important_places",
+        "osm_geofabrik_pakistan"
+      ]
+    },
+    {
+      "id": "poi_liaquat_park",
+      "name": "Liaquat Park / Company Bagh",
+      "category": "park",
+      "scope": "Gujranwala city",
+      "location_status": "name_confirmed_coordinate_pending",
+      "geometry_status": "pending_park_polygon",
+      "source_ids": [
+        "district_important_places",
+        "osm_geofabrik_pakistan"
+      ]
+    },
+    {
+      "id": "poi_sheranwala_bagh",
+      "name": "Sheranwala Bagh Baradari",
+      "category": "heritage_park",
+      "scope": "Gujranwala city",
+      "location_status": "name_confirmed_coordinate_pending",
+      "geometry_status": "pending_site_and_park_polygon",
+      "source_ids": [
+        "district_important_places",
+        "osm_geofabrik_pakistan"
+      ]
+    },
+    {
+      "id": "poi_sialkoti_darwaza",
+      "name": "Sialkoti Darwaza / Brandreth Gate",
+      "category": "heritage_gate",
+      "scope": "Old Town",
+      "location_status": "name_confirmed_coordinate_pending",
+      "geometry_status": "pending_gate_footprint_and_street_approach",
+      "source_ids": [
+        "district_important_places",
+        "osm_geofabrik_pakistan"
+      ]
+    },
+    {
+      "id": "poi_lodhi_mosque_eminabad",
+      "name": "Lodhi Era Mosque of Eminabad",
+      "category": "heritage_mosque",
+      "scope": "Eminabad / district context",
+      "location_status": "broad_location_only",
+      "geometry_status": "pending_site_footprint",
+      "source_ids": [
+        "district_important_places"
+      ],
+      "notes": "Keep Eminabad distinct from Gujranwala municipal core."
+    },
+    {
+      "id": "poi_dhq_teaching_hospital",
+      "name": "DHQ / Teaching Hospital Gujranwala",
+      "category": "tertiary_hospital",
+      "scope": "Gujranwala city",
+      "location_status": "coordinate_candidate",
+      "coordinates_lon_lat": [
+        74.191712,
+        32.169034
+      ],
+      "geometry_status": "point_candidate_only_site_boundary_and_emergency_gate_pending",
+      "source_ids": [
+        "pdma_grw_ddmp_2025"
+      ],
+      "confidence": "official_report_coordinate_candidate",
+      "notes": "DDMP 2025 table labels X=32.169034 and Y=74.191712; converted to [longitude, latitude]. Verify against OSM/official current hospital entrance before use."
+    },
+    {
+      "id": "poi_rescue_central_station_legacy",
+      "name": "Rescue 1122 Central Station — Gondlanwala Chowk / Old GTS Bus Stand",
+      "category": "rescue_station",
+      "scope": "Gujranwala city",
+      "location_status": "historical_address_candidate",
+      "geometry_status": "current_site_and_entrance_unverified",
+      "source_ids": [
+        "rescue_1122_legacy_directory",
+        "district_helplines"
+      ],
+      "confidence": "low_historical_reference",
+      "notes": "Address comes from an older Punjab Emergency Service publication. District helpline confirms Rescue 1122 service/contact but not the current station address. Do not mark final until current verification."
+    },
+    {
+      "id": "poi_punjab_university_grw",
+      "name": "University of the Punjab — Gujranwala Campus",
+      "category": "university_campus",
+      "scope": "Gujranwala city / Rawalpindi Bypass",
+      "location_status": "locality_confirmed_coordinate_pending",
+      "geometry_status": "campus_polygon_gate_and_internal_roads_pending",
+      "source_ids": [
+        "pu_gujranwala_campus",
+        "osm_geofabrik_pakistan"
+      ],
+      "notes": "Institutional source places campus near Ali Pur Chowk on Rawalpindi Bypass; 81 kanal stated by campus."
+    },
+    {
+      "id": "poi_govt_degree_college_peoples_colony",
+      "name": "Government Degree College, Peoples Colony",
+      "category": "college",
+      "scope": "Gujranwala city",
+      "location_status": "name_confirmed_coordinate_pending",
+      "geometry_status": "campus_and_gate_pending",
+      "source_ids": [
+        "hed_public_colleges_grw",
+        "osm_geofabrik_pakistan"
+      ]
+    },
+    {
+      "id": "poi_govt_postgraduate_college_women_satellite",
+      "name": "Government Post Graduate College for Women, Satellite Town",
+      "category": "college",
+      "scope": "Gujranwala city",
+      "location_status": "name_confirmed_locality_coordinate_pending",
+      "geometry_status": "campus_and_gate_pending",
+      "source_ids": [
+        "hed_autonomous_colleges_grw",
+        "osm_geofabrik_pakistan"
+      ]
+    },
+    {
+      "id": "poi_satellite_town_market",
+      "name": "Satellite Town Main Market / Satellite Town Market",
+      "category": "market",
+      "scope": "Gujranwala city",
+      "location_status": "name_confirmed_coordinate_pending",
+      "geometry_status": "market_area_and_individual_frontages_pending",
+      "source_ids": [
+        "osm_geofabrik_pakistan"
+      ],
+      "notes": "Map/OSM-derived place listings are discovery leads only; reconcile market boundary and individual shopfronts."
+    }
+  ],
+  "police_directory": {
+    "source_id": "punjab_police_grw_directory",
+    "scope_warning": "Punjab Police page is a district/circle directory, not a city-core POI layer.",
+    "city_candidate_names": [
+      "Cantt",
+      "Aroop",
+      "Sabzi Mandi",
+      "Khiali",
+      "Baghbanpura",
+      "Kotwali",
+      "Gerjakh",
+      "Model Town",
+      "Dhalay",
+      "Saddar Gujranwala",
+      "Peoples Colony",
+      "Ferozwala",
+      "Satellite Town",
+      "Civil Lines",
+      "Jinnah Road"
+    ],
+    "outlying_or_separate_scope_names": [
+      "City Kamonki",
+      "Saddar Kamonki",
+      "Eimanabad",
+      "Wahndo",
+      "Nosheher Virkan",
+      "Kot Ladha",
+      "Titlay Aali",
+      "Qila Dedar Singh",
+      "Ladhywala Warraich",
+      "Saddar Wazirabad",
+      "City Wazirabad",
+      "Ahmad Nagar",
+      "Ali Pur Chatha",
+      "Gakhar Mandi",
+      "Sohdara"
+    ],
+    "coordinate_status": "not_geocoded",
+    "note": "Station names/circles must be reconciled with current jurisdiction and physical address before map placement."
+  },
+  "mass_transit": {
+    "source_id": "pma_gmbs_tender_dec_2026",
+    "mode": "dedicated electric-bus mass-transit corridor / BRT; not a rail metro",
+    "corridor": "Eimanabad Morr to Gakkhar",
+    "approximate_length_km": 31.5,
+    "tender_station_count": 25,
+    "station_names": [
+      "Sabzi Mandi",
+      "Gakkhar",
+      "DHA",
+      "Chenab Gate",
+      "Rawhali Cantt",
+      "DC Colony",
+      "Gulshan Colony",
+      "Lohinawala",
+      "Mustafa Colony",
+      "Industrial State",
+      "Railway Station",
+      "General Bus Stand",
+      "Gondianwala",
+      "Sheranwala Bagh",
+      "Sheikhupura Morr",
+      "Peoples Colony",
+      "Jinnah Colony",
+      "Kangni Wala",
+      "Sialkot Bypass",
+      "Theri Sensi",
+      "Chan Da Qila",
+      "Jalil Town",
+      "Attawa",
+      "City Housing",
+      "Eimnabad Morr"
+    ],
+    "route_geometry_status": "station_chainage_only_no_georeferenced_alignment",
+    "notes": "Do not derive GPS coordinates from station chainage. Keep station, access structure, bus lane, tunnel and underpasses separate. Check later tender addenda and as-built status."
+  },
+  "founder_watchlist": [
+    {
+      "id": "watch_jandiala_bridge",
+      "name": "Jandiala Bridge",
+      "category": "bridge",
+      "priority": "high",
+      "location_status": "ambiguous_name_needs_geographic_disambiguation",
+      "geometry_status": "not_mapped",
+      "notes": "Resolve exact bridge and road/water crossing; do not select a similarly named location by guess."
+    },
+    {
+      "id": "watch_pasrur_road_canal_bridge",
+      "name": "Pasrur Road canal bridge(s)",
+      "category": "canal_bridge",
+      "priority": "high",
+      "location_status": "multiple_candidate_crossings_expected",
+      "geometry_status": "not_mapped",
+      "notes": "Trace Pasrur Road and canal/distributary intersections; verify bridge structures and approaches individually."
+    },
+    {
+      "id": "watch_pasrur_road_villages",
+      "name": "Villages along Pasrur Road",
+      "category": "rural_settlement",
+      "priority": "high",
+      "location_status": "road_corridor_known_exact_inventory_pending",
+      "geometry_status": "not_mapped",
+      "notes": "Enumerate villages from authoritative revenue-estate/settlement data and OSM; keep city/peri-urban/district scope separate."
+    },
+    {
+      "id": "watch_hero_home_start",
+      "name": "Hero home / opening spawn",
+      "category": "player_home",
+      "priority": "critical",
+      "location_status": "fictional_in_game_property_selection_pending",
+      "geometry_status": "not_mapped",
+      "notes": "Choose a fictional game property in a verified playable neighbourhood; do not use or infer the founder's private residence."
+    }
+  ],
+  "next_m01_work": [
+    "Build a deduplicated all-city and peri-urban POI inventory by category.",
+    "Geocode each candidate from OSM and cross-check with official source/address/imagery where available.",
+    "Resolve city-core versus district-wide records and current versus proposed/closed status.",
+    "Acquire current official addresses/locations for Rescue 1122, hospitals, police stations, colleges, government offices and transit.",
+    "Add entrances, gates, approach roads and access classes, not just POI centre pins.",
+    "Complete housing-society and market/place inventory with phase/extension separation.",
+    "Only promote records to verified geometry after source and spatial QA."
+  ]
+}
