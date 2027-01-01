@@ -1,3 +1,5 @@
+"""Regression tests for the Gujranwala POI source registry and discovery leads."""
+
 import json
 import unittest
 from pathlib import Path
