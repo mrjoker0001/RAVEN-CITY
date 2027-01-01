@@ -8,6 +8,7 @@ import hashlib, json, os, subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from osm_extract_download import download_osm_pbf
+from osm_road_graph import build_road_graph
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "godot" / "data" / "generated"
@@ -188,5 +189,15 @@ road_inventory = {
 }
 (OUT / "road_network_inventory.json").write_text(
     json.dumps(road_inventory, indent=2, ensure_ascii=False), encoding="utf-8"
+)
+road_graph = build_road_graph(data.get("features", []), EXTENT_NAME)
+road_graph.update({
+    "source": "© OpenStreetMap contributors",
+    "license": "Open Database License (ODbL) 1.0",
+    "retrieved_at_utc": retrieved_at,
+    "source_snapshot_sha256": pbf_sha256,
+})
+(OUT / "road_network_graph.json").write_text(
+    json.dumps(road_graph, indent=2, ensure_ascii=False), encoding="utf-8"
 )
 print(f"GeoJSON ready: {geojson} ({feature_count} features); road inventory: {len(road_features)} road features")
