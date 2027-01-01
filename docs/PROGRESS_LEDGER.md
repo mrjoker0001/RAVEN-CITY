@@ -1107,3 +1107,9 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - CI workflow now documents the graph regression coverage in its GIS test step. New commits: `c05053f...`, `998d8dc...`, `469e3d4...`, `8b82652...`, `275bdd1...`, `fa636ac...`, `e577b74...`, `4d6fc93...`, `e4f3e56...`.
 - Workflow run `53119426076` completed successfully for commit `4f40e6c...`; it validates the graph builder/pipeline integration before the subsequent same-layer and per-vertex refinement. Workflow run `53119435374` was still in progress at the last observation. A run for an intermediate graph commit was cancelled while queued; the latest workflow-path commit is expected to start a fresh validation.
 - No Godot parser/runtime or Galaxy A17 test is claimed. The configured OSM area is still the small prototype tile, not full Gujranwala. Full-city boundary and housing-society geometry remain unverified.
+
+## CI follow-up verification (1 January 2027)
+
+- Confirmed workflow run `53119426076` completed with `success` for commit `4f40e6c...`; every job step passed, including GIS tests, Sentinel-2 search, official planning KMZ acquisition, polygon-candidate extraction, OSM build, GeoJSON validation, prototype chunk generation and artifact upload. Artifact `raven-city-gujranwala-osm` was uploaded (13,575,348 bytes). This run predates the latest per-vertex/same-layer graph refinement, so it does not validate those later changes.
+- Workflow run `53119435374` for commit `7a6fb389...` remained in progress at the latest check. The fresh workflow run `53119909333` for workflow-path commit `e4f3e560...` was pending/queued. Do not infer success from earlier pipeline runs.
+- Current code head at this ledger update: `c52277e552ac9e9b6997f24b1bc2cfc1dd2ce3ad`. Current branch remains `develop-gujranwala-city`; `main` unchanged.
