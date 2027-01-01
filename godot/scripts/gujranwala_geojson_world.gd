@@ -79,6 +79,10 @@ func _build_junction_patches() -> void:
 		push_warning("Invalid road graph JSON; skipping junction candidate pads.")
 		return
 	var candidates: Array = graph_data.get("junction_candidates", [])
+	var edge_by_id: Dictionary = {}
+	for edge in graph_data.get("edges", []):
+		if edge is Dictionary:
+			edge_by_id[str(edge.get("id", ""))] = edge
 	for candidate in candidates:
 		if not candidate is Dictionary:
 			continue
@@ -86,7 +90,11 @@ func _build_junction_patches() -> void:
 		if coord.size() < 2:
 			continue
 		var center := _to_world(coord)
-		var radius := 4.0
+		var max_road_width := 5.2
+		for edge_id in candidate.get("connected_edge_ids", []):
+			var edge: Dictionary = edge_by_id.get(str(edge_id), {})
+			max_road_width = maxf(max_road_width, float(edge.get("road_width_m", 5.2)))
+		var radius := max_road_width * 0.5 + 0.45
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		var segments := 12
@@ -97,8 +105,8 @@ func _build_junction_patches() -> void:
 			var p1 := center + Vector3(cos(a1) * radius, road_y + 0.008, sin(a1) * radius)
 			var c := center + Vector3.UP * (road_y + 0.008)
 			st.add_vertex(c)
-			st.add_vertex(p0)
 			st.add_vertex(p1)
+			st.add_vertex(p0)
 		st.generate_normals()
 		var mesh := st.commit()
 		if mesh != null:
@@ -109,6 +117,7 @@ func _build_junction_patches() -> void:
 			patch.set_meta("junction_candidate_id", str(candidate.get("id", "")))
 			patch.set_meta("junction_degree", int(candidate.get("degree", 0)))
 			patch.set_meta("visual_radius_is_estimated", true)
+			patch.set_meta("max_connected_road_width_m", max_road_width)
 			add_child(patch)
 
 func _make_material(color: Color, roughness_value: float) -> StandardMaterial3D:
