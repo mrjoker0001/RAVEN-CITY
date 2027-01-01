@@ -1,9 +1,16 @@
+import json
 import unittest
+from pathlib import Path
 
 from tools.validate_gujranwala_poi_registry import validate_registry
 
 
 class GujranwalaPOIRegistryTests(unittest.TestCase):
+    def test_repository_registry_file_is_valid(self):
+        path = Path(__file__).resolve().parents[1] / "godot/data/gujranwala_poi_registry.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(validate_registry(data), [])
+
     def test_valid_registry_seed(self):
         data = {
             "schema_version": 1,
