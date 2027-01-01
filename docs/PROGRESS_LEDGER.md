@@ -1168,3 +1168,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Next action: deliver this same project branch to the founder for inspection in Godot Android Editor. Fix any import, scale, appearance, camera, movement or animation issues reported before advancing to the next character milestone. Keep `main` unchanged.
 
 - Follow-up in the same C01 milestone: `godot/scripts/main.gd` now exposes `starting_character_scene` on the main scene Inspector and passes it into the existing player controller. Founder can choose `res://scenes/hero_male.tscn` or `res://scenes/heroine_female.tscn` without editing code. Commit: `fdcef305dfa9d0e3b3aba8396d309d8089f534cb`.
+
+
+## 2027-01-01 — Founder device-test blocker fix
+- Founder reported Godot debug startup failure while opening the current project; screenshot highlighted line 101 in `godot/scripts/police_station_prototype.gd`.
+- Corrected ambiguous Variant inference by explicitly typing the window offset: `var x: float = float(side) * 4.0`.
+- Fix commit: `ddf92689203afaa1f6372a8bca797483cf66e154`.
+- Runtime/device verification is still pending. Founder must sync this branch update and run again; do not mark the milestone passed until the game opens and is inspected on the Galaxy A17.
