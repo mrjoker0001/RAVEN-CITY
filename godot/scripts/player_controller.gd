@@ -4,6 +4,7 @@ extends CharacterBody3D
 @export var acceleration: float = 14.0
 @export var gravity_strength: float = 18.0
 @export var camera_follow_smoothing: float = 8.0
+@export_file("*.tscn") var character_scene_path: String = "res://scenes/hero_male.tscn"
 
 var joystick_input: Vector2 = Vector2.ZERO
 var camera_yaw: float = 0.0
@@ -11,20 +12,22 @@ var camera_pitch: float = -0.12
 var camera_pivot: Node3D
 var follow_camera: Camera3D
 var nearest_door: Node3D
+var character_visual: Node3D
+var animation_clock: float = 0.0
 
 func _ready() -> void:
     name = "Player"
     add_to_group("player")
     _create_character()
     _create_follow_camera()
-    print("RAVEN CITY: smooth third-person follow camera ready")
+    print("RAVEN CITY: third-person player with selectable Pakistani character scene ready")
 
 func _process(delta: float) -> void:
-    # Smoothly follow the player position without inheriting player rotation.
     if camera_pivot != null:
         var follow_target := global_position + Vector3(0.0, 1.45, 0.0)
         var follow_weight := 1.0 - exp(-camera_follow_smoothing * delta)
         camera_pivot.global_position = camera_pivot.global_position.lerp(follow_target, follow_weight)
+    _animate_character(delta)
 
 func _physics_process(delta: float) -> void:
     _refresh_nearest_door()
@@ -45,7 +48,6 @@ func _physics_process(delta: float) -> void:
     else:
         velocity.y = 0.0
 
-    # Turn only the character toward travel direction. Camera yaw remains independent.
     if direction.length() > 0.1:
         rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), 10.0 * delta)
     move_and_slide()
@@ -53,37 +55,46 @@ func _physics_process(delta: float) -> void:
 func _create_character() -> void:
     var collision := CollisionShape3D.new()
     var capsule_shape := CapsuleShape3D.new()
-    capsule_shape.radius = 0.38
-    capsule_shape.height = 1.8
+    capsule_shape.radius = 0.36
+    capsule_shape.height = 1.82
     collision.shape = capsule_shape
-    collision.position.y = 0.9
+    collision.position.y = 0.91
     add_child(collision)
 
-    var body_mesh := MeshInstance3D.new()
-    var capsule_mesh := CapsuleMesh.new()
-    capsule_mesh.radius = 0.38
-    capsule_mesh.height = 1.8
-    body_mesh.mesh = capsule_mesh
-    var body_material := StandardMaterial3D.new()
-    body_material.albedo_color = Color(0.16, 0.24, 0.34)
-    body_material.roughness = 0.85
-    body_mesh.material_override = body_material
-    body_mesh.position.y = 0.9
-    add_child(body_mesh)
+    var packed_character := load(character_scene_path) as PackedScene
+    if packed_character == null:
+        push_error("RAVEN CITY: character scene could not be loaded: " + character_scene_path)
+        return
+    character_visual = packed_character.instantiate() as Node3D
+    if character_visual == null:
+        push_error("RAVEN CITY: character scene root must be Node3D.")
+        return
+    character_visual.name = "CharacterVisual"
+    add_child(character_visual)
 
-    var head := MeshInstance3D.new()
-    var head_mesh := SphereMesh.new()
-    head_mesh.radius = 0.24
-    head_mesh.height = 0.48
-    head.mesh = head_mesh
-    var skin := StandardMaterial3D.new()
-    skin.albedo_color = Color(0.72, 0.49, 0.34)
-    head.material_override = skin
-    head.position = Vector3(0.0, 1.92, 0.0)
-    add_child(head)
+func _animate_character(delta: float) -> void:
+    if character_visual == null:
+        return
+    var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+    var moving := horizontal_speed > 0.22
+    if moving:
+        animation_clock += delta * clamp(horizontal_speed / max(move_speed, 0.1), 0.35, 1.5) * 8.0
+    var stride := sin(animation_clock) * (0.52 if moving else 0.0)
+    var arm_swing := sin(animation_clock + PI) * (0.34 if moving else 0.0)
+    var left_leg := character_visual.get_node_or_null("Rig/LeftLegPivot") as Node3D
+    var right_leg := character_visual.get_node_or_null("Rig/RightLegPivot") as Node3D
+    var left_arm := character_visual.get_node_or_null("Rig/LeftArmPivot") as Node3D
+    var right_arm := character_visual.get_node_or_null("Rig/RightArmPivot") as Node3D
+    if left_leg != null:
+        left_leg.rotation.x = lerp_angle(left_leg.rotation.x, stride, delta * 10.0)
+    if right_leg != null:
+        right_leg.rotation.x = lerp_angle(right_leg.rotation.x, -stride, delta * 10.0)
+    if left_arm != null:
+        left_arm.rotation.x = lerp_angle(left_arm.rotation.x, arm_swing, delta * 10.0)
+    if right_arm != null:
+        right_arm.rotation.x = lerp_angle(right_arm.rotation.x, -arm_swing, delta * 10.0)
 
 func _create_follow_camera() -> void:
-    # Keep camera pivot outside Player's transform hierarchy.
     camera_pivot = Node3D.new()
     camera_pivot.name = "FollowCameraPivot"
     get_parent().add_child(camera_pivot)
