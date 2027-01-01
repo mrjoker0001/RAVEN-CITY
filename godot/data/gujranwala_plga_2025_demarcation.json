@@ -2,7 +2,7 @@
   "project": "RAVEN CITY",
   "dataset_id": "gujranwala_plga_2025_demarcation_reference",
   "schema_version": 1,
-  "status": "gazette_transcribed_boundary_geometry_not_acquired",
+  "status": "provisional_gazette_transcription_replacement_notification_unverified_geometry_not_acquired",
   "jurisdiction": "District Gujranwala, Punjab, Pakistan",
   "legal_basis": {
     "act": "Punjab Local Government Act 2025 (LXXX of 2025)",
@@ -17,7 +17,8 @@
     "corrigendum_date": "2026-03-25",
     "corrigendum_gazette_publication_date": "2026-03-30",
     "corrigendum_note": "The mirrored final Gazette copy contains a corrigendum dated 25 March 2026 and published 30 March 2026. Its heading states it is to be substituted bearing a notification of even number dated 14 March 2026. The 25 March text corrects selected revenue-estate populations and Town Corporation totals; obtain both the 14 March and substituted 25 March versions from LG&CD to confirm the formal sequence. This dataset uses the 25 March substituted text.",
-    "corrigendum_replaces_date": "2026-03-14"
+    "corrigendum_replaces_date": "2026-03-14",
+    "operative_order_sequence_status": "The mirrored 25 March 2026 corrigendum explicitly says it is to be substituted bearing an even-number notification dated 14 March 2026. The 14 March replacement notification itself has not been located. Therefore the 2 March order text and 25 March population corrections are a provisional transcription, not a fully reconciled operative instrument sequence."
   },
   "source_provenance": {
     "gazette_mirror_url": "https://therealtimeofficial.com/wp-content/uploads/2026/07/Demarcation-Notification-under-PLGA-2025-GUJRAWALA_Revised.pdf",
@@ -348,6 +349,7 @@
     "The Gazette and corrigendum text was read from a mirrored PDF containing the Punjab Gazette masthead, notification number and order text.",
     "Revenue-estate names and corrected populations are transcription records only; confirm spelling and all values against an authenticated official copy.",
     "No coordinates, boundary vertices, CRS, or geometry have been inferred from revenue-estate lists.",
-    "The final corrigendum page heading states 'TO BE SUBSTITUTED BEARING NOTIFICATION OF EVEN NUMBER DATED 14.03.2026'; the earlier 14 March version was not located. The 25 March 2026 substituted corrigendum is used pending official confirmation of the full sequence."
+    "The final corrigendum page heading states 'TO BE SUBSTITUTED BEARING NOTIFICATION OF EVEN NUMBER DATED 14.03.2026'; the earlier 14 March version was not located. The 25 March 2026 substituted corrigendum is used pending official confirmation of the full sequence.",
+    "New 1 January 2027 review: the mirrored Gazette PDF's 25 March corrigendum explicitly identifies a 14 March even-number notification as the instrument to be substituted. That 14 March notification itself remains missing. Do not treat the transcribed 2 March estate allocation list as fully confirmed final wording until the replacement notification and authenticated official copy are located."
   ]
 }
