@@ -217,8 +217,10 @@ func _build_roadside_features(line: Array, road_width: float, tags: Dictionary) 
 	var has_right := right_tag in ["yes", "both", "right"] or (not tags.has("sidewalk:right") and sidewalk_tag in ["yes", "both", "right"])
 	if not has_left and not has_right:
 		return
-	var sidewalk_width := _parse_distance_m(tags.get("sidewalk:width", tags.get("width:sidewalk", "")))
-	if sidewalk_width < 0.5 or sidewalk_width > 8.0:
+	var tagged_sidewalk_width := _parse_distance_m(tags.get("sidewalk:width", tags.get("width:sidewalk", "")))
+	var sidewalk_width := tagged_sidewalk_width
+	var width_is_estimated := tagged_sidewalk_width < 0.5 or tagged_sidewalk_width > 8.0
+	if width_is_estimated:
 		sidewalk_width = 1.5 # Explicitly a visual fallback, not a measured width.
 	var material := _make_material(Color(0.43, 0.42, 0.38), 0.96)
 	for side_sign in [-1.0, 1.0]:
@@ -253,7 +255,7 @@ func _build_roadside_features(line: Array, road_width: float, tags: Dictionary) 
 			pavement.name = "MappedSidewalk"
 			pavement.set_meta("source_sidewalk_tag", sidewalk_tag)
 			pavement.set_meta("sidewalk_width_m", sidewalk_width)
-			pavement.set_meta("width_is_estimated", _parse_distance_m(tags.get("sidewalk:width", tags.get("width:sidewalk", ""))) <= 0.5)
+			pavement.set_meta("width_is_estimated", width_is_estimated)
 			add_child(pavement)
 
 func _building_material_for(building_kind: String) -> StandardMaterial3D:
