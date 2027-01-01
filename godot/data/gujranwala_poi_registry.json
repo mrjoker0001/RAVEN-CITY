@@ -343,30 +343,6 @@
       "notes": "PHIMC address is Main GT Road, Qila Chand, Tehri Sansi Kashmir Colony 1; confirm whether this lies within the chosen playable city extent."
     },
     {
-      "id": "poi_govt_degree_college_peoples_colony",
-      "name": "Government Degree College, Peoples Colony",
-      "category": "public_college",
-      "scope": "Gujranwala city",
-      "location_status": "name_confirmed_coordinate_pending",
-      "geometry_status": "campus_and_gate_pending",
-      "source_ids": [
-        "hed_public_colleges_grw"
-      ],
-      "notes": "HED directory lists this campus and phone contact; exact address/footprint still to be geocoded."
-    },
-    {
-      "id": "poi_govt_postgraduate_college_women_satellite",
-      "name": "Government Post Graduate College for Women, Satellite Town",
-      "category": "public_college",
-      "scope": "Gujranwala city",
-      "location_status": "locality_confirmed_coordinate_pending",
-      "geometry_status": "campus_and_gate_pending",
-      "source_ids": [
-        "hed_autonomous_colleges_grw"
-      ],
-      "notes": "HED autonomous-college directory lists the Satellite Town campus."
-    },
-    {
       "id": "poi_royal_college_commerce_boys",
       "name": "Royal College of Commerce for Boys",
       "category": "private_college",
