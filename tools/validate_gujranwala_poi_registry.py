@@ -44,6 +44,25 @@ def validate_registry(data):
                 errors.append(f"{record_id}: coordinate outside WGS84 range")
     if len(record_ids) != len(set(record_ids)):
         errors.append("record IDs must be unique")
+    discovery = data.get("discovery_only_leads", [])
+    if not isinstance(discovery, list):
+        errors.append("discovery_only_leads must be a list")
+        discovery = []
+    discovery_ids = []
+    for index, lead in enumerate(discovery):
+        if not isinstance(lead, dict):
+            errors.append(f"discovery lead {index} must be an object")
+            continue
+        for field in ("id", "name", "category", "address_candidate", "verification_status"):
+            if not lead.get(field):
+                errors.append(f"discovery lead {index} missing {field}")
+        if lead.get("id"):
+            discovery_ids.append(lead["id"])
+        for source_id in lead.get("source_ids", []):
+            if source_id not in source_id_set:
+                errors.append(f"{lead.get('id')}: unknown source ID {source_id}")
+    if len(discovery_ids) != len(set(discovery_ids)):
+        errors.append("discovery lead IDs must be unique")
     watchlist = data.get("founder_watchlist", [])
     for index, item in enumerate(watchlist):
         if not isinstance(item, dict) or not item.get("id") or not item.get("name"):
