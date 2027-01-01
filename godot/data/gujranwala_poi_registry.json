@@ -156,6 +156,14 @@
       "retrieved": "2027-01-01",
       "licence": "Public institutional directory; verify reuse terms",
       "use": "Institution directory gives a conflicting Satellite Town / Pasrur Road address; resolve against current campus evidence."
+    },
+    {
+      "id": "map_business_listing_discovery",
+      "authority": "Commercial map/business listing discovery results",
+      "url": null,
+      "retrieved": "2027-01-01",
+      "licence": "Not established for reuse; discovery leads only. Do not copy photos, reviews, proprietary descriptions or bulk listing data into the game. Independently verify names/addresses against OSM, official sources and current site evidence.",
+      "use": "Candidate names and address clues for POI inventory research only."
     }
   ],
   "records": [
@@ -618,6 +626,685 @@
     "Only promote records to verified geometry after source and spatial QA.",
     "Add and geocode HED public/private college and School Education Department School Information System records; verify current operation before map placement.",
     "Add PHIMC hospital coordinate candidates with city/district scope review; verify entrances and current facility identity.",
-    "Resolve Gujranwala Medical College address conflict: current GMC official contact page says Gondalanwala Village / Ali Pur Chitta Road, while UHS institution directory says Satellite Town / Pasrur Road; confirm the current campus site and gate before mapping."
+    "Resolve Gujranwala Medical College address conflict: current GMC official contact page says Gondalanwala Village / Ali Pur Chitta Road, while UHS institution directory says Satellite Town / Pasrur Road; confirm the current campus site and gate before mapping.",
+    "Cross-check commercial discovery leads (banks/ATMs, Jazz franchise, money-transfer retailers, malls/plazas/markets, hotels and petrol station) against OSM and current official branch/site information; do not promote discovery-only leads to map geometry until verified."
+  ],
+  "discovery_only_leads": [
+    {
+      "id": "lead_soneri_bank_atm",
+      "name": "Soneri Bank ATM",
+      "category": "bank",
+      "address_candidate": "Krishan Nagar, near Din Plaza / GT Road",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_meezan_bank_outside_khiali_gate_branch",
+      "name": "Meezan Bank — Outside Khiali Gate Branch",
+      "category": "bank",
+      "address_candidate": "Parao Road, Bakhtay Wala, outside Khiali Gate",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_mcb_atm_trust_plaza",
+      "name": "MCB ATM — Trust Plaza",
+      "category": "atm",
+      "address_candidate": "Trust Plaza, National Highway 5, Civil Lines / Bank Square",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_ubl_atm_civil_lines",
+      "name": "UBL ATM — Civil Lines",
+      "category": "atm",
+      "address_candidate": "Civil Lines, Gujranwala",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_mcb_atm_model_town_main_market",
+      "name": "MCB ATM — Model Town Main Market",
+      "category": "atm",
+      "address_candidate": "390-A, Main Market, Model Town",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_sindh_bank",
+      "name": "Sindh Bank",
+      "category": "bank_atm",
+      "address_candidate": "N5 Bank Square, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_habib_bank_limited_old_town",
+      "name": "Habib Bank Limited — Old Town",
+      "category": "bank_atm",
+      "address_candidate": "Old Town, Gujranwala",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_apna_microfinance_bank_atm",
+      "name": "Apna Microfinance Bank ATM",
+      "category": "atm",
+      "address_candidate": "Ghauri Centre / GT Road service road, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_js_bank",
+      "name": "JS Bank",
+      "category": "bank_atm",
+      "address_candidate": "85-1-A/B, GT Road Service Road, Model Town",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_bank_alfalah",
+      "name": "Bank Alfalah",
+      "category": "bank_atm",
+      "address_candidate": "GT Road, Mohalla Raitanwala, Krishan Nagar",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_allied_bank_atm",
+      "name": "Allied Bank ATM",
+      "category": "atm",
+      "address_candidate": "Satellite Town Market, Block C",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_mcb_atm_satellite_town",
+      "name": "MCB ATM — Satellite Town",
+      "category": "atm",
+      "address_candidate": "Plot 528-C, Fateh Ali Tipu Road, Main Market Block C",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_ubl_atm_satellite_town",
+      "name": "UBL ATM — Satellite Town",
+      "category": "atm",
+      "address_candidate": "Plot 529-C, Block C / C-2, Satellite Town",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_united_bank_limited_d_point_plaza",
+      "name": "United Bank Limited — D Point Plaza",
+      "category": "bank",
+      "address_candidate": "D Point Plaza, GT Road, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_the_bank_of_punjab_mohalla_noor_bawa",
+      "name": "The Bank of Punjab — Mohalla Noor Bawa",
+      "category": "bank_atm",
+      "address_candidate": "Mohalla Noor Bawa, Gujranwala",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_national_bank_of_pakistan_civil_lines",
+      "name": "National Bank of Pakistan — Civil Lines",
+      "category": "bank_atm",
+      "address_candidate": "Hospital Road, Highway Officers Colony, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_jazz_franchise_peoples_colony",
+      "name": "Jazz Franchise — Peoples Colony",
+      "category": "telecom_franchise",
+      "address_candidate": "46W4+MG9, Kashmir Road, Sector W / Peoples Colony",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_jazz_franchise_khiali_darwaza",
+      "name": "Jazz Franchise — Khiali Darwaza",
+      "category": "telecom_franchise",
+      "address_candidate": "Gujna Bazar, Islampura, near Meezan Bank",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_al_riaz_mobile_center_branch_2",
+      "name": "Al Riaz Mobile Center Branch 2",
+      "category": "money_transfer_retailer",
+      "address_candidate": "Crown Cinema Chowk, Main Road, Garjakh",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_mall_of_gujranwala",
+      "name": "Mall of Gujranwala",
+      "category": "shopping_mall",
+      "address_candidate": "GT Road, opposite Super Asia Factory, Kot Abdullah Qazi Town",
+      "scope_candidate": "city_fringe",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_kings_mall",
+      "name": "Kings Mall",
+      "category": "shopping_mall",
+      "address_candidate": "Bypass Road, opposite WAPDA Town, Judicial Housing Colony",
+      "scope_candidate": "city_fringe",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_fazal_centre",
+      "name": "Fazal Centre",
+      "category": "shopping_mall",
+      "address_candidate": "GT Road, Green Town, Rahwali Cantonments",
+      "scope_candidate": "cantonment_fringe",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_prisma_mall",
+      "name": "Prisma Mall",
+      "category": "shopping_mall",
+      "address_candidate": "DC Colony, Gujranwala",
+      "scope_candidate": "city_fringe",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_chase_up_shopping_center",
+      "name": "Chase Up Shopping Center",
+      "category": "hypermarket",
+      "address_candidate": "Main GT Road, near Lone Palace, Industrial Estate",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_trade_center_gujranwala",
+      "name": "Trade Center, Gujranwala",
+      "category": "commercial_plaza",
+      "address_candidate": "GT Road, Bakhtay Wala",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_satellite_town_mall",
+      "name": "Satellite Town Mall",
+      "category": "shopping_mall",
+      "address_candidate": "Markazi Jamia Masjid Road, Satellite Town Market Block C",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_civic_centre",
+      "name": "Civic Centre",
+      "category": "commercial_centre",
+      "address_candidate": "GT Road, Zahid Colony / Shaheenabad",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_shopping_centre_gujranwala",
+      "name": "Shopping Centre Gujranwala",
+      "category": "shopping_centre",
+      "address_candidate": "Satellite Town Market, Block C",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_al_noor_shopping_center",
+      "name": "Al Noor Shopping Center",
+      "category": "shopping_centre",
+      "address_candidate": "DC Road, Lalazar Colony, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_brands_village_gujranwala",
+      "name": "Brands Village Gujranwala",
+      "category": "shopping_mall",
+      "address_candidate": "Main GT Road, opposite Saddar Police Station, near Shell Petrol Pump",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_citi_center",
+      "name": "Citi Center",
+      "category": "shopping_plaza",
+      "address_candidate": "Main Market, 500-B Sir Syed Ali Road, Block B Satellite Town",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_carrefour_gujranwala",
+      "name": "Carrefour Gujranwala",
+      "category": "hypermarket",
+      "address_candidate": "GT Road, opposite Zinco Cinema, Kangniwala / Anwar Industries Complex",
+      "scope_candidate": "city_fringe",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_mumtaz_market",
+      "name": "Mumtaz Market",
+      "category": "market",
+      "address_candidate": "GT Road, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_super_x_market",
+      "name": "Super X Market",
+      "category": "market",
+      "address_candidate": "14 Street 10, Sector X, Peoples Colony",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_haji_pura_bazar",
+      "name": "Haji Pura Bazar",
+      "category": "market",
+      "address_candidate": "Old Town, Gujranwala",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_gujranwala_emporium",
+      "name": "Gujranwala Emporium",
+      "category": "shopping_mall",
+      "address_candidate": "DC Road, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_avari_boutique_hotel_gujranwala",
+      "name": "Avari Boutique Hotel Gujranwala",
+      "category": "hotel",
+      "address_candidate": "Mall of Gujranwala, GT Road, Kot Abdullah",
+      "scope_candidate": "city_fringe",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_mughal_mahal_hotel",
+      "name": "Mughal Mahal Hotel",
+      "category": "hotel",
+      "address_candidate": "Chan Da Qila, GT Road, Jalil Town",
+      "scope_candidate": "city_fringe",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_meridien_hotel",
+      "name": "Meridien Hotel",
+      "category": "hotel",
+      "address_candidate": "GT Road Jinnah / Markaz-e-Sanat Road, Asad Colony",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_faletti_s_grand_hotel_gujranwala",
+      "name": "Faletti's Grand Hotel Gujranwala",
+      "category": "hotel",
+      "address_candidate": "Wazirabad Road, near Aziz Cross Flyover, Industrial Estate 1",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_best_western_hotel_city_center_gujranwala",
+      "name": "Best Western Hotel City Center Gujranwala",
+      "category": "hotel",
+      "address_candidate": "GT Road, opposite NADRA Office, Asghar Colony",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_hotel_one_gujranwala",
+      "name": "Hotel One Gujranwala",
+      "category": "hotel",
+      "address_candidate": "First Floor, Sixteenth Avenue Mall, 16-A GT Road, Industrial Estate",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_sh_farm_and_guest_house",
+      "name": "SH Farm and Guest House",
+      "category": "guest_house",
+      "address_candidate": "Awan Chowk, Main GT Road",
+      "scope_candidate": "city_fringe",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_sh_residence_apartments",
+      "name": "SH Residence & Apartments",
+      "category": "serviced_apartments",
+      "address_candidate": "Palm Commercial Plaza, 280 Royal Palm City Main Road, Eminabad",
+      "scope_candidate": "district_fringe",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_lepari_hotel_banquet_hall",
+      "name": "Lepari Hotel & Banquet Hall",
+      "category": "hotel",
+      "address_candidate": "GT Road, Sheranwala Bagh, Old Town",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_shelton_hotel",
+      "name": "Shelton Hotel",
+      "category": "hotel",
+      "address_candidate": "GT Road, opposite Gulshan-e-Iqbal Park, Shaheenabad",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_arham_guest_house",
+      "name": "Arham Guest House",
+      "category": "guest_house",
+      "address_candidate": "Chowk Maryam Market, Gondlanwala Road, Krishan Nagar",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_lords_hotel",
+      "name": "Lords Hotel",
+      "category": "hotel",
+      "address_candidate": "2-A Zia-ul-Haq Road, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_circuit_house_gujranwala",
+      "name": "Circuit House Gujranwala",
+      "category": "government_guest_house",
+      "address_candidate": "DC Road, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_pso_police_welfare_filling_station",
+      "name": "PSO Police Welfare Filling Station",
+      "category": "petrol_station",
+      "address_candidate": "Sialkot Road, opposite Jinnah Stadium, Block B Satellite Town",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_hotel_hd_smart",
+      "name": "Hotel HD Smart",
+      "category": "hotel",
+      "address_candidate": "Opposite General Bus Stand, Service Road, Civil Lines",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    },
+    {
+      "id": "lead_new_gujranwala_hotel",
+      "name": "New Gujranwala Hotel",
+      "category": "hotel",
+      "address_candidate": "Gondlanwala Road, Adda Gondla Wala",
+      "scope_candidate": "city",
+      "source_ids": [
+        "map_business_listing_discovery"
+      ],
+      "verification_status": "independent_osm_official_and_current_site_verification_required",
+      "coordinates_lon_lat": null,
+      "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    }
   ]
 }
