@@ -218,20 +218,27 @@ func _build_buildings(kind: String, coords: Variant, tags: Dictionary) -> void:
 			instance.create_trimesh_collision()
 
 func _build_areas(kind: String, coords: Variant, material: Material) -> void:
+	# GeoJSON MultiPolygon coordinates are [polygon][ring][position].
+	# Keep each polygon intact; flattening its rings makes the outer ring vanish.
 	var polygons: Array = []
 	if kind == "Polygon":
 		polygons.append(coords)
 	elif kind == "MultiPolygon":
-		for polygon in coords:
-			polygons.append_array(polygon)
+		polygons = coords
+	else:
+		return
 	for polygon in polygons:
-		if polygon.is_empty() or polygon[0].size() < 4:
+		if not polygon is Array or polygon.is_empty():
 			continue
 		var ring: Array = polygon[0]
+		if ring.size() < 4:
+			continue
 		var points := PackedVector2Array()
 		for i in range(ring.size() - 1):
 			var p := _to_world(ring[i])
 			points.append(Vector2(p.x, p.z))
+		if points.size() < 3:
+			continue
 		var indices := Geometry2D.triangulate_polygon(points)
 		if indices.is_empty():
 			continue
