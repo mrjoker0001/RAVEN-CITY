@@ -724,3 +724,18 @@ Each scheme must be represented with separate, sourced features: approved layout
 - **Urban Unit**, *Regional Development Plan of Gujranwala*: scale-wise industry and land-use map depicts road network and railway plus major corridors including GT Road, Sialkot Road, Pasrur Road, Eminabad Road, Nowshera Road, Hafizabad Road and Lahore Road. URL: https://urbanunit.gov.pk/Download/publications/Files/13/2021/Regional%20Developmenet%20Plan%20of%20Gujranwala.pdf
 - **Geofabrik Pakistan OSM extract**: freely downloadable current PBF and GIS extracts, ODbL 1.0. Snapshot index on 1 Jan 2027 showed 31 Dec 2026 data. URL: https://download.geofabrik.de/asia/pakistan/
 - These sources are for cross-checking road hierarchy and known nodes; report maps are not GIS vectors and must not be treated as accurately georeferenced geometry without control points. OSM completeness varies; retain source IDs, timestamps and uncertainty.
+
+
+## POI inventory source expansion (1 January 2027)
+
+- District Administration official Important Places: https://gujranwala.punjab.gov.pk/important-places — Nishan-e-Manzil, Railway Station, Liaquat Park, Sheranwala Bagh, Sialkoti Darwaza and Eminabad heritage mosque. Name/context evidence; exact GIS footprints pending.
+- District Administration helplines: https://gujranwala.punjab.gov.pk/helplines — Police 15, Fire 16, Rescue 1122, DHQ, WASA, GWMC, GDA and PHA contacts; not station coordinates.
+- Punjab Police CPO Gujranwala station/circle directory: https://www.punjabpolice.gov.pk/GujranwalaDirectory — district-wide station list; separate city candidates from Kamoke, Wazirabad, Nowshera Virkan and other outlying records.
+- PDMA Gujranwala DDMP 2025 health annex: https://pdma.punjab.gov.pk/system/files/Gujranwala%20DDMP%202025.pdf — DHQ/Teaching Hospital coordinate candidate 32.169034 N, 74.191712 E. Verify site entrance and polygon.
+- Punjab Health Department / Gujranwala Teaching Hospital tender reference: https://health.punjab.gov.pk/uploads/tenders/301121website_0001.pdf — identifies DHQ/Teaching Hospital opposite NBP Main Branch.
+- PHIMC Gujranwala Division hospitals: https://phimc.punjab.gov.pk/grwdiv — addresses and coordinates for empanelled hospitals; filter out Wazirabad, Gakhar, Nowshera Virkan and other district-wide facilities from city core.
+- HED Punjab public degree colleges: https://hed.punjab.gov.pk/DC_Gujranwala; autonomous colleges: https://hed.punjab.gov.pk/auto_Gujranwala; private degree colleges: https://hed.punjab.gov.pk/degreec_Gujranwala; private intermediate colleges: https://hed.punjab.gov.pk/pvt_intermed_Gujranwala. Names and some addresses available; current operation and exact gates require verification.
+- PU Gujranwala Campus: https://pugc.edu.pk/about — 81-kanal campus near Ali Pur Chowk / Rawalpindi Bypass; exact polygon and gate pending.
+- Punjab School Education Department School Information System: https://schools.punjab.gov.pk/ — official school locator/census discovery route; school-level dataset export and reuse terms pending.
+- Punjab Emergency Service official portal: https://www.rescue.gov.pk/ — confirms Rescue 1122 functions and helpline; current Gujranwala station geospatial list still pending. Older address references are retained as historical leads only.
+- Initial source-backed POI inventory and JSON registry are recorded in docs/GUJRANWALA_POI_INVENTORY_2027-01-01.md and godot/data/gujranwala_poi_registry.json. Most footprints and entrances are deliberately marked pending.
