@@ -1,0 +1,54 @@
+import unittest
+
+from tools.validate_gujranwala_poi_registry import validate_registry
+
+
+class GujranwalaPOIRegistryTests(unittest.TestCase):
+    def test_valid_registry_seed(self):
+        data = {
+            "schema_version": 1,
+            "project": "RAVEN CITY",
+            "sources": [{"id": "official", "url": "https://example.org"}],
+            "records": [{
+                "id": "hospital-1", "name": "Hospital", "category": "hospital",
+                "scope": "city", "location_status": "candidate",
+                "geometry_status": "pending", "source_ids": ["official"],
+                "coordinates_lon_lat": [74.19, 32.16]
+            }],
+            "founder_watchlist": [{"id": "bridge-1", "name": "Bridge"}]
+        }
+        self.assertEqual(validate_registry(data), [])
+
+    def test_duplicate_record_ids_are_rejected(self):
+        record = {
+            "id": "same", "name": "Place", "category": "poi", "scope": "city",
+            "location_status": "candidate", "geometry_status": "pending"
+        }
+        data = {"schema_version": 1, "project": "RAVEN CITY",
+                "sources": [], "records": [record, dict(record)],
+                "founder_watchlist": []}
+        self.assertIn("record IDs must be unique", validate_registry(data))
+
+    def test_unknown_source_is_rejected(self):
+        record = {
+            "id": "place", "name": "Place", "category": "poi", "scope": "city",
+            "location_status": "candidate", "geometry_status": "pending",
+            "source_ids": ["missing"]
+        }
+        data = {"schema_version": 1, "project": "RAVEN CITY",
+                "sources": [], "records": [record], "founder_watchlist": []}
+        self.assertTrue(any("unknown source ID" in e for e in validate_registry(data)))
+
+    def test_invalid_coordinate_order_or_range_is_rejected(self):
+        record = {
+            "id": "place", "name": "Place", "category": "poi", "scope": "city",
+            "location_status": "candidate", "geometry_status": "pending",
+            "coordinates_lon_lat": [250, 32]
+        }
+        data = {"schema_version": 1, "project": "RAVEN CITY",
+                "sources": [], "records": [record], "founder_watchlist": []}
+        self.assertTrue(any("outside WGS84 range" in e for e in validate_registry(data)))
+
+
+if __name__ == "__main__":
+    unittest.main()
