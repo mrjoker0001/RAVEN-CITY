@@ -204,6 +204,46 @@
       "retrieved": "2027-01-01",
       "licence": "Public government directory; verify reuse terms",
       "use": "Regional headquarter and regional/district police-station address leads."
+    },
+    {
+      "id": "pmu_grw_district_landuse_report",
+      "authority": "Planning & Management Unit LG&CD Punjab",
+      "url": "https://pmu-lgcdd.gop.pk/public/assets/wp-content/uploads/landuse_report/District_Gujranwala_LandUse_Zoning_Plan_Report.pdf",
+      "retrieved": "2027-01-01",
+      "licence": "Official planning report; verify reuse terms",
+      "use": "Pasrur Road 1/2 corridor termini and 100-foot planned right-of-way; planning data, not as-built road width."
+    },
+    {
+      "id": "urban_unit_grw_connectivity_plan",
+      "authority": "The Urban Unit / Government of Punjab",
+      "url": "https://urbanunit.gov.pk/Download/publications/Files/13/2021/Gujranwala%20Regional%20Plan%20-%20Connectivity%20Plan.pdf",
+      "retrieved": "2027-01-01",
+      "licence": "Copyright notice in report; use as reference only and do not reproduce artwork",
+      "use": "Regional connectivity, route context and settlement/road hierarchy."
+    },
+    {
+      "id": "gda_upper_chenab_corridor",
+      "authority": "Gujranwala Development Authority",
+      "url": "https://gda.punjab.gov.pk/upperchenabroad",
+      "retrieved": "2027-01-01",
+      "licence": "Public government project page; verify reuse terms",
+      "use": "Road corridor along both sides of Upper Chenab Canal from GT Road bridge near Haji Murad Trust Eye Hospital to bypass near WAPDA Town; describes one-way diversion."
+    },
+    {
+      "id": "ogra_fuel_outlet_list_dec2026",
+      "authority": "Oil & Gas Regulatory Authority Pakistan",
+      "url": "https://ogra.org.pk/download/19188?lang=en",
+      "retrieved": "2027-01-01",
+      "licence": "Public regulatory outlet/pricing list; verify reuse terms",
+      "use": "Outlet names, district, coordinates and addresses; verify coordinates and active outlet status."
+    },
+    {
+      "id": "local_bridge_name_discovery",
+      "authority": "Local map/business directory and local reporting discovery leads",
+      "url": null,
+      "retrieved": "2027-01-01",
+      "licence": "Not established; discovery only, no copied images/media; verify independently",
+      "use": "Names such as Farid Town Bridge, Chicharwali Bridge and Wadala Sandhuan bus-stop bridge construction lead."
     }
   ],
   "records": [
@@ -775,7 +815,12 @@
     "Geocode police station address candidates from the Punjab Commission on the Status of Women/Punjab Police address-list PDF; verify current addresses and physical gates.",
     "Revalidate 2018 PDMA Rescue 1122 station coordinate candidates before placing current station markers; keep Kamoke and Wazirabad outside the city core.",
     "Use the Punjab Open Data school dashboard and EMIS GIS search to build a deduplicated public-school inventory by EMIS code without collecting student/staff personal data.",
-    "Add official Anti-Corruption Establishment office address leads to the government-office inventory and verify site polygons."
+    "Add official Anti-Corruption Establishment office address leads to the government-office inventory and verify site polygons.",
+    "Disambiguate the founder's Jandiala Bridge against Farid Town Bridge, Chicharwali Bridge and the Pasrur Road/Jandiala Baghwala distributary crossing; map only after exact crossing and approach roads are verified.",
+    "Use PMU Pasrur Road segment termini and 100-foot planned ROW as planning context only; obtain current as-built road widths, bridges and one-way/access conditions before mesh generation.",
+    "Verify Upper Chenab Canal bank road from GT Road bridge near Haji Murad Trust Eye Hospital to bypass near WAPDA Town and current one-way status using GDA project information and OSM.",
+    "Build the Pasrur Road rural settlement list with official revenue-estate records and OSM; keep Jandiala Baghwala, Wadala Sandhuan and other outlying villages outside city-core scope unless boundary evidence proves otherwise.",
+    "Cross-check OGRA's December 2026 fuel outlet list against mapped stations and current operating status."
   ],
   "discovery_only_leads": [
     {
@@ -1545,6 +1590,110 @@
       "scope": "District/cluster/school search",
       "status": "school_profile_and_gis_portal_discovery",
       "notes": "Review permitted export and licence; use only school name, public site geometry and official attributes needed for the game."
+    }
+  ],
+  "road_corridor_candidates": [
+    {
+      "id": "pasrur_road_segment_1",
+      "name": "Pasrur Road 1",
+      "from": "Upper Chenab Canal",
+      "to": "Distributary Jandiala Baghwala",
+      "planned_right_of_way_ft": 100,
+      "source_id": "pmu_grw_district_landuse_report",
+      "status": "planning_reference_only_as_built_geometry_and_width_pending",
+      "scope": "city_fringe_to_rural_corridor",
+      "notes": "The 100-foot figure is a planning ROW, not a verified present carriageway/road width."
+    },
+    {
+      "id": "pasrur_road_segment_2",
+      "name": "Pasrur Road 2",
+      "from": "Distributary Jandiala Baghwala",
+      "to": "Cheema Floor Mills",
+      "planned_right_of_way_ft": 100,
+      "source_id": "pmu_grw_district_landuse_report",
+      "status": "planning_reference_only_as_built_geometry_and_width_pending",
+      "scope": "rural_corridor",
+      "notes": "The 100-foot figure is a planning ROW, not a verified present carriageway/road width."
+    },
+    {
+      "id": "upper_chenab_canalside_road",
+      "name": "Upper Chenab Canal bank road",
+      "from": "GT Road bridge near Haji Murad Trust Eye Hospital",
+      "to": "Bypass near WAPDA Town",
+      "source_id": "gda_upper_chenab_corridor",
+      "status": "official_project_reference_as_built_alignment_and_current_oneway_status_to_verify",
+      "scope": "city_fringe",
+      "notes": "GDA says the one-way road was built to relieve Chanda Qila Chowk congestion and diverts traffic toward Western Bypass/GT Road."
+    }
+  ],
+  "bridge_candidates": [
+    {
+      "name": "Jandiala Bridge (founder wording)",
+      "aliases": [
+        "Jandiala Baghwala bridge",
+        "Farid Town Bridge"
+      ],
+      "location_candidate": "Farid Town Bridge, Jandiala Bagh Wala",
+      "scope": "rural/peri-urban district corridor",
+      "source_id": "local_bridge_name_discovery",
+      "status": "candidate_name_only_exact_bridge_geometry_and_watercourse_crossing_unverified",
+      "notes": "A local directory labels a Canal Bridge at Farid Town Bridge, Jandiala Bagh Wala. Do not assume this is the user's intended Jandiala Bridge until checked against road/canal alignment."
+    },
+    {
+      "name": "Chicharwali Bridge",
+      "location_candidate": "Near WAPDA grid station, Jandiala Baghwala; Sialkot Bypass Road",
+      "scope": "district/peri-urban",
+      "source_id": "local_bridge_name_discovery",
+      "status": "candidate_name_only_route_and_structure_type_unverified",
+      "notes": "Discovery listings place it on Sialkot Bypass Road, not necessarily Pasrur Road; keep separate from Farid Town Bridge."
+    },
+    {
+      "name": "Pasrur Road / Jandiala Baghwala Distributary crossing",
+      "location_candidate": "Intersection of Pasrur Road and Distributary Jandiala Baghwala",
+      "scope": "rural corridor",
+      "source_id": "pmu_grw_district_landuse_report",
+      "status": "crossing_inferred_from_planning_segment_endpoints_bridge_structure_unverified",
+      "notes": "The planning report makes the distributary a segment terminus; this alone does not prove a bridge or exact structure."
+    },
+    {
+      "name": "Wadala Sandhuan bus-stop bridge",
+      "location_candidate": "Gujranwala–Pasrur Road, Wadala Sandhuan bus stop",
+      "scope": "outlying settlement",
+      "source_id": "local_bridge_name_discovery",
+      "status": "2025_construction_video_lead_current_completion_and_geometry_unverified",
+      "notes": "Local video dated 2 Nov 2025 reports a bridge under construction. Recheck present status and structure."
+    }
+  ],
+  "pasrur_road_settlement_candidates": [
+    {
+      "name": "Jandiala Baghwala",
+      "scope": "outlying settlement / rural corridor",
+      "source_id": "pmu_grw_district_landuse_report",
+      "status": "candidate_settlement_and_corridor_node"
+    },
+    {
+      "name": "Shaikh Rajada",
+      "scope": "outlying settlement / rural corridor",
+      "source_id": "local_bridge_name_discovery",
+      "status": "candidate_settlement_name_only"
+    },
+    {
+      "name": "Wadala Sandhuan",
+      "scope": "outlying settlement / rural corridor",
+      "source_id": "local_bridge_name_discovery",
+      "status": "candidate_settlement_and_bridge_construction_lead"
+    },
+    {
+      "name": "Faqirpura",
+      "scope": "peri-urban / rural corridor",
+      "source_id": "local_bridge_name_discovery",
+      "status": "candidate_settlement_name_only"
+    },
+    {
+      "name": "Farid Town",
+      "scope": "peri-urban / rural corridor",
+      "source_id": "local_bridge_name_discovery",
+      "status": "candidate_locality_name_only"
     }
   ]
 }
