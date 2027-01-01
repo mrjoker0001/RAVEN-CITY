@@ -999,3 +999,12 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Official LG&CD index still lists separate 2026 UC and demarcation notifications, but no Gujranwala attachment or final Form-IV maps were surfaced. PakGeoJSON states CC BY 4.0 but its actual downloadable file remains inaccessible for provenance/geometry validation.
 - No boundary geometry acquired; no game data ingested. Full-city extraction remains blocked. No payment, external contact, login, endpoint probing, main merge, Godot runtime or Android test.
 - Next: locate official UC notification attachment/Form-IV maps and inspect PakGeoJSON via its normal public download UI; retain Open Admin Data as centroid-only candidate.
+
+
+### Gujranwala delimitation judgment research leads (1 January 2027)
+- Read accessible full-text transcription of `Khuram Shehzad v. Delimitation Authority/Regional Election Commissioner, Gujranwala Region`, 2026 LHC 9353 (W.P.53147/2026 with connected W.Ps.53150, 54066, 55127). Hearing 26 Nov 2026; signed 2 Dec 2026. Official PDF link surfaced as `https://sys.lhc.gov.pk/appjudgments/2026LHC9353.pdf` but host inaccessible in this pass; verify exact text against official PDF before relying on it.
+- Urban Gujranwala: Objection Petitions 11, 12 and 47 involved census-block redistribution among UCs 6–10; common order dated 21 July 2026 dismissed them. No census-block codes listed in accessible text.
+- Rural Noshehra Virkan: UC7 (Mari Bhindran) dispute includes named village transfer proposals and a directed adjustment placing Village Cheleke in UC7 instead of UC12. Judgment's population figures: UC1 17,449; UC2 17,913→18,836; UC3 18,178→17,255; UC5 18,492; UC7 18,069→18,827; tehsil total 508,881 over 29 UCs, avg approx 17,548. These are rural context only, not city geometry.
+- Judgment reinforces collective statutory delimitation criteria; don't infer boundary from proximity alone. Punjab 2026 Rule 12 requires final Form-IV with maps. LG&CD index still doesn't expose attachment URL; no final map located.
+- No geometry acquired/imported; no payment, contact, login, endpoint probing, main merge, runtime or Android test.
+- Next: obtain official LHC PDF and final Form-IV/map set; keep Noshehra Virkan rural validation separate from city mapping.
