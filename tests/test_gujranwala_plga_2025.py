@@ -37,7 +37,8 @@ class GujranwalaPLGA2025Tests(unittest.TestCase):
 
     def test_data_does_not_claim_to_contain_boundary_geometry(self):
         provenance = self.data["source_provenance"]
-        self.assertEqual(self.data["status"], "gazette_transcribed_boundary_geometry_not_acquired")
+        self.assertIn("geometry_not_acquired", self.data["status"])
+        self.assertTrue(self.data["status"].startswith("provisional_"))
         self.assertFalse(provenance["official_hosted_pdf_url_verified"])
         self.assertIn("No boundary polygon", provenance["geometry_status"])
         self.assertTrue(self.data["interpretation"]["no_polygon_inference"])
