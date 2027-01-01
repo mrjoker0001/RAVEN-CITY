@@ -716,3 +716,11 @@ Each scheme must be represented with separate, sourced features: approved layout
 - Master City sale/purchase warning (19 Nov 2024): https://gda.punjab.gov.pk/node/85
 - Master City later news (14 Jul 2025): https://gda.punjab.gov.pk/node/144
 - General sale/purchase ban list (30 Oct 2024): https://gda.punjab.gov.pk/node/71
+
+
+## Street-level realism references (1 January 2027)
+- **Urban Unit / Punjab Transport Department**, *Proposal for the Development of Pedestrian Facilities in Gujranwala City* (2013): includes a road classification map, road/intersction inventory and pedestrian survey locations: Denga Phattak, Sheranwala Bagh, Sialkoti Darwaza, Alam Chowk, Gondalawala Chowk, Maafiwala Chowk, Munir Chowk, Pindi Bypass and Sheikhupura Morr. Road-class map distinguishes trunk, primary, secondary and local streets. URL: https://urbanunit.gov.pk/Download/publications/Files/8/2021/Proposal%20for%20the%20Development%20of%20Pedestrian%20Facilities%20in%20Gujranwala%20City.pdf
+- **PMU LG&CD**, *District Gujranwala Land Use & Zoning Plan 2023–2043*: official planning reference for municipal land-use classification, built-up growth, corridors, railway, canals and planning extents. URL: https://pmu-lgcdd.gop.pk/wp-content/uploads/2025/03/District-Gujranwala-Land-Use-and-Zoning-Plan-Report.pdf
+- **Urban Unit**, *Regional Development Plan of Gujranwala*: scale-wise industry and land-use map depicts road network and railway plus major corridors including GT Road, Sialkot Road, Pasrur Road, Eminabad Road, Nowshera Road, Hafizabad Road and Lahore Road. URL: https://urbanunit.gov.pk/Download/publications/Files/13/2021/Regional%20Developmenet%20Plan%20of%20Gujranwala.pdf
+- **Geofabrik Pakistan OSM extract**: freely downloadable current PBF and GIS extracts, ODbL 1.0. Snapshot index on 1 Jan 2027 showed 31 Dec 2026 data. URL: https://download.geofabrik.de/asia/pakistan/
+- These sources are for cross-checking road hierarchy and known nodes; report maps are not GIS vectors and must not be treated as accurately georeferenced geometry without control points. OSM completeness varies; retain source IDs, timestamps and uncertainty.
