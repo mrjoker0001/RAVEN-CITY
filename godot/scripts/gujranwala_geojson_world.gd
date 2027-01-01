@@ -4,6 +4,7 @@ class_name GujranwalaGeoJSONWorld
 ## Builds a lightweight first-pass 3D city blockout from the generated OSM
 ## GeoJSON. It is a geometry importer, not the final art pass.
 @export_file("*.geojson") var geojson_path := "res://data/generated/gujranwala_core.geojson"
+@export_file("*.json") var road_graph_path := "res://data/generated/road_network_graph.json"
 @export var origin_latitude := 32.16
 @export var origin_longitude := 74.18
 @export var road_y := 0.035
@@ -64,7 +65,51 @@ func _ready() -> void:
 		elif tags.get("leisure", "") == "park" or tags.get("landuse", "") == "grass":
 			_build_areas(kind, geometry.get("coordinates", []), park_material)
 		processed += 1
+	_build_junction_patches()
 	print("RAVEN CITY: imported ", processed, " Gujranwala OSM features.")
+
+func _build_junction_patches() -> void:
+	# Fill small gaps where the evidence-based road graph finds shared OSM vertices.
+	# These are neutral asphalt pads, not finished junction markings or signal layouts.
+	if not FileAccess.file_exists(road_graph_path):
+		push_warning("Road graph missing; skipping junction candidate pads.")
+		return
+	var graph_data := JSON.parse_string(FileAccess.get_file_as_string(road_graph_path))
+	if not graph_data is Dictionary:
+		push_warning("Invalid road graph JSON; skipping junction candidate pads.")
+		return
+	var candidates: Array = graph_data.get("junction_candidates", [])
+	for candidate in candidates:
+		if not candidate is Dictionary:
+			continue
+		var coord: Array = candidate.get("coordinate", [])
+		if coord.size() < 2:
+			continue
+		var center := _to_world(coord)
+		var radius := 4.0
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var segments := 12
+		for i in range(segments):
+			var a0 := TAU * float(i) / float(segments)
+			var a1 := TAU * float(i + 1) / float(segments)
+			var p0 := center + Vector3(cos(a0) * radius, road_y + 0.008, sin(a0) * radius)
+			var p1 := center + Vector3(cos(a1) * radius, road_y + 0.008, sin(a1) * radius)
+			var c := center + Vector3.UP * (road_y + 0.008)
+			st.add_vertex(c)
+			st.add_vertex(p0)
+			st.add_vertex(p1)
+		st.generate_normals()
+		var mesh := st.commit()
+		if mesh != null:
+			var patch := MeshInstance3D.new()
+			patch.mesh = mesh
+			patch.material_override = _road_material_for_surface("asphalt")
+			patch.name = "OSMJunctionCandidatePad"
+			patch.set_meta("junction_candidate_id", str(candidate.get("id", "")))
+			patch.set_meta("junction_degree", int(candidate.get("degree", 0)))
+			patch.set_meta("visual_radius_is_estimated", true)
+			add_child(patch)
 
 func _make_material(color: Color, roughness_value: float) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
