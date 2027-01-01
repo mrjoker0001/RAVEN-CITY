@@ -164,6 +164,46 @@
       "retrieved": "2027-01-01",
       "licence": "Not established for reuse; discovery leads only. Do not copy photos, reviews, proprietary descriptions or bulk listing data into the game. Independently verify names/addresses against OSM, official sources and current site evidence.",
       "use": "Candidate names and address clues for POI inventory research only."
+    },
+    {
+      "id": "pcsw_grw_police_address_list",
+      "authority": "Punjab Commission on the Status of Women / Punjab Police data",
+      "url": "https://pcsw.punjab.gov.pk/system/files/gujranwala.pdf",
+      "retrieved": "2027-01-01",
+      "licence": "Public government PDF; verify reuse terms",
+      "use": "Police station address list; addresses are leads, not surveyed station footprints or proof of current status."
+    },
+    {
+      "id": "pdma_grw_rescue_station_coordinates_2018",
+      "authority": "Punjab Disaster Management Authority",
+      "url": "https://pdma.punjab.gov.pk/system/files/Gujranwala.pdf",
+      "retrieved": "2027-01-01",
+      "licence": "Government PDF; historical 2018 source, verify reuse terms",
+      "use": "Historical Rescue 1122 station coordinates and addresses; current operational status/locations require revalidation."
+    },
+    {
+      "id": "open_punjab_school_dashboard",
+      "authority": "Programme Monitoring & Implementation Unit / Punjab Education Sector Reform Programme",
+      "url": "https://openpunjab.pesrp.edu.pk/schools/home/landing",
+      "retrieved": "2027-01-01",
+      "licence": "Public dashboard; check data export/reuse terms",
+      "use": "Public school census 2024–25 and real-time school monitoring discovery."
+    },
+    {
+      "id": "emis_school_gis",
+      "authority": "Education Management Information System",
+      "url": "https://emis.gob.pk/Views/Gis/FrmGis3.aspx",
+      "retrieved": "2027-01-01",
+      "licence": "Government school data portal; check export/reuse terms",
+      "use": "School profile search and map/GIS interface by district, cluster and school."
+    },
+    {
+      "id": "ace_punjab_gujranwala",
+      "authority": "Anti-Corruption Establishment Punjab",
+      "url": "https://ace.punjab.gov.pk/gujranwala",
+      "retrieved": "2027-01-01",
+      "licence": "Public government directory; verify reuse terms",
+      "use": "Regional headquarter and regional/district police-station address leads."
     }
   ],
   "records": [
@@ -540,7 +580,111 @@
       "Sohdara"
     ],
     "coordinate_status": "not_geocoded",
-    "note": "Station names/circles must be reconciled with current jurisdiction and physical address before map placement."
+    "note": "Station names/circles must be reconciled with current jurisdiction and physical address before map placement.",
+    "address_candidates": [
+      {
+        "name": "Model Town Police Station",
+        "address": "Masjid Makkram Road, opposite Trust Plaza, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Dhullay Police Station",
+        "address": "Kashmir Road, Zahid Colony, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Baghbanpura Police Station",
+        "address": "Near Ghanta Ghar, Hafizabad Road, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Kotwali Police Station",
+        "address": "Thanewala Bazar, inside Sialkoti Gate, behind Sheranwala Bagh, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Garjakh Police Station",
+        "address": "Near Tanga Stand, Garjakh, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Sabzi Mandi Police Station",
+        "address": "Near Government Higher Secondary School, GT Road, Sheikhupura Morr, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Khiali Police Station",
+        "address": "Sheikhupura Road, near Gourmet Bakers, Khiali Shahpur, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Satellite Town Police Station",
+        "address": "Pasrur Road, near Sheranwala Phatak, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Civil Lines Police Station",
+        "address": "Computer Market, Munir Chowk, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Jinnah Road Police Station",
+        "address": "Sialkot Road, near Sialkot Bypass, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Cantt Police Station",
+        "address": "Opposite Chenab Gate, GT Road, Rahwali",
+        "scope": "cantonment_fringe",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Aroop Police Station",
+        "address": "Sialkot Road, near Sialkot Bypass, Gujranwala",
+        "scope": "city_fringe",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Peoples Colony Police Station",
+        "address": "Near PTCL Exchange, Main Market, Peoples Colony, Gujranwala",
+        "scope": "city",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Ferozwala Police Station",
+        "address": "Mandiala Road, near Modern Rice Mill, Ferozwala, Gujranwala",
+        "scope": "city_fringe_or_district",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Saddar Gujranwala Police Station",
+        "address": "Near Government Higher Secondary School, GT Road, Sheikhupura Morr, Gujranwala",
+        "scope": "city_fringe",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Qila Didar Singh Police Station",
+        "address": "Main Bazaar, Qila Didar Singh",
+        "scope": "outlying_settlement",
+        "source_id": "pcsw_grw_police_address_list"
+      },
+      {
+        "name": "Ladhewala Police Station",
+        "address": "Hafizabad Road, near Village Sahanky",
+        "scope": "outlying_or_city_fringe",
+        "source_id": "pcsw_grw_police_address_list"
+      }
+    ]
   },
   "mass_transit": {
     "source_id": "pma_gmbs_tender_dec_2026",
@@ -627,7 +771,11 @@
     "Add and geocode HED public/private college and School Education Department School Information System records; verify current operation before map placement.",
     "Add PHIMC hospital coordinate candidates with city/district scope review; verify entrances and current facility identity.",
     "Resolve Gujranwala Medical College address conflict: current GMC official contact page says Gondalanwala Village / Ali Pur Chitta Road, while UHS institution directory says Satellite Town / Pasrur Road; confirm the current campus site and gate before mapping.",
-    "Cross-check commercial discovery leads (banks/ATMs, Jazz franchise, money-transfer retailers, malls/plazas/markets, hotels and petrol station) against OSM and current official branch/site information; do not promote discovery-only leads to map geometry until verified."
+    "Cross-check commercial discovery leads (banks/ATMs, Jazz franchise, money-transfer retailers, malls/plazas/markets, hotels and petrol station) against OSM and current official branch/site information; do not promote discovery-only leads to map geometry until verified.",
+    "Geocode police station address candidates from the Punjab Commission on the Status of Women/Punjab Police address-list PDF; verify current addresses and physical gates.",
+    "Revalidate 2018 PDMA Rescue 1122 station coordinate candidates before placing current station markers; keep Kamoke and Wazirabad outside the city core.",
+    "Use the Punjab Open Data school dashboard and EMIS GIS search to build a deduplicated public-school inventory by EMIS code without collecting student/staff personal data.",
+    "Add official Anti-Corruption Establishment office address leads to the government-office inventory and verify site polygons."
   ],
   "discovery_only_leads": [
     {
@@ -1305,6 +1453,98 @@
       "verification_status": "independent_osm_official_and_current_site_verification_required",
       "coordinates_lon_lat": null,
       "notes": "Research lead only; not approved game-map geometry. Verify exact building/branch identity, current operation, entrance, access and reuse rights."
+    }
+  ],
+  "rescue_station_candidates": [
+    {
+      "name": "Rescue 1122 Central Station — Gondlanwala Chowk",
+      "coordinates_lon_lat": [
+        74.1875,
+        32.1628
+      ],
+      "scope": "city",
+      "source_id": "pdma_grw_rescue_station_coordinates_2018",
+      "status": "historical_coordinate_candidate_reverify_current_site_and_gate"
+    },
+    {
+      "name": "Rescue 1122 Sub-Station — Pindi Bypass",
+      "coordinates_lon_lat": [
+        74.1734,
+        32.2109
+      ],
+      "scope": "city_fringe",
+      "source_id": "pdma_grw_rescue_station_coordinates_2018",
+      "status": "historical_coordinate_candidate_reverify_current_site_and_gate"
+    },
+    {
+      "name": "Rescue 1122 Sub-Station — Sialkot Bypass Chowk / Lahore Road",
+      "coordinates_lon_lat": [
+        74.2153,
+        32.1952
+      ],
+      "scope": "city_fringe",
+      "source_id": "pdma_grw_rescue_station_coordinates_2018",
+      "status": "historical_coordinate_candidate_reverify_current_site_and_gate"
+    },
+    {
+      "name": "Rescue 1122 Sub-Station — Chan Da Qila",
+      "coordinates_lon_lat": [
+        74.2017,
+        32.0865
+      ],
+      "scope": "city_fringe",
+      "source_id": "pdma_grw_rescue_station_coordinates_2018",
+      "status": "historical_coordinate_candidate_reverify_current_site_and_gate"
+    },
+    {
+      "name": "Rescue 1122 Station — GT Road Kamoke",
+      "coordinates_lon_lat": [
+        74.2187,
+        31.9915
+      ],
+      "scope": "outlying_settlement",
+      "source_id": "pdma_grw_rescue_station_coordinates_2018",
+      "status": "historical_coordinate_candidate_district_not_city_core"
+    },
+    {
+      "name": "Rescue 1122 Station — Wazirabad",
+      "coordinates_lon_lat": [
+        74.1156,
+        32.4327
+      ],
+      "scope": "outlying_settlement",
+      "source_id": "pdma_grw_rescue_station_coordinates_2018",
+      "status": "historical_coordinate_candidate_district_not_city_core"
+    }
+  ],
+  "government_office_candidates": [
+    {
+      "name": "Anti-Corruption Establishment Gujranwala Regional Headquarter",
+      "address": "Old DHO Office, Session Court Road, Gujranwala",
+      "scope": "city",
+      "source_id": "ace_punjab_gujranwala",
+      "status": "official_address_candidate_site_entrance_pending"
+    },
+    {
+      "name": "Anti-Corruption Establishment Gujranwala Regional & District Police Station",
+      "address": "Old Building, Qila Deedar Singh Town, near Press Club, General Bus Stand, Model Town, District Gujranwala",
+      "scope": "city_candidate_address_conflict_or_complex",
+      "source_id": "ace_punjab_gujranwala",
+      "status": "official_address_candidate_scope_and_entrance_pending"
+    }
+  ],
+  "school_data_sources": [
+    {
+      "source_id": "open_punjab_school_dashboard",
+      "scope": "Punjab public schools; district/tehsil filters available",
+      "status": "school_census_2024_2025_and_real_time_monitoring_discovery",
+      "notes": "Need school-level records, stable EMIS codes, location coordinates and current operation; do not scrape staff/student personal data."
+    },
+    {
+      "source_id": "emis_school_gis",
+      "scope": "District/cluster/school search",
+      "status": "school_profile_and_gis_portal_discovery",
+      "notes": "Review permitted export and licence; use only school name, public site geometry and official attributes needed for the game."
     }
   ]
 }
