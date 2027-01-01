@@ -106,8 +106,8 @@ func _build_proximity_prompt() -> void:
 	add_child(_prompt)
 
 func get_interaction_label() -> String:
-    if is_locked or access_state in ["locked", "staff_only", "quest_restricted"]:
-        return "LOCKED"
-    if access_state == "business_hours_only":
-        return "CLOSED"
-    return "CLOSE" if _is_open else "OPEN"
+	if is_locked or access_state in ["locked", "staff_only", "quest_restricted"]:
+		return "LOCKED"
+	if access_state == "business_hours_only":
+		return "CLOSED"
+	return "CLOSE" if _is_open else "OPEN"
