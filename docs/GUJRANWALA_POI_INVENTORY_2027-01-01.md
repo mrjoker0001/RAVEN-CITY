@@ -109,3 +109,16 @@ The current GMC contact page gives Gondalanwala Village, Ali Pur Chitta Road. Th
 Sources:
 - GMC official contact: https://gmcg.edu.pk/page/contact-us
 - UHS public-sector institution directory: https://uhs.edu.pk/public-sector-institutions.php
+
+
+## Commercial discovery leads (1 January 2027)
+
+A first pass of map/business-listing discovery produced 52 leads, stored separately from the canonical source-backed records in the JSON registry. The leads include:
+
+- **Banks/ATMs:** Soneri, Meezan (Outside Khiali Gate), MCB at Trust Plaza/Model Town/Satellite Town, UBL at Civil Lines/Satellite Town/D Point Plaza, Sindh Bank Bank Square, HBL Old Town, Apna Microfinance, JS Bank Model Town, Bank Alfalah Krishan Nagar, Allied Bank Satellite Town, Bank of Punjab Mohalla Noor Bawa and NBP Civil Lines.
+- **Wallet/telecom and money transfer:** Jazz Franchise leads at Peoples Colony/Kashmir Road and Khiali Darwaza/Gujna Bazar; Al Riaz Mobile Center near Crown Cinema as a possible JazzCash/EasyPaisa retail point.
+- **Malls, plazas and shopping centres:** Mall of Gujranwala, Kings Mall, Fazal Centre, Prisma Mall, Chase Up, Trade Center, Satellite Town Mall, Civic Centre, Shopping Centre Gujranwala, Al Noor Shopping Center, Brands Village, Citi Center, Carrefour Gujranwala, Mumtaz Market, Super X Market, Haji Pura Bazar and Gujranwala Emporium.
+- **Hotels/guest houses and services:** Avari Boutique Hotel, Mughal Mahal, Meridien Hotel, Faletti's Grand Hotel, Best Western Hotel City Center, Hotel One, SH Farm and Guest House, SH Residence, Lepari Hotel, Shelton Hotel, Arham Guest House, Lords Hotel, Circuit House, Hotel HD Smart and New Gujranwala Hotel.
+- **Fuel:** PSO Police Welfare Filling Station opposite Jinnah Stadium.
+
+**Important:** these 52 are discovery leads only, not verified POI geometry. Business-listing data has no confirmed redistribution licence in this project. Do not package third-party photos, reviews or descriptions, and do not treat the addresses as surveyed coordinates. Cross-check against OSM, official branch locators, current institutional pages and the physical street network before promotion into the game map. Outlying Cantonment, Eminabad, WAPDA Town and city-fringe candidates retain separate scope labels.
