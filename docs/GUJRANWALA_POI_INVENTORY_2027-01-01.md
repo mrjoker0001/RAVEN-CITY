@@ -156,3 +156,26 @@ Use public school identity/geometry only. Do not collect student, parent, teache
 Anti-Corruption Establishment Punjab lists a Gujranwala regional headquarter at Old DHO Office, Session Court Road, and a Gujranwala regional/district police-station address at an old building near Press Club / General Bus Stand / Model Town. These are official address leads; verify the exact current office and entrance.
 
 Source: https://ace.punjab.gov.pk/gujranwala
+
+
+## Pasrur Road, canal crossings and Jandiala Bridge disambiguation
+
+The PMU District Land Use & Zoning Plan Report separates Pasrur Road into two planning segments: **Pasrur Road 1** from Upper Chenab Canal to Distributary Jandiala Baghwala, and **Pasrur Road 2** from that distributary to Cheema Floor Mills. Both are shown with a 100-foot planned right-of-way. This is planning ROW, not the measured existing carriageway width or proof of a bridge structure.
+
+Source: https://pmu-lgcdd.gop.pk/public/assets/wp-content/uploads/landuse_report/District_Gujranwala_LandUse_Zoning_Plan_Report.pdf
+
+GDA separately describes a one-way road along both banks of the Upper Chenab Canal from the GT Road bridge near Haji Murad Trust Eye Hospital to the bypass near WAPDA Town, built to relieve Chanda Qila Chowk congestion. The present alignment and one-way state must be rechecked against current mapped roads.
+
+Source: https://gda.punjab.gov.pk/upperchenabroad
+
+The name **Jandiala Bridge** is not yet uniquely resolved. Discovery leads point to:
+- Farid Town Bridge, Jandiala Bagh Wala (listed as a canal bridge by a local directory);
+- Chicharwali Bridge near the WAPDA grid station, Jandiala Baghwala, on Sialkot Bypass Road (a different road corridor);
+- the Pasrur Road crossing at Distributary Jandiala Baghwala (a planning segment endpoint, but the planning report does not itself prove a bridge);
+- a reported bridge at Wadala Sandhuan bus stop on Gujranwala–Pasrur Road, observed under construction in a local video dated 2 November 2025.
+
+These remain candidate names/locations. Do not place a final bridge marker or mesh until the exact crossing, watercourse, road alignment, structure type and approaches are checked. Wadala Sandhuan and Jandiala Baghwala are rural/peri-urban context, not assumed city-core locations.
+
+Additional sources:
+- Urban Unit Gujranwala Regional Connectivity Plan: https://urbanunit.gov.pk/Download/publications/Files/13/2021/Gujranwala%20Regional%20Plan%20-%20Connectivity%20Plan.pdf
+- OGRA outlet-wise fuel list (December 2026), which includes a Hamid Depot filling-station entry at Gujranwala Pasrur Road / Jandiala Baghwala: https://ogra.org.pk/download/19188?lang=en
