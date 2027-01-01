@@ -53,6 +53,20 @@ class GujranwalaPOIRegistryTests(unittest.TestCase):
         }
         self.assertEqual(validate_registry(data), [])
 
+    def test_bridge_and_road_corridor_candidates_need_sources(self):
+        data = {
+            "schema_version": 1, "project": "RAVEN CITY",
+            "sources": [{"id": "pmu"}], "records": [],
+            "road_corridor_candidates": [{
+                "id": "road-1", "name": "Pasrur Road 1", "source_id": "pmu"
+            }],
+            "bridge_candidates": [{
+                "name": "Canal bridge", "source_id": "pmu"
+            }],
+            "founder_watchlist": []
+        }
+        self.assertEqual(validate_registry(data), [])
+
     def test_duplicate_record_ids_are_rejected(self):
         record = {
             "id": "same", "name": "Place", "category": "poi", "scope": "city",
