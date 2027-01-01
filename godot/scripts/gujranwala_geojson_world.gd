@@ -209,12 +209,12 @@ func _build_roadside_features(line: Array, road_width: float, tags: Dictionary) 
 	# Only add generated pavements when OSM explicitly indicates a sidewalk.
 	# This avoids pretending every Pakistani street has a footpath.
 	var sidewalk_tag := str(tags.get("sidewalk", "")).to_lower()
-	var left_tag := str(tags.get("sidewalk:left", sidewalk_tag)).to_lower()
-	var right_tag := str(tags.get("sidewalk:right", sidewalk_tag)).to_lower()
 	if sidewalk_tag == "separate":
 		return # A separately mapped footway should be rendered from its own feature.
-	var has_left := left_tag in ["yes", "both", "left", "right"]
-	var has_right := right_tag in ["yes", "both", "left", "right"]
+	var left_tag := str(tags.get("sidewalk:left", "")).to_lower()
+	var right_tag := str(tags.get("sidewalk:right", "")).to_lower()
+	var has_left := left_tag in ["yes", "both", "left"] or (not tags.has("sidewalk:left") and sidewalk_tag in ["yes", "both", "left"])
+	var has_right := right_tag in ["yes", "both", "right"] or (not tags.has("sidewalk:right") and sidewalk_tag in ["yes", "both", "right"])
 	if not has_left and not has_right:
 		return
 	var sidewalk_width := _parse_distance_m(tags.get("sidewalk:width", tags.get("width:sidewalk", "")))
