@@ -64,6 +64,21 @@ class RoadGraphTests(unittest.TestCase):
         self.assertEqual(graph["mapped_control_count"], 1)
         self.assertEqual(graph["mapped_controls"][0]["control"], "traffic_signals")
 
+    def test_explicit_road_width_is_preserved_and_fallback_marked(self):
+        features = [
+            {"id": "mapped", "properties": {"highway": "primary", "width": "12 m"}, "geometry": {
+                "type": "LineString", "coordinates": [[74.0, 32.0], [74.001, 32.0]]}},
+            {"id": "estimated", "properties": {"highway": "residential"}, "geometry": {
+                "type": "LineString", "coordinates": [[74.0, 32.001], [74.001, 32.001]]}},
+        ]
+        graph = build_road_graph(features)
+        mapped = next(edge for edge in graph["edges"] if edge["source_feature_id"] == "mapped")
+        estimated = next(edge for edge in graph["edges"] if edge["source_feature_id"] == "estimated")
+        self.assertEqual(mapped["road_width_m"], 12.0)
+        self.assertFalse(mapped["road_width_is_estimated"])
+        self.assertEqual(estimated["road_width_m"], 5.2)
+        self.assertTrue(estimated["road_width_is_estimated"])
+
     def test_bridge_metadata_is_kept_on_edge(self):
         features = [
             {"id": "bridge-1", "properties": {"highway": "primary",
