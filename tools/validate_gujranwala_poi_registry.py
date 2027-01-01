@@ -63,6 +63,25 @@ def validate_registry(data):
                 errors.append(f"{lead.get('id')}: unknown source ID {source_id}")
     if len(discovery_ids) != len(set(discovery_ids)):
         errors.append("discovery lead IDs must be unique")
+    for section_name in ("police_directory",):
+        section = data.get(section_name, {})
+        for index, item in enumerate(section.get("address_candidates", [])):
+            source_id = item.get("source_id")
+            if source_id not in source_id_set:
+                errors.append(f"{section_name} address {index}: unknown source ID {source_id}")
+            if not item.get("name") or not item.get("address"):
+                errors.append(f"{section_name} address {index}: name and address required")
+    for section_name in ("rescue_station_candidates", "government_office_candidates", "school_data_sources"):
+        for index, item in enumerate(data.get(section_name, [])):
+            source_id = item.get("source_id")
+            if source_id not in source_id_set:
+                errors.append(f"{section_name} item {index}: unknown source ID {source_id}")
+            if section_name == "rescue_station_candidates":
+                coords = item.get("coordinates_lon_lat")
+                if (not isinstance(coords, list) or len(coords) != 2
+                        or not all(isinstance(v, (int, float)) for v in coords)
+                        or not (-180 <= coords[0] <= 180 and -90 <= coords[1] <= 90)):
+                    errors.append(f"{section_name} item {index}: invalid WGS84 longitude/latitude")
     watchlist = data.get("founder_watchlist", [])
     for index, item in enumerate(watchlist):
         if not isinstance(item, dict) or not item.get("id") or not item.get("name"):
