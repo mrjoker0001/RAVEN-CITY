@@ -100,6 +100,46 @@
       "retrieved": "2027-01-01",
       "licence": "ODbL 1.0",
       "use": "Roads, building footprints, mapped POIs and physical access geometry; completeness varies."
+    },
+    {
+      "id": "hed_private_degree_colleges_grw",
+      "authority": "Higher Education Department Punjab",
+      "url": "https://hed.punjab.gov.pk/degreec_Gujranwala",
+      "retrieved": "2027-01-01",
+      "licence": "Public government directory; verify reuse terms",
+      "use": "Private degree-college names and addresses; includes district/outlying records."
+    },
+    {
+      "id": "hed_private_inter_colleges_grw",
+      "authority": "Higher Education Department Punjab",
+      "url": "https://hed.punjab.gov.pk/pvt_intermed_Gujranwala",
+      "retrieved": "2027-01-01",
+      "licence": "Public government directory; verify reuse terms",
+      "use": "Private intermediate college names and addresses; city and district records."
+    },
+    {
+      "id": "schools_punjab_school_information",
+      "authority": "School Education Department Punjab",
+      "url": "https://schools.punjab.gov.pk/",
+      "retrieved": "2027-01-01",
+      "licence": "Public government portal; dataset-specific access/reuse terms to be checked",
+      "use": "Official School Information System / School Locator discovery route; school-level geometry still to be acquired."
+    },
+    {
+      "id": "phimc_grw_division_hospitals",
+      "authority": "Punjab Health Initiative Management Company",
+      "url": "https://phimc.punjab.gov.pk/grwdiv",
+      "retrieved": "2027-01-01",
+      "licence": "Public government programme directory; verify reuse terms",
+      "use": "Empanelled hospital addresses and coordinates; district-wide entries must be spatially separated."
+    },
+    {
+      "id": "health_grw_teaching_hospital_tender",
+      "authority": "Specialized Healthcare & Medical Education Department / Gujranwala Teaching Hospital",
+      "url": "https://health.punjab.gov.pk/uploads/tenders/301121website_0001.pdf",
+      "retrieved": "2027-01-01",
+      "licence": "Government procurement PDF; verify reuse terms",
+      "use": "Confirms Gujranwala Teaching Hospital/DHQ institutional identity and opposite NBP main branch address."
     }
   ],
   "records": [
@@ -254,6 +294,197 @@
         "osm_geofabrik_pakistan"
       ],
       "notes": "Map/OSM-derived place listings are discovery leads only; reconcile market boundary and individual shopfronts."
+    },
+    {
+      "id": "poi_gujranwala_teaching_hospital_address",
+      "name": "Gujranwala Teaching Hospital / DHQ",
+      "category": "tertiary_hospital",
+      "scope": "Gujranwala city",
+      "location_status": "official_address_confirmed",
+      "geometry_status": "site_boundary_emergency_gate_and_driveway_pending",
+      "source_ids": [
+        "health_grw_teaching_hospital_tender",
+        "pdma_grw_ddmp_2025"
+      ],
+      "notes": "Official tender document gives address opposite Main Branch of National Bank of Pakistan; DDMP 2025 supplies a coordinate candidate. Resolve the exact public entrance and site polygon."
+    },
+    {
+      "id": "poi_salamat_hospital",
+      "name": "Salamat Hospital & Health Care Center",
+      "category": "private_hospital",
+      "scope": "Satellite Town, Gujranwala",
+      "location_status": "coordinate_candidate",
+      "coordinates_lon_lat": [
+        74.2088333,
+        32.1634444
+      ],
+      "geometry_status": "point_candidate_site_polygon_and_entrance_pending",
+      "source_ids": [
+        "phimc_grw_division_hospitals"
+      ],
+      "confidence": "official_directory_coordinate_candidate",
+      "notes": "PHIMC directory lists 126-D Satellite Town, Dastager Road and coordinates 32°09'48.4 N, 74°12'31.8 E; verify current facility identity and entrance."
+    },
+    {
+      "id": "poi_rathore_eye_medical",
+      "name": "Rathore Institute of Eye & Medical Complex",
+      "category": "private_hospital",
+      "scope": "Qila Chand / GT Road city fringe",
+      "location_status": "coordinate_candidate",
+      "coordinates_lon_lat": [
+        74.2052778,
+        32.1026667
+      ],
+      "geometry_status": "point_candidate_scope_and_entrance_pending",
+      "source_ids": [
+        "phimc_grw_division_hospitals"
+      ],
+      "confidence": "official_directory_coordinate_candidate",
+      "notes": "PHIMC address is Main GT Road, Qila Chand, Tehri Sansi Kashmir Colony 1; confirm whether this lies within the chosen playable city extent."
+    },
+    {
+      "id": "poi_govt_degree_college_peoples_colony",
+      "name": "Government Degree College, Peoples Colony",
+      "category": "public_college",
+      "scope": "Gujranwala city",
+      "location_status": "name_confirmed_coordinate_pending",
+      "geometry_status": "campus_and_gate_pending",
+      "source_ids": [
+        "hed_public_colleges_grw"
+      ],
+      "notes": "HED directory lists this campus and phone contact; exact address/footprint still to be geocoded."
+    },
+    {
+      "id": "poi_govt_postgraduate_college_women_satellite",
+      "name": "Government Post Graduate College for Women, Satellite Town",
+      "category": "public_college",
+      "scope": "Gujranwala city",
+      "location_status": "locality_confirmed_coordinate_pending",
+      "geometry_status": "campus_and_gate_pending",
+      "source_ids": [
+        "hed_autonomous_colleges_grw"
+      ],
+      "notes": "HED autonomous-college directory lists the Satellite Town campus."
+    },
+    {
+      "id": "poi_royal_college_commerce_boys",
+      "name": "Royal College of Commerce for Boys",
+      "category": "private_college",
+      "scope": "Satellite Town, Gujranwala",
+      "location_status": "official_address_candidate",
+      "geometry_status": "building_and_entrance_pending",
+      "source_ids": [
+        "hed_private_degree_colleges_grw"
+      ],
+      "notes": "HED lists 11-E Satellite Town; verify continued operation and exact building frontage."
+    },
+    {
+      "id": "poi_national_science_college_boys",
+      "name": "National Science College for Boys",
+      "category": "private_college",
+      "scope": "Satellite Town, Gujranwala",
+      "location_status": "official_address_candidate",
+      "geometry_status": "building_and_entrance_pending",
+      "source_ids": [
+        "hed_private_degree_colleges_grw"
+      ],
+      "notes": "HED lists 23-A Satellite Town; verify current operation and entrance."
+    },
+    {
+      "id": "poi_educators_college_commerce",
+      "name": "The Educators College for Commerce",
+      "category": "private_college",
+      "scope": "Satellite Town, Gujranwala",
+      "location_status": "official_address_candidate",
+      "geometry_status": "building_and_entrance_pending",
+      "source_ids": [
+        "hed_private_degree_colleges_grw"
+      ],
+      "notes": "HED lists 53-A Satellite Town; verify current operation and entrance."
+    },
+    {
+      "id": "poi_elite_college_commerce",
+      "name": "Elite College of Commerce",
+      "category": "private_college",
+      "scope": "Satellite Town, Gujranwala",
+      "location_status": "official_address_candidate",
+      "geometry_status": "building_and_entrance_pending",
+      "source_ids": [
+        "hed_private_degree_colleges_grw"
+      ],
+      "notes": "HED lists 99-E Zero Point Satellite Town; verify current operation and entrance."
+    },
+    {
+      "id": "poi_shiblee_college_commerce",
+      "name": "Shiblee College of Commerce",
+      "category": "private_college",
+      "scope": "Satellite Town / Sialkot Road",
+      "location_status": "official_address_candidate",
+      "geometry_status": "building_and_entrance_pending",
+      "source_ids": [
+        "hed_private_degree_colleges_grw"
+      ],
+      "notes": "HED lists 3-A Satellite Town, Sialkot Road; verify current operation and entrance."
+    },
+    {
+      "id": "poi_punjab_college_science",
+      "name": "Punjab College of Science",
+      "category": "private_college",
+      "scope": "Gujranwala city",
+      "location_status": "official_address_candidate",
+      "geometry_status": "building_and_entrance_pending",
+      "source_ids": [
+        "hed_private_degree_colleges_grw"
+      ],
+      "notes": "HED lists opposite Taj Mahal Hall, GT Road; verify current branch and building."
+    },
+    {
+      "id": "poi_punjab_college_commerce_civil_lines",
+      "name": "Punjab College of Commerce",
+      "category": "private_college",
+      "scope": "Civil Lines, Gujranwala",
+      "location_status": "official_address_candidate",
+      "geometry_status": "building_and_entrance_pending",
+      "source_ids": [
+        "hed_private_degree_colleges_grw"
+      ],
+      "notes": "HED lists 29-A Civil Lines; verify current operation and exact frontage."
+    },
+    {
+      "id": "poi_crescent_science_college",
+      "name": "Crescent Science College",
+      "category": "private_college",
+      "scope": "Satellite Town, Gujranwala",
+      "location_status": "official_address_candidate",
+      "geometry_status": "building_and_entrance_pending",
+      "source_ids": [
+        "hed_private_inter_colleges_grw"
+      ],
+      "notes": "HED lists 162-D Satellite Town; verify current operation and entrance."
+    },
+    {
+      "id": "poi_superior_science_college_boys",
+      "name": "Superior Science College for Boys",
+      "category": "private_college",
+      "scope": "Satellite Town, Gujranwala",
+      "location_status": "official_address_candidate",
+      "geometry_status": "building_and_entrance_pending",
+      "source_ids": [
+        "hed_private_inter_colleges_grw"
+      ],
+      "notes": "HED lists 83-A Satellite Town; verify current operation and entrance."
+    },
+    {
+      "id": "poi_gift_college",
+      "name": "Gift College of Science for Girls",
+      "category": "private_college",
+      "scope": "Gujranwala city",
+      "location_status": "locality_candidate",
+      "geometry_status": "campus_and_entrance_pending",
+      "source_ids": [
+        "hed_private_inter_colleges_grw"
+      ],
+      "notes": "HED lists Gift University Chowk; resolve current campus name, location and operating status."
     }
   ],
   "police_directory": {
@@ -377,6 +608,8 @@
     "Acquire current official addresses/locations for Rescue 1122, hospitals, police stations, colleges, government offices and transit.",
     "Add entrances, gates, approach roads and access classes, not just POI centre pins.",
     "Complete housing-society and market/place inventory with phase/extension separation.",
-    "Only promote records to verified geometry after source and spatial QA."
+    "Only promote records to verified geometry after source and spatial QA.",
+    "Add and geocode HED public/private college and School Education Department School Information System records; verify current operation before map placement.",
+    "Add PHIMC hospital coordinate candidates with city/district scope review; verify entrances and current facility identity."
   ]
 }
