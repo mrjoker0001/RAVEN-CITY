@@ -71,6 +71,13 @@ def validate_registry(data):
                 errors.append(f"{section_name} address {index}: unknown source ID {source_id}")
             if not item.get("name") or not item.get("address"):
                 errors.append(f"{section_name} address {index}: name and address required")
+    for section_name in ("road_corridor_candidates", "bridge_candidates", "pasrur_road_settlement_candidates"):
+        for index, item in enumerate(data.get(section_name, [])):
+            source_id = item.get("source_id")
+            if source_id not in source_id_set:
+                errors.append(f"{section_name} item {index}: unknown source ID {source_id}")
+            if not item.get("name"):
+                errors.append(f"{section_name} item {index}: name required")
     for section_name in ("rescue_station_candidates", "government_office_candidates", "school_data_sources"):
         for index, item in enumerate(data.get(section_name, [])):
             source_id = item.get("source_id")
