@@ -970,3 +970,9 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Data quality: actual feature count differs from README; duplicated/inconsistent `pop_density` values and parent metadata require validation. Do not use its population/density fields as official statistics or its geometry as current city extent.
 - Licensing: COD-AB is described as WFP SDI/OCHA with 2022 validity and 2024 review, but the CKAN catalogue shows “No License Provided”. geoBoundaries says each boundary's metadata/source terms control; gbOpen can carry CC BY 4.0 or ODbL terms. The repo's MIT licence is not sufficient proof for underlying geometry. No geometry copied into RAVEN CITY; hold this candidate until the exact upstream layer and licence are verified for commercial reuse.
 - No current boundary or city geometry acquired; full-city OSM/building extraction remains blocked. No payment, external contact, account creation, main merge, Godot runtime or Android test.
+
+
+### No separate 14 March Gujranwala order or final Form-IV map surfaced (1 January 2027)
+- Ran follow-up exact-identifier searches for the Gujranwala SOR number with 14 March 2026, the corrigendum's exact substitution wording, and official LG&CD/ECP domains. No separate 14 March Gujranwala instrument or public final Form-IV/map sheet was found; results resolve to the 4 March Gazette and March corrigendum or unrelated districts. This is a search limitation, not proof that the documents do not exist.
+- Do not infer the missing instrument's wording/effect from the corrigendum heading alone. Keep the Gazette transcription provisional pending authenticated operative order and maps.
+- No geometry or licence evidence acquired; no paid access, external contact, main merge, runtime or Android test.
