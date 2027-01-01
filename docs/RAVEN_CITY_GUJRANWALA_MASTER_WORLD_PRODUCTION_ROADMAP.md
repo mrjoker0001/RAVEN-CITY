@@ -30,8 +30,8 @@ There must not be arbitrary invisible barriers, disconnected roads, isolated POI
 Not every building needs a bespoke cinematic interior. Use a tiered interior policy:
 - **Tier A — bespoke:** hero home, major landmarks, selected public institutions, signature businesses and story locations.
 - **Tier B — reusable local interiors:** common homes, shops, clinics, banks, restaurants, schools and offices built from modular room kits with distinct layouts/dressing.
-- **Tier C — exterior/access simulation:** low-priority buildings with visible doors, windows and believable frontage; enter only where a gameplay or service purpose exists.
-- **Restricted:** locked, staff-only, private or unsafe areas use clear access rules and collision, not fake open entrances.
+- **Tier C — reusable on-demand interiors:** ordinary homes, small shops and low-priority buildings use modular/generated room layouts rather than bespoke modelling. Every door must resolve to a real interior, an explicit locked state or a clearly restricted entrance; never open into an empty void or let the player clip through walls.
+- **Restricted:** private homes, staff-only rooms, secure offices and unsafe areas use believable access rules, keys/permission or story-specific entry. The player must not pass through walls, gates, fences or locked doors.
 
 ## 3. Geographic foundation and map layers
 
@@ -130,7 +130,7 @@ Create a coherent street frontage:
 - hotels/restaurants need lobbies, dining and service areas;
 - homes need distinct room plans and a working safehouse/respawn anchor.
 
-The existing door component is a first interaction prototype only; it does not yet load a real interior or return the player to an exterior anchor. This is a required integration milestone.
+The existing door component is a first interaction prototype only; it does not yet load a real interior or return the player to an exterior anchor. This is a required integration milestone. Every interactable door/gate must either load its assigned interior or show a clear locked/restricted state. Common interiors should be generated/streamed on demand so the city can feel broadly enterable without keeping every room loaded in phone memory.
 
 ## 6. Hero, home, GPS and navigation
 
