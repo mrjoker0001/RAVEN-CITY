@@ -1090,3 +1090,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Commits: `8e9530cbb81b9dbea74fd3255c1fa191baf856bf` (graph builder), `225c08da192d9ef1e80d81114d18f983dc492a94` (tests), `4f40e6c107ba1096907fb226b2fd44aec42d66d7` (pipeline export), `7a6fb38971de2088e888a1d84acfe80d300df0e9` (workflow integration).
 - This is topology data for future routing/traffic, not yet a rendered intersection mesh or traffic-control system. OSM ways with unsplit interior crossings are intentionally not connected. No Godot parser/runtime or Android device test is claimed.
 - The preceding workflow run `53118876464` had passed GIS tests and completed planning KMZ/candidate extraction at the last observation, but OSM extraction was still in progress. New workflow execution for the graph change must be checked independently.
+
+## CI confirmation update (1 January 2027)
+
+- Workflow run `53118876464` completed successfully. All stages passed: GIS tests, Sentinel-2 catalogue search, official planning KMZ acquisition, polygon candidate extraction, OSM extract build, GeoJSON validation, prototype metric chunk build and artifact upload. KartaView probe was skipped because this was a push-triggered run (it is scheduled/manual only).
+- Artifact `raven-city-gujranwala-osm` was uploaded (13,575,348 bytes; expires 31 January 2027). This artifact belongs to the pre-road-graph pipeline commit `3d9e6fb...`; it does not contain the subsequently added `road_network_graph.json`.
+- New road-graph pipeline run `53119426076` had passed the GIS unit-test step (including the newly added graph tests) and was continuing through research/acquisition/build stages at the time of this update. A second workflow run for the workflow-artifact integration commit `7a6fb389...` was queued behind it.
+- The successful data build still uses the configured prototype extent; it is not a full-city Gujranwala build and does not validate municipal boundaries or housing-society polygons.
