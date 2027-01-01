@@ -101,3 +101,11 @@ The first machine-readable registry seed is `godot/data/gujranwala_poi_registry.
 5. Disambiguate Jandiala Bridge and all Pasrur Road canal crossings.
 6. Reconcile all housing schemes and phases against GDA LOPs and actual developed footprints.
 7. Only then mark M01 complete and move to the full geographic extent/build milestone.
+
+
+### Gujranwala Medical College — unresolved address conflict
+The current GMC contact page gives Gondalanwala Village, Ali Pur Chitta Road. The UHS institution directory gives Satellite Town, Pasrur Road. These are materially different location descriptions. Keep one unresolved record and do not create two campus pins or choose a location by guess. Verify current campus entrance and footprint against on-ground/current official material.
+
+Sources:
+- GMC official contact: https://gmcg.edu.pk/page/contact-us
+- UHS public-sector institution directory: https://uhs.edu.pk/public-sector-institutions.php
