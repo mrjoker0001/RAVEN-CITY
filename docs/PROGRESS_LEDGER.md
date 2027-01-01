@@ -1175,3 +1175,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Corrected ambiguous Variant inference by explicitly typing the window offset: `var x: float = float(side) * 4.0`.
 - Fix commit: `ddf92689203afaa1f6372a8bca797483cf66e154`.
 - Runtime/device verification is still pending. Founder must sync this branch update and run again; do not mark the milestone passed until the game opens and is inspected on the Galaxy A17.
+
+
+## 2027-01-01 — Follow-up founder device-test parser fix
+- Founder shared a new Godot parser error in `godot/scripts/door_interactable.gd` at line 109: mixed indentation (space characters in a tab-indented GDScript file).
+- Converted the indentation in `get_interaction_label()` to tabs to match the rest of the script.
+- Fix commit: `a867f6838788f29d9e40c99ba5a5d84060945c09`.
+- Runtime/device verification remains pending; additional parser errors may surface after this one is cleared.
