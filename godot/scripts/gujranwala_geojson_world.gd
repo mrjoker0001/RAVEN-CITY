@@ -90,11 +90,13 @@ func _build_junction_patches() -> void:
 		if coord.size() < 2:
 			continue
 		var center := _to_world(coord)
-		var max_road_width := 5.2
+		var max_road_width := 0.0
 		for edge_id in candidate.get("connected_edge_ids", []):
 			var edge: Dictionary = edge_by_id.get(str(edge_id), {})
 			max_road_width = maxf(max_road_width, float(edge.get("road_width_m", 5.2)))
-		var radius := max_road_width * 0.5 + 0.45
+		if max_road_width <= 0.0:
+			max_road_width = 5.2
+		var radius := max_road_width * 0.5 + 0.15
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		var segments := 12
