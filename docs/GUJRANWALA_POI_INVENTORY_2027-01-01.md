@@ -122,3 +122,37 @@ A first pass of map/business-listing discovery produced 52 leads, stored separat
 - **Fuel:** PSO Police Welfare Filling Station opposite Jinnah Stadium.
 
 **Important:** these 52 are discovery leads only, not verified POI geometry. Business-listing data has no confirmed redistribution licence in this project. Do not package third-party photos, reviews or descriptions, and do not treat the addresses as surveyed coordinates. Cross-check against OSM, official branch locators, current institutional pages and the physical street network before promotion into the game map. Outlying Cantonment, Eminabad, WAPDA Town and city-fringe candidates retain separate scope labels.
+
+
+## Police, Rescue and school GIS leads (1 January 2027)
+
+### Police station address candidates
+A Punjab Commission on the Status of Women / Punjab Police address-list PDF supplies address clues for 17 Gujranwala-area stations, including Model Town, Dhullay, Baghbanpura, Kotwali, Garjakh, Sabzi Mandi, Khiali, Satellite Town, Civil Lines, Jinnah Road, Cantt, Aroop, Peoples Colony, Ferozwala, Saddar Gujranwala, Qila Didar Singh and Ladhewala. The addresses are recorded in the registry as candidates only. The list needs currentness, station identity, jurisdiction, exact building footprint and gate verification.
+
+Source: https://pcsw.punjab.gov.pk/system/files/gujranwala.pdf
+
+### Rescue 1122 historical coordinates
+PDMA's older Gujranwala district profile lists historical coordinates for four city/fringe Rescue locations:
+
+| Station lead | Longitude | Latitude | Scope |
+|---|---:|---:|---|
+| Central Station, Gondlanwala Chowk / GT Road | 74.1875 | 32.1628 | City |
+| Pindi Bypass sub-station | 74.1734 | 32.2109 | City fringe |
+| Sialkot Bypass Chowk / Lahore Road sub-station | 74.2153 | 32.1952 | City fringe |
+| Chan Da Qila sub-station | 74.2017 | 32.0865 | City fringe |
+
+The same old table lists Kamoke and Wazirabad separately; these are district locations, not Gujranwala city-core points. All coordinates are historical candidates and must be checked against current sites, OSM and visible access gates before use.
+
+Source: https://pdma.punjab.gov.pk/system/files/Gujranwala.pdf
+
+### School GIS sources
+- PMIU / Open Punjab public school dashboard states it provides public-school information and School Census 2024–25, with district/tehsil-level access: https://openpunjab.pesrp.edu.pk/schools/home/landing
+- EMIS GIS portal provides district, cluster and school filters plus school-profile search: https://emis.gob.pk/Views/Gis/FrmGis3.aspx
+- Punjab School Education Department portal and School Information System: https://schools.punjab.gov.pk/
+
+Use public school identity/geometry only. Do not collect student, parent, teacher or staff personal information. Confirm whether bulk export and game redistribution are permitted before ingesting any school dataset.
+
+### Government office leads
+Anti-Corruption Establishment Punjab lists a Gujranwala regional headquarter at Old DHO Office, Session Court Road, and a Gujranwala regional/district police-station address at an old building near Press Club / General Bus Stand / Model Town. These are official address leads; verify the exact current office and entrance.
+
+Source: https://ace.punjab.gov.pk/gujranwala
