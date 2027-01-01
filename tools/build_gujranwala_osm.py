@@ -137,4 +137,56 @@ with geojson.open(encoding="utf-8") as stream:
 feature_count = len(data.get("features", []))
 if feature_count == 0:
     raise RuntimeError("OSM export produced zero GeoJSON features; refusing empty artifact.")
-print(f"GeoJSON ready: {geojson} ({feature_count} features)")
+
+# Produce a compact, auditable road inventory for route graph and street-scene QA.
+from collections import Counter
+road_classes = Counter()
+road_surfaces = Counter()
+road_names = Counter()
+road_features = []
+for feature in data.get("features", []):
+    props = feature.get("properties") or {}
+    tags = props.get("tags") if isinstance(props.get("tags"), dict) else props
+    if "highway" not in tags:
+        continue
+    highway = str(tags.get("highway", "unknown"))
+    surface = str(tags.get("surface", "unspecified"))
+    name = str(tags.get("name", "")).strip()
+    road_classes[highway] += 1
+    road_surfaces[surface] += 1
+    if name:
+        road_names[name] += 1
+    road_features.append({
+        "source_feature_id": feature.get("id"),
+        "name": name or None,
+        "highway": highway,
+        "lanes": tags.get("lanes"),
+        "width": tags.get("width"),
+        "surface": tags.get("surface"),
+        "oneway": tags.get("oneway"),
+        "maxspeed": tags.get("maxspeed"),
+        "bridge": tags.get("bridge"),
+        "tunnel": tags.get("tunnel"),
+        "service": tags.get("service"),
+        "access": tags.get("access"),
+        "geometry_type": (feature.get("geometry") or {}).get("type"),
+    })
+road_inventory = {
+    "extent_name": EXTENT_NAME,
+    "extent_method": extent_method,
+    "boundary_source": BOUNDARY_SOURCE,
+    "boundary_confidence": BOUNDARY_CONFIDENCE,
+    "source": "© OpenStreetMap contributors",
+    "license": "Open Database License (ODbL) 1.0",
+    "retrieved_at_utc": retrieved_at,
+    "road_feature_count": len(road_features),
+    "road_class_counts": dict(sorted(road_classes.items())),
+    "surface_tag_counts": dict(sorted(road_surfaces.items())),
+    "named_road_feature_count": sum(road_names.values()),
+    "named_road_names": sorted(road_names.keys()),
+    "features": road_features,
+}
+(OUT / "road_network_inventory.json").write_text(
+    json.dumps(road_inventory, indent=2, ensure_ascii=False), encoding="utf-8"
+)
+print(f"GeoJSON ready: {geojson} ({feature_count} features); road inventory: {len(road_features)} road features")
