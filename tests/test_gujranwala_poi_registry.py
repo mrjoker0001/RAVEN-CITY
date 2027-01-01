@@ -39,6 +39,18 @@ class GujranwalaPOIRegistryTests(unittest.TestCase):
         }
         self.assertEqual(validate_registry(data), [])
 
+    def test_rescue_station_coordinate_candidates_are_validated(self):
+        data = {
+            "schema_version": 1, "project": "RAVEN CITY",
+            "sources": [{"id": "pdma"}], "records": [],
+            "rescue_station_candidates": [{
+                "name": "Rescue Station", "source_id": "pdma",
+                "coordinates_lon_lat": [74.18, 32.16]
+            }],
+            "founder_watchlist": []
+        }
+        self.assertEqual(validate_registry(data), [])
+
     def test_duplicate_record_ids_are_rejected(self):
         record = {
             "id": "same", "name": "Place", "category": "poi", "scope": "city",
