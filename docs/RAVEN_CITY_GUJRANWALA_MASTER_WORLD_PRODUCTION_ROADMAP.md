@@ -252,7 +252,7 @@ This is the required order. New requests are appended to the backlog and do not 
 | M16 | Next-city expansion | Begin detailed next-city production only after M15 acceptance |
 
 ### Active task control
-At the creation of this roadmap, the latest road-graph refinement workflow has passed CI. The initial repository and existing-vehicle audit plus this roadmap baseline are now committed. **M00 is complete; M01 — Gujranwala source and POI registry — is the next active milestone.** Do not start M02 implementation until M01's source register, feature inventory, disambiguation and data-quality gates are complete and reviewed. Execute one milestone/task at a time.
+At the creation of this roadmap, the latest road-graph refinement workflow has passed CI. The initial repository and existing-vehicle audit plus this roadmap baseline are now committed. **M00 is complete; M01 — Gujranwala source and POI registry — is active.** The first source-backed registry seed and validator are in progress. Do not start M02 implementation until M01's source register, feature inventory, disambiguation and data-quality gates are complete and reviewed. Execute one milestone/task at a time.
 
 ## 13. Initial evidence register
 
