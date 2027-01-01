@@ -24,6 +24,24 @@ def _lines(geometry):
     return []
 
 
+def _road_width_m(tags):
+    raw = str(tags.get("width", "")).lower().replace("meters", "").replace("meter", "").replace("metres", "").replace("metre", "").replace("m", "").strip()
+    if raw.replace(".", "", 1).isdigit():
+        value = float(raw)
+        if 0.5 < value < 80.0:
+            return value, False
+    lanes = str(tags.get("lanes", "")).strip()
+    if lanes.isdigit() and 0 < int(lanes) <= 12:
+        return max(2.5, min(32.0, int(lanes) * 3.1)), True
+    defaults = {
+        "motorway": 13.0, "trunk": 13.0, "primary": 10.0,
+        "secondary": 8.0, "tertiary": 6.5,
+        "residential": 5.2, "unclassified": 5.2,
+        "service": 3.5,
+    }
+    return defaults.get(str(tags.get("highway", "")), 2.6), True
+
+
 def build_road_graph(features, extent_name="unspecified"):
     nodes = {}
     adjacency = defaultdict(list)
@@ -53,6 +71,7 @@ def build_road_graph(features, extent_name="unspecified"):
             continue
 
         layer_value = str(tags.get("layer", "0"))
+        road_width_m, road_width_is_estimated = _road_width_m(tags)
         for line_index, line in enumerate(_lines(geometry)):
             if len(line) < 2:
                 continue
@@ -80,6 +99,8 @@ def build_road_graph(features, extent_name="unspecified"):
                     "oneway": tags.get("oneway"),
                     "maxspeed": tags.get("maxspeed"),
                     "width": tags.get("width"),
+                    "road_width_m": road_width_m,
+                    "road_width_is_estimated": road_width_is_estimated,
                     "surface": tags.get("surface"),
                     "bridge": tags.get("bridge"),
                     "tunnel": tags.get("tunnel"),
