@@ -73,17 +73,29 @@ func _build_character() -> void:
     for side in [-1.0, 1.0]:
         var leg_pivot := Node3D.new()
         leg_pivot.name = "LeftLegPivot" if side < 0.0 else "RightLegPivot"
-        leg_pivot.position = Vector3(side * 0.145, 0.69, 0.0)
+        leg_pivot.position = Vector3(side * 0.145, 0.70, 0.0)
         rig.add_child(leg_pivot)
-        _capsule(leg_pivot, "TrouserLeg", 0.115, 0.78, Vector3(0.0, -0.36, 0.0), lower_cloth)
-        _box(leg_pivot, "Shoe", Vector3(0.20, 0.13, 0.34), Vector3(0.0, -0.76, -0.075), shoe)
+        _capsule(leg_pivot, "UpperTrouserLeg", 0.125, 0.56, Vector3(0.0, -0.18, 0.0), lower_cloth)
+
+        var knee_pivot := Node3D.new()
+        knee_pivot.name = "LeftKneePivot" if side < 0.0 else "RightKneePivot"
+        knee_pivot.position = Vector3(0.0, -0.36, 0.0)
+        leg_pivot.add_child(knee_pivot)
+        _capsule(knee_pivot, "LowerTrouserLeg", 0.105, 0.43, Vector3(0.0, -0.19, 0.0), lower_cloth)
+        _box(knee_pivot, "Shoe", Vector3(0.21, 0.13, 0.34), Vector3(0.0, -0.39, -0.075), shoe)
 
         var arm_pivot := Node3D.new()
         arm_pivot.name = "LeftArmPivot" if side < 0.0 else "RightArmPivot"
         arm_pivot.position = Vector3(side * 0.30, 1.57, 0.0)
         rig.add_child(arm_pivot)
-        _capsule(arm_pivot, "Sleeve", 0.105, 0.72, Vector3(0.0, -0.32, 0.0), shirt)
-        _sphere(arm_pivot, "Hand", 0.095, Vector3(0.0, -0.70, -0.005), skin, Vector3(0.82, 1.12, 0.72))
+        _capsule(arm_pivot, "UpperSleeve", 0.108, 0.46, Vector3(0.0, -0.19, 0.0), shirt)
+
+        var elbow_pivot := Node3D.new()
+        elbow_pivot.name = "LeftElbowPivot" if side < 0.0 else "RightElbowPivot"
+        elbow_pivot.position = Vector3(0.0, -0.39, 0.0)
+        arm_pivot.add_child(elbow_pivot)
+        _capsule(elbow_pivot, "LowerSleeve", 0.092, 0.39, Vector3(0.0, -0.17, 0.0), shirt)
+        _sphere(elbow_pivot, "Hand", 0.095, Vector3(0.0, -0.37, -0.005), skin, Vector3(0.82, 1.12, 0.72))
 
     _capsule(rig, "Neck", 0.095, 0.24, Vector3(0.0, 1.82, 0.0), skin)
     _sphere(rig, "Head", 0.235, Vector3(0.0, 2.04, 0.0), skin, Vector3(0.86, 1.12, 0.90))
