@@ -99,7 +99,7 @@ func _build_world() -> void:
 
     _add_buildings()
     _add_trees()
-    _add_demo_doorway()
+    # Temporary standalone door interaction rig removed from the founder-facing fallback view.
     _add_police_station_prototype()
 
 func _add_buildings() -> void:
