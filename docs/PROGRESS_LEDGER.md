@@ -1182,3 +1182,10 @@ This section supersedes the earlier police-only-first sequencing. It does NOT ca
 - Converted the indentation in `get_interaction_label()` to tabs to match the rest of the script.
 - Fix commit: `a867f6838788f29d9e40c99ba5a5d84060945c09`.
 - Runtime/device verification remains pending; additional parser errors may surface after this one is cleared.
+
+
+## 2027-01-02 — Founder visual inspection feedback / fallback cleanup
+- Founder reported that the current Android run presents mainly a road and a standalone door that opens/closes, with a crude box-like appearance; this is not an acceptable playable-world or character milestone result.
+- Audited `godot/scripts/main.gd`: the fallback world explicitly spawned a temporary `DoorInteractionTestRig` near the road. Removed its call from the founder-facing fallback world; the standalone door builder remains in source but is no longer spawned by default.
+- Cleanup commit: `47b64a2a806d60e7b89f768130eacb2595290858`.
+- Honest state: fallback environment remains a primitive prototype and procedural character remains a mesh-segment blockout. This change does not make the world or characters production-ready. Need founder to run updated branch and report whether hero/heroine appears; then prioritize character visibility/scale/camera and replace the blockout appearance before proceeding.
