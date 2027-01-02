@@ -75,24 +75,46 @@ func _create_character() -> void:
 func _animate_character(delta: float) -> void:
     if character_visual == null:
         return
+
     var horizontal_speed := Vector2(velocity.x, velocity.z).length()
-    var moving := horizontal_speed > 0.22
-    if moving:
-        animation_clock += delta * clamp(horizontal_speed / max(move_speed, 0.1), 0.35, 1.5) * 8.0
-    var stride := sin(animation_clock) * (0.52 if moving else 0.0)
-    var arm_swing := sin(animation_clock + PI) * (0.34 if moving else 0.0)
-    var left_leg := character_visual.get_node_or_null("Rig/LeftLegPivot") as Node3D
-    var right_leg := character_visual.get_node_or_null("Rig/RightLegPivot") as Node3D
-    var left_arm := character_visual.get_node_or_null("Rig/LeftArmPivot") as Node3D
-    var right_arm := character_visual.get_node_or_null("Rig/RightArmPivot") as Node3D
-    if left_leg != null:
-        left_leg.rotation.x = lerp_angle(left_leg.rotation.x, stride, delta * 10.0)
-    if right_leg != null:
-        right_leg.rotation.x = lerp_angle(right_leg.rotation.x, -stride, delta * 10.0)
-    if left_arm != null:
-        left_arm.rotation.x = lerp_angle(left_arm.rotation.x, arm_swing, delta * 10.0)
-    if right_arm != null:
-        right_arm.rotation.x = lerp_angle(right_arm.rotation.x, -arm_swing, delta * 10.0)
+    var speed_ratio := clamp(horizontal_speed / max(move_speed, 0.1), 0.0, 1.35)
+    var gait_weight := clamp(horizontal_speed / 1.15, 0.0, 1.0)
+    animation_clock += delta * lerp(1.8, 10.5, clamp(speed_ratio, 0.0, 1.0))
+
+    var phase := animation_clock
+    var stride := sin(phase) * 0.58 * gait_weight
+    var opposite_stride := sin(phase + PI) * 0.58 * gait_weight
+    var left_knee_bend := maxf(0.0, sin(phase + 0.55)) * 0.62 * gait_weight
+    var right_knee_bend := maxf(0.0, sin(phase + PI + 0.55)) * 0.62 * gait_weight
+    var arm_swing := sin(phase + PI) * 0.42 * gait_weight
+    var opposite_arm_swing := sin(phase) * 0.42 * gait_weight
+
+    var rig := character_visual.get_node_or_null("Rig") as Node3D
+    if rig != null:
+        var breathing := sin(animation_clock * 0.42) * 0.008
+        rig.position.y = lerpf(rig.position.y, breathing + absf(sin(phase * 2.0)) * 0.035 * gait_weight, delta * 7.0)
+        rig.rotation.z = lerp_angle(rig.rotation.z, sin(phase) * 0.035 * gait_weight, delta * 6.0)
+
+    _blend_joint("Rig/LeftLegPivot", Vector3(stride, 0.0, 0.0), delta)
+    _blend_joint("Rig/RightLegPivot", Vector3(opposite_stride, 0.0, 0.0), delta)
+    _blend_joint("Rig/LeftKneePivot", Vector3(left_knee_bend, 0.0, 0.0), delta)
+    _blend_joint("Rig/RightKneePivot", Vector3(right_knee_bend, 0.0, 0.0), delta)
+    _blend_joint("Rig/LeftArmPivot", Vector3(arm_swing, 0.0, -0.025 * gait_weight), delta)
+    _blend_joint("Rig/RightArmPivot", Vector3(opposite_arm_swing, 0.0, 0.025 * gait_weight), delta)
+    _blend_joint("Rig/LeftElbowPivot", Vector3(0.12 + left_knee_bend * 0.28, 0.0, 0.0), delta)
+    _blend_joint("Rig/RightElbowPivot", Vector3(0.12 + right_knee_bend * 0.28, 0.0, 0.0), delta)
+
+    var head := character_visual.get_node_or_null("Rig/Head") as Node3D
+    if head != null:
+        head.rotation.x = lerp_angle(head.rotation.x, -0.025 * gait_weight, delta * 5.0)
+
+
+func _blend_joint(node_path: String, target_rotation: Vector3, delta: float) -> void:
+    var joint := character_visual.get_node_or_null(node_path) as Node3D
+    if joint != null:
+        joint.rotation.x = lerp_angle(joint.rotation.x, target_rotation.x, delta * 8.0)
+        joint.rotation.y = lerp_angle(joint.rotation.y, target_rotation.y, delta * 8.0)
+        joint.rotation.z = lerp_angle(joint.rotation.z, target_rotation.z, delta * 8.0)
 
 func _create_follow_camera() -> void:
     camera_pivot = Node3D.new()
